@@ -17,7 +17,7 @@
     const W=720,H=280;
     const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
     let time=0, raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0;
-    function resetSwarm(){swarmAccumulator=0;swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+(Math.random()-.5)*18,y:72+Math.floor(i/9)*62+(Math.random()-.5)*20,a:(i%9)*.12+Math.PI/5,speed:26+(i%5)*2,agility:.78+(i%4)*.14,spacing:29+(i%3)*4,scale:.88+(i%4)*.08}));}
+    function resetSwarm(){swarmAccumulator=0;swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+Math.sin(i*12.9898)*9,y:72+Math.floor(i/9)*62+Math.cos(i*7.233)*10,a:(i%9)*.12+Math.PI/5+Math.sin(i*3.17)*.12,speed:26+(i%5)*2,agility:.78+(i%4)*.14,spacing:29+(i%3)*4,scale:.88+(i%4)*.08}));}
     resetSwarm();
     function ctx(id){return canvases[id].ctx;}
     function base(id, top, bottom, dark=false){
@@ -280,7 +280,7 @@
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
     root.querySelectorAll('input[type="range"]').forEach(el=>el.addEventListener("input",labels));
     root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause all":"Resume all";start();});
-    const resets={"walk-reset":()=>{time=0;kick=0;},"squirmer-reset":()=>{$("cx-squirmer-b1").value=1;},"granular-reset":()=>{$("cx-granular-amplitude").value=.2;},"glide-reset":()=>{$("cx-glide-breeze").value=1;},"jet-reset":()=>{$("cx-jet-pulse").value=1;time=0;},"swarm-reset":()=>resetSwarm()};
+    const resets={"walk-reset":()=>{time=0;kick=0;},"squirmer-reset":()=>{$("cx-squirmer-b1").value=1;},"granular-reset":()=>{$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{$("cx-glide-breeze").value=1;},"jet-reset":()=>{$("cx-jet-pulse").value=1;time=0;},"swarm-reset":()=>resetSwarm()};
     Object.entries(resets).forEach(([action,fn])=>root.querySelector('[data-cx-action="'+action+'"]')?.addEventListener("click",()=>{fn();labels();}));
     root.querySelector('[data-cx-action="slip-kick"]').addEventListener("click",()=>{kick+=Math.PI*.65;time+=.12;render();});
     labels();root.querySelector('[data-cx-action="walk-toggle"]').textContent=running?"Pause all":"Resume all";start();
