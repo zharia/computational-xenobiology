@@ -129,7 +129,7 @@ A model can move backwards when defects or invalid assumptions are discovered. S
 
 ## Machine-readable contract and template
 
-The JSON Schema is [`cx-computational-model.schema.json`](../../data/schemas/cx-computational-model.schema.json). The starting specification is [`computational-model-specification.yaml`](../../templates/computational-model-specification.yaml).
+The JSON Schema is [`cx-computational-model.schema.json`](https://github.com/zharia/computational-xenobiology/blob/main/data/schemas/cx-computational-model.schema.json). The starting specification is [`computational-model-specification.yaml`](https://github.com/zharia/computational-xenobiology/blob/main/templates/computational-model-specification.yaml).
 
 ## Relationship to UEWS
 
