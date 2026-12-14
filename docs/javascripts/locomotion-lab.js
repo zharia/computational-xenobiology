@@ -16,7 +16,7 @@
     const out = (id, value) => { const el=$(id); if(el) el.textContent=value; };
     const W=720,H=280;
     const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
-    let time=0, raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, swarmAccumulator=0;
+    let time=0, raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0;
     function resetSwarm(){swarmAccumulator=0;swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+(Math.random()-.5)*18,y:72+Math.floor(i/9)*62+(Math.random()-.5)*20,a:(i%9)*.12+Math.PI/5,speed:26+(i%5)*2,agility:.78+(i%4)*.14,spacing:29+(i%3)*4,scale:.88+(i%4)*.08}));}
     resetSwarm();
     function ctx(id){return canvases[id].ctx;}
@@ -84,13 +84,36 @@
       const targets=[];for(let i=0;i<=48;i++){const x=75+i*13.4;targets.push([x,140+Math.sin((x-75)/645*Math.PI*3-time*2)*a*230]);}
       if(!granularChain)granularChain=window.CXMorphology.createSoftChain(targets,{follow:34,compliance:0.00002,iterations:5,substeps:2});
       const particles=granularChain.step(targets,dt);
-      for(let row=0;row<9;row++)for(let col=0;col<25;col++){
-        const x=12+col*30+(row%2)*14,y=12+row*30;
-        const wave=Math.sin((x-75)/645*Math.PI*3-time*2),influence=Math.exp(-Math.abs(y-140)/55)*Math.exp(-Math.abs(x-390)/390);
-        const dx=wave*a*influence*10,dy=Math.cos((x-75)/645*Math.PI*3-time*2)*a*influence*5;
-        c.beginPath();c.arc(x+dx,y+dy,2+(col*7+row*3)%4,0,Math.PI*2);c.fillStyle=influence>.18?"#8f765f":"#b9a78d";c.fill();
-      }
       const pts=particles.map(p=>[p.x,p.y]);
+      // Grains have persistent positions. Each one is displaced away from the
+      // nearest point on the body rather than merely oscillating with the wave.
+      if(!granularParticles)granularParticles=Array.from({length:9*25},(_,i)=>{
+        const row=Math.floor(i/25),col=i%25,x=12+col*30+(row%2)*14,y=12+row*30;
+        return{x,y,baseX:x,baseY:y,radius:2+(col*7+row*3)%4};
+      });
+      const response=1-Math.exp(-12*Math.min(Math.max(dt,0),.04));
+      granularParticles.forEach(grain=>{
+        let bestDistance=Infinity,bestX=0,bestY=0,tangentX=1,tangentY=0;
+        for(let i=0;i<pts.length-1;i++){
+          const p=pts[i],q=pts[i+1],dx=q[0]-p[0],dy=q[1]-p[1],length2=dx*dx+dy*dy||1;
+          const t=Math.max(0,Math.min(1,((grain.baseX-p[0])*dx+(grain.baseY-p[1])*dy)/length2));
+          const nearX=p[0]+dx*t,nearY=p[1]+dy*t,ex=grain.baseX-nearX,ey=grain.baseY-nearY,distance2=ex*ex+ey*ey;
+          if(distance2<bestDistance){bestDistance=distance2;bestX=nearX;bestY=nearY;const length=Math.sqrt(length2);tangentX=dx/length;tangentY=dy/length;}
+        }
+        const offsetX=grain.baseX-bestX,offsetY=grain.baseY-bestY;
+        const signed= tangentX*offsetY-tangentY*offsetX;
+        const side=signed<0?-1:1,distance=Math.sqrt(bestDistance);
+        const pressure=Math.exp(-distance/58)*Math.max(0,25-distance*.22);
+        const normalX=-tangentY,normalY=tangentX;
+        const targetX=grain.baseX+normalX*side*pressure;
+        const targetY=grain.baseY+normalY*side*pressure;
+        grain.x+=(targetX-grain.x)*response;
+        grain.y+=(targetY-grain.y)*response;
+        c.beginPath();c.arc(grain.x,grain.y,grain.radius,0,Math.PI*2);
+        c.fillStyle=distance<48?"#8f765f":"#b9a78d";c.fill();
+        c.beginPath();c.arc(grain.x-grain.radius*.28,grain.y-grain.radius*.32,Math.max(.7,grain.radius*.2),0,Math.PI*2);
+        c.fillStyle="rgba(255,245,225,.38)";c.fill();
+      });
       window.CXMorphology.segmentedBody(c,pts,15,C.copper,"#f0c7a9");
       path("granular",pts.map(([x,y])=>[x,y-2]),"#e6b89d",2);
       text("granular","A FLEXIBLE BODY PUSHES THROUGH GRAINS");
