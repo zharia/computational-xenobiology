@@ -68,7 +68,9 @@ plugins:
 
 nav:
   - Home: index.md
-  - News: news/index.md
+  - News:
+      - news/index.md
+      - Field announcement: news/establishing-computational-xenobiology.md
   - Foundations:
       - foundations/index.md
       - The CX mandate: foundations/mandate.md
