@@ -1,16 +1,16 @@
 # Research programmes
 
+CX programmes are organised around the scientific construction and exploration of xenomorphic environments. They are not independent disciplinary empires: each must contribute to the mandate.
+
 | Code | Programme | Scope |
 |---|---|---|
-| CX-FND | Foundations | Definitions, ontology and criteria for life |
-| CX-MOL | Molecular architectures | Alternative substrates, polymers and catalytic chemistry |
-| CX-INF | Information systems | Heredity, encoding, replication and translation |
-| CX-MET | Metabolic architectures | Energy transduction and reaction networks |
-| CX-ORG | Biological organisation | Compartments, boundaries, regulation and autonomy |
-| CX-EVO | Evolutionary dynamics | Variation, inheritance, selection and adaptation |
-| CX-COM | Computational models | Formal models, simulation, search and inference |
-| CX-ECO | Ecological systems | Interactions and multi-system dynamics |
-| CX-EXP | Experimental validation | Chemical and biological tests of model predictions |
-| CX-ETH | Ethics and governance | Safety, responsible research and epistemic standards |
+| CX-WLD | Xenomorphic worlds | Integrated world and environment construction; planetary, atmospheric, oceanic, subsurface and other environmental architectures. |
+| CX-ENV | Environmental dynamics | Physical, chemical, geological, climatic, geochemical and energy/matter-flow processes within modelled worlds. |
+| CX-LIF | Possible life systems | Origins, alternative biochemistries, metabolisms, heredity, evolution and ecological organisation situated in xenomorphic environments. |
+| CX-EXP | Computational exploration | Simulation, virtual experimentation, parameter-space exploration, inference, sensitivity, uncertainty and discovery workflows. |
+| CX-MOD | Models and methods | Model contracts, multi-physics coupling, numerical methods, validation and scientific realism. |
+| CX-DAT | Data and provenance | Environmental data, reference conditions, metadata, provenance, reproducibility and comparative datasets. |
+| CX-AI | AI-assisted exploration | AI methods that materially improve environment construction, search, hypothesis generation or analysis. This is an enabling programme, not the disciplinary centre. |
+| CX-GOV | Research integrity and governance | Evidence standards, scope control, responsible research and methodological scrutiny. |
 
-Each programme should have a durable description in `project/workstreams/`, linked work items and measurable research outputs.
+A proposed programme must demonstrate how it advances the mandate. Supporting disciplines and technologies may be used across programmes without becoming standalone CX domains. See the [scope standard](../foundations/scope.md).
