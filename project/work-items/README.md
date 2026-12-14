@@ -11,5 +11,6 @@ Completed and cancelled work items remain in the repository as part of the proje
 - **CX-0006 — Scientific Knowledge Model:** establishes the common record semantics, status vocabularies, evidence links and provenance conventions.
 - **CX-0005 — Computational ontology:** uses the knowledge model to define the domain ontology without tying it to a specific implementation.
 - **CX-0007 — Computational Model Specification:** defines the model-level contract for semantics, scales, boundaries, transformations and validation.
+- **CX-0008 — Xenomorphic Environment Specification:** translates the field mandate into an environment-level contract for realistic world models, governing constraints, coupled dynamics and evidential grounding.
 
 The order is intentional: record semantics precede the domain ontology; the model specification then binds scientific models to those semantics.
