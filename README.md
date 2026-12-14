@@ -2,76 +2,68 @@
 
 **The science of alternative biological architectures.**
 
-Computational Xenobiology (CX) is the interdisciplinary study of alternative biological architectures through computational representation, theoretical investigation, simulation, design and experimental evaluation. It investigates life beyond the specific molecular, informational and organisational conventions observed in terrestrial biology.
+Computational Xenobiology (CX) investigates alternative biological architectures through computational representation, theoretical investigation, simulation, design and experimental evaluation. It asks how biological organisation might be realised beyond the molecular, informational and organisational conventions observed in terrestrial life.
 
-This repository is the central, version-controlled knowledge base and development workspace for the field. It brings together foundational theory, research programmes, literature, datasets, software, publications and project operations.
+This repository is the field's central, version-controlled knowledge base and development environment. It contains the discipline's foundations, research programmes, literature, publications, data catalogues, protocols, software and the complete record of its project operations.
 
-> **Status:** Foundational research initiative. The discipline's scope, terminology and theoretical claims are under active development; proposed concepts are not to be mistaken for established scientific consensus.
+> **Status:** Foundational research initiative. Its scope, terminology and theoretical claims remain under development and scrutiny; proposed concepts are not to be mistaken for established scientific consensus.
 
-## Start here
+## Begin here
 
-- [The field and its scope](docs/foundations/definition.md)
+- [Foundations and scope](docs/foundations/index.md)
 - [Research taxonomy](docs/foundations/taxonomy.md)
-- [Research questions](docs/research/grand-challenges.md)
+- [Grand challenges](docs/research/grand-challenges.md)
+- [Research programmes](docs/research/programmes.md)
 - [Research roadmap](docs/roadmap/README.md)
-- [How work is managed](CONTRIBUTING.md)
+- [Project operating model](project/README.md)
+- [Contributing](CONTRIBUTING.md)
 - [Glossary](docs/reference/glossary.md)
-- [Bibliography and literature review](publications/README.md)
-- [Software and computational infrastructure](software/README.md)
 
-## Repository structure
+## Repository architecture
 
 ```text
 .
 ├── README.md
 ├── CONTRIBUTING.md
 ├── GOVERNANCE.md
+├── LICENSING.md
 ├── mkdocs.yml
 ├── requirements-docs.txt
-├── docs/                  # Canonical field knowledge and research documentation
-├── publications/          # Manuscripts, preprints, reviews and publication records
+├── docs/                  # Public-facing, curated knowledge
+├── research/              # Research proposals, studies and workstreams
+├── publications/          # Bibliography, manuscripts, preprints and reviews
 ├── software/              # Software projects, specifications and experiments
-├── research/              # Research programmes, workstreams and study records
-├── data/                  # Dataset catalogue, schemas and provenance (not bulk data)
-├── protocols/             # Reproducible computational and experimental protocols
-├── project/               # Roadmaps, milestones, sprint records and decision log
+├── data/                  # Dataset catalogue, schemas and provenance
+├── protocols/             # Reproducible computational/experimental methods
+├── project/               # Repository-native planning and delivery management
 ├── templates/             # Reusable research and project templates
-├── .github/               # Issue templates, pull request template and automation
-└── site/                  # Generated site output (not committed)
+├── scripts/               # Validation and maintenance utilities
+├── .github/workflows/     # CI and GitHub Pages deployment
+└── site/                  # Generated website output (not source; not committed)
 ```
 
-## Knowledge model
+## One repository, one source of truth
 
-The repository distinguishes:
+All durable field knowledge and project-management records live in this repository. The project does **not** use GitHub Issues or GitHub Projects.
 
-1. **Foundational knowledge** — definitions, theory, ontology and disciplinary boundaries.
-2. **Research knowledge** — questions, hypotheses, methods, results and limitations.
-3. **Evidence** — publications, datasets, protocols and reproducible outputs.
-4. **Implementation** — software, models, simulations and technical specifications.
-5. **Operations** — programmes, workstreams, milestones, sprints, decisions and reviews.
+- Work items are Markdown records in `project/work-items/`.
+- Workstreams are documented in `project/workstreams/`.
+- Milestones are records in `project/milestones/`.
+- Sprints have plans and reviews in `project/sprints/`.
+- The strategic roadmap and decision log live in `project/`.
+- Git history records authorship and change history.
+- A work item's YAML front matter is its authoritative status and metadata; do not maintain a competing spreadsheet or board.
 
-Markdown is the canonical format for human-readable knowledge. Source code, machine-readable schemas and datasets remain in their native formats. The website is a generated presentation of the repository, not a separate source of truth.
+The repository's Markdown and structured text are canonical. The website is a generated view of those sources, not a second knowledge base.
 
 ## Website
 
-The documentation site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and published through GitHub Pages using GitHub Actions. Its source is the Markdown and configuration maintained in this repository.
-
-After enabling GitHub Pages, select **GitHub Actions** as the deployment source in repository Settings → Pages. The workflow builds and deploys the site on pushes to the default branch and supports manual deployment.
-
-## Project management
-
-GitHub Issues are the authoritative task and defect tracker. Use labels to classify work by type, domain, priority and status. Use GitHub Milestones for release and research-cycle outcomes, and a GitHub Project board for cross-workstream planning and sprint execution.
-
-The `project/` directory preserves durable planning artefacts and decisions in version control. GitHub's live issue and project state remains authoritative for assignment and execution status; do not duplicate mutable task state in Markdown.
+The documentation portal uses [MkDocs Material](https://squidfunk.github.io/mkdocs-material/), with configuration in `mkdocs.yml` and dependencies in `requirements-docs.txt`. GitHub Actions builds the site, validates links/navigation through strict MkDocs mode, and deploys it to GitHub Pages. Enable Pages with **GitHub Actions** as the deployment source.
 
 ## Research integrity
 
-All claims must distinguish established evidence, interpretation, hypothesis and speculation. Computational demonstrations do not by themselves establish physical or biological viability. Record assumptions, model boundaries, validation methods, uncertainty and provenance. See [Research integrity](docs/governance/research-integrity.md).
+Distinguish empirical evidence, established theory, interpretation, hypothesis, proposed formalism and speculation. A computational demonstration does not by itself establish physical or biological viability. Record assumptions, model boundaries, validation, uncertainty, provenance and limitations. See [Research integrity](docs/governance/research-integrity.md).
 
-## Contributing
+## Licensing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. Substantive scientific changes should be traceable to a research question, issue or publication. Prefer small, reviewable changes and preserve citations and provenance.
-
-## Licence
-
-Licensing is to be selected explicitly before software, datasets or publications are released. See [LICENSING.md](LICENSING.md) for the proposed policy and outstanding decisions.
+The repository's visibility does not itself grant reuse rights. Software, documentation, data and publications may require different licences. See [LICENSING.md](LICENSING.md) before contributing material intended for public release.
