@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const source = fs.readFileSync("docs/javascripts/cx-morphology.js", "utf8");
 const window = {};
-vm.runInNewContext(source, { window, Math, Path2D: class Path2D {} });
+vm.runInNewContext(source, { window, Math, Path2D: class Path2D {}, TypeError, RangeError });
 const { createSoftChain } = window.CXMorphology;
 
 function simulate(frameDelta, frames) {
