@@ -1,6 +1,6 @@
 # L03 — Granular locomotion: burrowing intruder
 
-**Experiment ID:** CX-LOCO-0003  
+**Experiment ID:** CXL-0003  
 **Status:** Model specification; implementation pending  
 **Evidence class:** Physically grounded granular-mechanics model with calibrated approximation  
 **Primary modality:** Granular / porous-medium locomotion
