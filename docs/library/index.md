@@ -9,6 +9,7 @@ It is deliberately broader than a conventional astrobiology reading list. CX is 
 ## Browse the collection
 
 - [Foundational literature: annotated guide](foundational-literature.md) — authors, works, intellectual contributions, CX relevance and evidential cautions.
+- [Simulated locomotion across modalities](simulated-locomotion.md) — mechanics, body plans, propulsion, control, energetics, computational methods and validation across terrestrial, aquatic, aerial, granular, interfacial, microbial and collective movement.
 - [Lenia and its variants](lenia-and-its-variants.md) — dedicated introduction to continuous cellular automata, interactive demonstrations, mathematical foundations, principal variants, research extensions and CX relevance.
 - [Computational cosmologies and generative ontologies](computational-cosmologies-and-generative-ontologies.md) — cellular automata, generative rules, computational irreducibility, artificial life, digital-physics hypotheses, temporal novelty and world-generating systems.
 - [Biological atlases and integrative data infrastructure](biological-atlases-and-integrative-data-infrastructure.md) — Virtual Fly Brain and design principles for spatially registered, ontology-backed, provenance-preserving scientific knowledge systems.
