@@ -37,5 +37,32 @@
     }
     ctx.beginPath();ctx.arc(points[points.length-1][0],points[points.length-1][1],radius*.13,0,Math.PI*2);ctx.fillStyle=highlight;ctx.fill();
   }
-  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody});
+
+  // A light Verlet chain for flexible bodies. It is deliberately small and
+  // visually oriented: constraints preserve a soft silhouette, not anatomy.
+  function createSoftChain(initialPoints, options={}) {
+    const damping=options.damping??.92;
+    const spring=options.spring??34;
+    const iterations=options.iterations??4;
+    const particles=initialPoints.map(p=>({x:p[0],y:p[1],px:p[0],py:p[1]}));
+    const lengths=particles.slice(1).map((p,i)=>Math.hypot(p.x-particles[i].x,p.y-particles[i].y));
+    function step(targets,dt) {
+      const h=Math.max(0,Math.min(.04,dt||0));
+      if(!h){targets.forEach((t,i)=>{particles[i].x=t[0];particles[i].y=t[1];particles[i].px=t[0];particles[i].py=t[1];});return particles;}
+      particles.forEach((p,i)=>{
+        const vx=(p.x-p.px)*damping,vy=(p.y-p.py)*damping;
+        p.px=p.x;p.py=p.y;
+        p.x+=vx+(targets[i][0]-p.x)*spring*h*h;
+        p.y+=vy+(targets[i][1]-p.y)*spring*h*h;
+      });
+      for(let pass=0;pass<iterations;pass++)for(let i=0;i<particles.length-1;i++){
+        const a=particles[i],b=particles[i+1],dx=b.x-a.x,dy=b.y-a.y;
+        const d=Math.hypot(dx,dy)||1,correction=(d-lengths[i])/d*.5;
+        a.x+=dx*correction;a.y+=dy*correction;b.x-=dx*correction;b.y-=dy*correction;
+      }
+      return particles;
+    }
+    return Object.freeze({step,particles});
+  }
+  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain});
 })();
