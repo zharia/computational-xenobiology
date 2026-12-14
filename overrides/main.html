@@ -20,9 +20,6 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ seo_title | e }} | {{ config.site_name }}">
   <meta name="twitter:description" content="{{ seo_description | e }}">
-  <meta name="twitter:site" content="@computationalxenobiology">
-  <meta name="twitter:creator" content="@computationalxenobiology">
-  <meta property="og:updated_time" content="{{ page.meta.date or '' }}">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,10 +43,10 @@
       },
       {
         "@type": "WebPage",
-        "@id": "{{ canonical }}#webpage",
-        "url": "{{ canonical }}",
-        "name": "{{ seo_title | e }}",
-        "description": "{{ seo_description | e }}",
+        "@id": {{ (canonical ~ "#webpage") | tojson }},
+        "url": {{ canonical | tojson }},
+        "name": {{ seo_title | tojson }},
+        "description": {{ seo_description | tojson }},
         "isPartOf": {"@id": "https://zharia.github.io/computational-xenobiology/#website"},
         "inLanguage": "en"
       }
