@@ -81,7 +81,17 @@
     }
     function drawGranular(dt=0){
       const c=ctx("granular"),a=val("cx-granular-amplitude");base("granular","#e8dfd0","#c8b89f");
-      const targets=[];for(let i=0;i<=48;i++){const x=75+i*13.4;targets.push([x,140+Math.sin((x-75)/645*Math.PI*3-time*2)*a*230]);}
+      const targets=[];
+      // A travelling wave begins at the head and passes down the body towards the tail.
+      // The tapered envelope keeps the leading end readable while the mid-body supplies thrust.
+      for(let i=0;i<=48;i++){
+        const along=i/48,baseX=75+along*645;
+        const phase=along*Math.PI*2*1.35-time*2.6;
+        const envelope=.22+.78*Math.pow(Math.sin(Math.PI*along),.7);
+        const lateral=Math.sin(phase)*a*112*envelope;
+        const longitudinal=Math.cos(phase)*a*5*envelope;
+        targets.push([baseX+longitudinal,140+lateral]);
+      }
       if(!granularChain)granularChain=window.CXMorphology.createSoftChain(targets,{follow:34,compliance:0.00002,iterations:5,substeps:2});
       const particles=granularChain.step(targets,dt);
       const pts=particles.map(p=>[p.x,p.y]);
@@ -115,6 +125,13 @@
         c.fillStyle="rgba(255,245,225,.38)";c.fill();
       });
       window.CXMorphology.segmentedBody(c,pts,15,C.copper,"#f0c7a9");
+      // Give the leading end a small, unmistakable head so the wave has a direction.
+      const head=pts[0],next=pts[2],heading=Math.atan2(next[1]-head[1],next[0]-head[0]);
+      c.save();c.translate(head[0],head[1]);c.rotate(heading);
+      c.beginPath();c.ellipse(2,0,14,10,0,0,Math.PI*2);c.fillStyle="#dba98c";c.fill();c.strokeStyle="#875f50";c.lineWidth=1.5;c.stroke();
+      c.beginPath();c.arc(7,-3,2.1,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      c.beginPath();c.arc(7.6,-3.6,.7,0,Math.PI*2);c.fillStyle="#fff";c.fill();
+      c.restore();
       path("granular",pts.map(([x,y])=>[x,y-2]),"#e6b89d",2);
       text("granular","A FLEXIBLE BODY PUSHES THROUGH GRAINS");
       out("cx-granular-readout",a>.34?"A bold, flexible wave pushes through the shifting grains.":a<.12?"A small ripple slips between the grains.":"The body flexes as its wave travels forward.");
