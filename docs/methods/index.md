@@ -9,6 +9,7 @@ The methods layer now defines three complementary contracts:
 - [Scientific Knowledge Model](knowledge-model.md) — how CX represents concepts, claims, architectures, substrates, models, evidence and their relationships.
 - [Computational Model Specification](computational-model-specification.md) — how a computational model declares its semantics, assumptions, scales, boundaries, transformations and validation requirements.
 - [Units, Quantities and Dimensional Consistency](units-and-quantities.md) — how quantities are defined, dimensioned, expressed, converted and checked across models and data.
+- [Mathematical notation](mathematical-notation.md) — site-wide LaTeX authoring conventions and MathJax rendering.
 
 The knowledge model describes scientific records; the computational model specification describes the models those records may reference; the units standard governs the meaning and interoperability of numerical quantities. None mandates a particular database, simulator or programming language.
 
