@@ -226,7 +226,8 @@
       const delta = Math.min(0.05, (timestamp - last) / 1000 || 0);
       last = timestamp;
       phase += delta;
-      drawWalk(phase);
+      if (!slip.failed) { let rem=delta; while (rem>1e-9) { const h=Math.min(slipDt,rem); stepSlip(h); rem-=h; } }
+      drawWalk();
       drawSquirmer(phase);
       drawGranular(phase);
       raf = window.requestAnimationFrame(frame);
