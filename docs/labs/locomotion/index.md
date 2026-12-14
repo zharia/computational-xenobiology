@@ -1,0 +1,106 @@
+# CX Locomotion Laboratory
+
+**Status:** Experimental research interface, v0.1. These demonstrations are deliberately small, inspectable models. They are not validated organism simulators.
+
+The laboratory investigates a common question through different physical descriptions:
+
+> How can an embodied system produce controlled displacement by exchanging momentum with its environment?
+
+The answer depends on the medium. The laboratory therefore shares a description and comparison protocol, not a universal physics engine.
+
+## First comparative experiments
+
+<div class="cx-lab" id="cx-locomotion-lab">
+  <p class="cx-lab-intro">Change the parameters, run each model, and compare what the model actually computes. Each panel states its abstraction and its omissions.</p>
+  <section class="cx-lab-panel" aria-labelledby="cx-lab-terrestrial-title">
+    <div class="cx-lab-heading"><span>01 / SUBSTRATE</span><h2 id="cx-lab-terrestrial-title">Terrestrial gait kinematics</h2></div>
+    <p>A phase-coupled gait generator produces alternating foot trajectories. This is a kinematic CPG-inspired demonstration: it visualises coordination, not contact forces, balance or a dynamically stable gait.</p>
+    <canvas id="cx-lab-walk" width="720" height="260" role="img" aria-label="Animated schematic of a two-legged walking gait"></canvas>
+    <div class="cx-lab-controls">
+      <label>Stride frequency <output id="cx-walk-frequency-value">1.5 Hz</output><input id="cx-walk-frequency" type="range" min="0.5" max="3" step="0.1" value="1.5"></label>
+      <label>Phase offset <output id="cx-walk-phase-value">180°</output><input id="cx-walk-phase" type="range" min="90" max="270" step="5" value="180"></label>
+      <button type="button" data-cx-action="walk-toggle">Pause</button>
+      <button type="button" data-cx-action="walk-reset">Reset</button>
+    </div>
+    <p class="cx-lab-readout" id="cx-walk-readout" aria-live="polite">Alternating gait · phase offset 180°</p>
+    <details><summary>Model and assumptions</summary><p>Each leg follows a periodic swing trajectory with a sinusoidal stance-to-swing proxy. The phase offset determines inter-limb coordination. There is no rigid-body integration, collision detection, friction cone, actuator torque, energetic accounting or feedback controller. A next-stage SLIP model should add body dynamics and explicit stance forces.</p></details>
+  </section>
+  <section class="cx-lab-panel" aria-labelledby="cx-lab-squirmer-title">
+    <div class="cx-lab-heading"><span>02 / LOW-REYNOLDS-NUMBER FLUID</span><h2 id="cx-lab-squirmer-title">Squirmer propulsion</h2></div>
+    <p>The classical axisymmetric squirmer prescribes tangential surface slip. In the two-mode model, the first mode sets swimming speed, while the second changes the leading stresslet character.</p>
+    <canvas id="cx-lab-squirmer" width="720" height="260" role="img" aria-label="Schematic squirmer body with tangential surface slip vectors"></canvas>
+    <div class="cx-lab-controls">
+      <label>First slip mode B₁ <output id="cx-squirmer-b1-value">1.0</output><input id="cx-squirmer-b1" type="range" min="-2" max="2" step="0.1" value="1"></label>
+      <label>Mode ratio β = B₂/B₁ <output id="cx-squirmer-beta-value">0.0</output><input id="cx-squirmer-beta" type="range" min="-5" max="5" step="0.1" value="0"></label>
+      <button type="button" data-cx-action="squirmer-reset">Reset</button>
+    </div>
+    <p class="cx-lab-readout" id="cx-squirmer-readout" aria-live="polite">Swimming speed U = 0.667 (radius and viscosity normalised).</p>
+    <details><summary>Model and assumptions</summary><p>For the classical two-mode spherical squirmer with the usual slip-velocity convention, U = 2B₁/3. β classifies the leading stresslet: pusher-like for β &lt; 0, neutral for β = 0, and puller-like for β &gt; 0. The graphic shows prescribed surface slip directions, not a numerically solved fluid velocity field. It assumes a spherical body in an unbounded Newtonian fluid at negligible Reynolds number; boundaries, non-Newtonian rheology, Brownian motion and fluid–structure coupling are absent.</p></details>
+  </section>
+  <section class="cx-lab-panel" aria-labelledby="cx-lab-granular-title">
+    <div class="cx-lab-heading"><span>03 / GRANULAR MEDIUM</span><h2 id="cx-lab-granular-title">Undulatory granular propulsion</h2></div>
+    <p>A slender body propagates a travelling wave through a medium with anisotropic resistance. The reduced-order resistive-force model illustrates why the relation between normal and tangential resistance matters.</p>
+    <canvas id="cx-lab-granular" width="720" height="260" role="img" aria-label="Undulating body moving through a granular medium"></canvas>
+    <div class="cx-lab-controls">
+      <label>Wave amplitude <output id="cx-granular-amplitude-value">0.20</output><input id="cx-granular-amplitude" type="range" min="0.05" max="0.45" step="0.01" value="0.2"></label>
+      <label>Normal/tangential resistance <output id="cx-granular-ratio-value">2.0</output><input id="cx-granular-ratio" type="range" min="1" max="6" step="0.1" value="2"></label>
+      <button type="button" data-cx-action="granular-reset">Reset</button>
+    </div>
+    <p class="cx-lab-readout" id="cx-granular-readout" aria-live="polite">Illustrative propulsion proxy; not a calibrated granular speed prediction.</p>
+    <details><summary>Model and assumptions</summary><p>The body centreline is a travelling sinusoid. Local resistive forces are estimated using distinct tangential and normal drag coefficients, then integrated along the body to estimate the translation that makes net longitudinal force vanish. This is a pedagogical anisotropic-resistance approximation, not a granular constitutive solver. It omits discrete grains, contact networks, frictional hysteresis, jamming, gravity, inertia and rate-dependent rheology. Quantitative predictions require calibration against experiments or DEM.</p></details>
+  </section>
+</div>
+
+## A common scientific description
+
+Every laboratory experiment must disclose the following. The record is independent of the software implementation.
+
+| Required field | What must be stated |
+|---|---|
+| Research question | The bounded question the experiment can answer |
+| Evidence class | Observed, reconstructed, plausible extrapolation, constrained hypothetical or speculative sandbox |
+| Medium and environment | Composition, phase, density, viscosity/rheology, pressure, temperature, gravity and relevant fields |
+| Geometry and body | Shape, dimensions, topology, deformability and reference frame |
+| Governing formulation | Equations, approximations, constitutive laws and coupling terms |
+| Actuation and energy | Propulsion mechanism, power source, work input and losses |
+| Control and sensing | Controller, observations, noise, latency and information available |
+| Initial/boundary conditions | Domain, boundaries, interfaces, initial state and forcing |
+| Scales and units | Characteristic lengths/times, discretisation, quantity kinds, dimensions and units |
+| Numerical method | Solver, time step, mesh/particles, tolerances and convergence evidence |
+| Outputs and metrics | Defined observables, derived metrics and comparison basis |
+| Verification and validation | Analytical limits, benchmarks, convergence, calibration and empirical targets |
+| Provenance | Source revision, parameters, data, configuration, seed and run manifest |
+| Limitations | Omitted mechanisms, validity domain and known failure conditions |
+
+This extends the [Computational Model Specification](../methods/computational-model-specification.md); it does not replace it.
+
+## Comparison protocol
+
+1. **Match the question before matching the algorithm.** Compare methods only when they address the same target behaviour and operating regime.
+2. **Separate physical fidelity from computational convenience.** A fast reduced-order model and a high-resolution solver answer different questions.
+3. **Compare observables, not appearances.** Use displacement, force, power, transport cost, stability, robustness and uncertainty where they are defined and relevant.
+4. **Expose the constitutive model.** Contact law, fluid rheology and granular resistance are not implementation details; they are part of the scientific claim.
+5. **Perform numerical checks.** Report time-step/mesh/particle convergence, conservation or force-balance residuals, sensitivity and stochastic variability.
+6. **State the validity envelope.** A model calibrated for one medium, scale or regime must not silently migrate to another.
+
+### Initial comparison matrix
+
+| Experiment | Current model | Appropriate next competitor | Decisive comparison |
+|---|---|---|---|
+| Substrate gait | Phase-coupled kinematic gait | SLIP template, then rigid-body contact + MPC | Stability, speed, energy and disturbance recovery |
+| Microscale swimming | Classical two-mode squirmer relation | Boundary-element or regularised-Stokeslet solver | Swimming speed, flow field and stresslet under identical slip |
+| Granular undulation | Anisotropic resistive-force approximation | DEM coupled to body dynamics | Net thrust, speed and sensitivity to grain/contact parameters |
+
+## Research questions
+
+- At what combinations of gravity, viscosity, density and body scale do terrestrial gait templates cease to be useful?
+- Which propulsion mechanisms remain effective in highly viscous, viscoelastic, yield-stress or granular media?
+- How do environmental heterogeneity and uncertain constitutive laws alter locomotor robustness?
+- When does collective motion emerge from local interactions, and when is apparent migration better described as growth or pattern propagation?
+- Which observations would distinguish competing mechanisms in an unfamiliar environment?
+
+## Scientific status
+
+The interactive panels are **executable conceptual demonstrations**, not validated biological or geophysical models. Their parameters are illustrative and mostly dimensionless. In particular, the granular panel is a deliberately simplified resistive-force approximation; granular media often exhibit nonlocal, history-dependent and frictional behaviour that cannot be reduced to a Newtonian-fluid analogy. The terrestrial panel is kinematic, not a dynamic walking simulation. The squirmer panel uses a standard analytical swimming-speed relation but does not solve the surrounding Stokes flow.
+
+The next implementation increment is to replace each reduced model with a paired, independently verifiable solver while retaining the same experiment record and observables.
