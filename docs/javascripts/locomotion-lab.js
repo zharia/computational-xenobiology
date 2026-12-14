@@ -97,19 +97,38 @@
       out("cx-granular-readout",a>.34?"A bold, flexible wave pushes through the shifting grains.":a<.12?"A small ripple slips between the grains.":"The body flexes as its wave travels forward.");
     }
         function drawGlide(){
-      const c=ctx("glide"),b=val("cx-glide-breeze");base("glide","#dcebf0","#e9e5d6");
+      const c=ctx("glide"),b=val("cx-glide-breeze");
+      base("glide","#dcebf0","#e9e5d6");
       c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
       for(let i=0;i<5;i++){const y=50+i*35,pts=[];for(let x=0;x<=720;x+=10)pts.push([x,y+Math.sin(x*.012-time*.65+i)*13*b]);path("glide",pts,"rgba(77,130,157,.45)",2);}
-      const x=355+Math.sin(time*.38)*120,y=126-Math.sin(time*.7)*24*b;
-      window.CXMorphology.membrane(c,x-12,y,x-155,y-8*b,time,28*b,"#78aabd",.72);
-      window.CXMorphology.membrane(c,x+12,y,x+155,y-8*b,time+1.1,28*b,"#78aabd",.72);
-      path("glide",[[x-12,y],[x-82,y-26*b],[x-155,y-8*b]],C.blue,4);
-      path("glide",[[x+12,y],[x+82,y-26*b],[x+155,y-8*b]],C.blue,4);
-      c.beginPath();c.ellipse(x,y,21,10,-.08,0,Math.PI*2);c.fillStyle=C.copper;c.fill();c.strokeStyle=C.ink;c.lineWidth=1.5;c.stroke();
-      c.beginPath();c.arc(x+20,y-4,7,0,Math.PI*2);c.fillStyle="#d9b39b";c.fill();
-      path("glide",[[x-155,y-8*b],[x-171,y-17*b]],C.blue,3);path("glide",[[x+155,y-8*b],[x+171,y-17*b]],C.blue,3);
-      text("glide","FOLLOW THE FLOW OF AIR");
-      out("cx-glide-readout",b>1.5?"The stronger breeze carries it higher.":b<.5?"The air is still; the glide grows shorter.":"It spreads its wings and rides the moving air.");
+      const x=355+Math.sin(time*.38)*120,y=126-Math.sin(time*.7)*18*b;
+      const phase=time*1.05, leftBeat=Math.sin(phase-.34),rightBeat=Math.sin(phase+.22);
+      const leftTipY=y-7*b+leftBeat*12*b,rightTipY=y-7*b+rightBeat*12*b;
+      const leftLift=22*b+Math.max(0,leftBeat)*8*b,rightLift=22*b+Math.max(0,rightBeat)*8*b;
+      const leftTip=[x-157,leftTipY],rightTip=[x+157,rightTipY];
+      // Each wing has its own phase: the two membranes flex independently.
+      window.CXMorphology.membrane(c,x-13,y-3,leftTip[0],leftTip[1],phase-.34,leftLift,"#78aabd",.78);
+      window.CXMorphology.membrane(c,x+13,y-3,rightTip[0],rightTip[1],phase+.22,rightLift,"#78aabd",.78);
+      // Main spars and secondary ribs articulate the membrane instead of leaving it as a flat sheet.
+      const wings=[{sign:-1,tip:leftTip,beat:leftBeat},{sign:1,tip:rightTip,beat:rightBeat}];
+      wings.forEach(w=>{
+        const sx=x+w.sign*13,tx=w.tip[0],ty=w.tip[1],elbowX=x+w.sign*78,elbowY=y-15+w.beat*5*b;
+        path("glide",[[sx,y-2],[elbowX,elbowY],[tx,ty]],"#416f83",4);
+        c.beginPath();c.arc(elbowX,elbowY,4.5,0,Math.PI*2);c.fillStyle="#d7a58a";c.fill();c.strokeStyle="#416f83";c.lineWidth=1.4;c.stroke();
+        for(let i=1;i<=4;i++){
+          const t=i/5,rx=sx+(tx-sx)*t,ry=(y-3)+(ty-y+3)*t;
+          const bend=Math.sin(phase*1.3+i*.8)*3*b;
+          path("glide",[[sx,y-2],[rx,ry+bend]],"rgba(235,248,248,.8)",1.35);
+        }
+        path("glide",[[sx,y+1],[sx+w.sign*24,y+8+w.beat*3*b]],"#416f83",2);
+      });
+      // Narrow body, head and a small steering tail remain visually distinct from the wings.
+      c.beginPath();c.ellipse(x,y,23,9,-.05,0,Math.PI*2);c.fillStyle=C.copper;c.fill();c.strokeStyle=C.ink;c.lineWidth=1.5;c.stroke();
+      c.beginPath();c.arc(x+22,y-4,7,0,Math.PI*2);c.fillStyle="#d9b39b";c.fill();c.strokeStyle=C.ink;c.lineWidth=1;c.stroke();
+      path("glide",[[x-20,y+2],[x-43,y+8+Math.sin(phase)*3*b],[x-61,y+5]],C.copper,3);
+      c.beginPath();c.arc(x+25,y-5,1.8,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      text("glide","FLEXIBLE WINGS · MOVING AIR");
+      out("cx-glide-readout",b>1.5?"The stronger breeze lifts the broad, flexible wings.":b<.5?"With little air moving, the wings settle into a quiet glide.":"The wing supports hold shape while each membrane flexes with the air.");
     }
     function drawJet(){
       const c=ctx("jet"),power=val("cx-jet-pulse");
