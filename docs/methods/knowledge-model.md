@@ -137,7 +137,7 @@ The SKM does not decide what life is, establish that a proposed architecture is 
 
 ## Relationship to UEWS
 
-The design takes inspiration from UEWS's structured scientific-page metadata, explicit semantic layer and navigable relationship between concepts and implementation. CX retains its own evidence hierarchy and domain semantics. UEWS-specific theories, field formalisms and software architectures are not imported by this specification.
+The design takes inspiration from UEWS's structured scientific-page metadata, explicit semantic layer and navigable relationship between concepts and implementation. The [UEWS repository](https://github.com/zharia/UEWS) is retained as a design reference, not as an authority for CX's scientific definitions. CX retains its own evidence hierarchy and domain semantics. UEWS-specific theories, field formalisms and software architectures are not imported by this specification.
 
 ## Revision criteria
 
