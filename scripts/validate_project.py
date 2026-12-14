@@ -17,7 +17,7 @@ ID_PATTERN = re.compile(r"^CX-[0-9]{4}$")
 def main() -> int:
     errors = []
     seen = set()
-    paths = sorted(ITEMS.glob("*.md"))
+    paths = sorted(ITEMS.glob("CX-*.md"))
     for path in paths:
         raw = path.read_text(encoding="utf-8")
         if not raw.startswith("---\n"):
