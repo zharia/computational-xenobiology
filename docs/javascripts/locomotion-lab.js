@@ -178,12 +178,53 @@
       out("cx-jet-readout",contraction>.72?"The bell contracts and sends a strong jet of water below.":contraction<.16?"The bell relaxes and draws water back in.":"A gentle pulse sends a small stream behind it.");
     }
     function drawSwarm(dt){
-      const c=ctx("swarm"),follow=val("cx-swarm-follow");base("swarm","#132b39","#244b59",true);
-      const copy=swarm.map(p=>({...p}));
-      swarm.forEach((p,i)=>{let sx=0,sy=0,n=0;copy.forEach((q,j)=>{if(i!==j&&Math.hypot(q.x-p.x,q.y-p.y)<130){sx+=Math.cos(q.a);sy+=Math.sin(q.a);n++;}});if(n){const target=Math.atan2(sy,sx);let d=Math.atan2(Math.sin(target-p.a),Math.cos(target-p.a));p.a+=d*Math.min(1,dt*follow*1.7);}p.x+=Math.cos(p.a)*dt*30;p.y+=Math.sin(p.a)*dt*30;if(p.x<20||p.x>700)p.a=Math.PI-p.a;if(p.y<20||p.y>260)p.a=-p.a;p.x=Math.max(20,Math.min(700,p.x));p.y=Math.max(20,Math.min(260,p.y));});
+      const c=ctx("swarm"),follow=val("cx-swarm-follow");
+      base("swarm","#132b39","#244b59",true);
+      // Snapshot positions and headings so every creature responds to the same frame.
+      const neighbours=swarm.map(p=>({x:p.x,y:p.y,a:p.a}));
+      const viewRadius=118,separationRadius=34,speed=30;
+      const turnRate=(.25+follow*1.05);
+      swarm.forEach((p,i)=>{
+        let alignX=0,alignY=0,cohereX=0,cohereY=0,sepX=0,sepY=0,count=0,close=0;
+        for(let j=0;j<neighbours.length;j++){
+          if(i===j)continue;
+          const q=neighbours[j],dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy;
+          if(d2<1||d2>viewRadius*viewRadius)continue;
+          const d=Math.sqrt(d2);
+          alignX+=Math.cos(q.a);alignY+=Math.sin(q.a);
+          cohereX+=q.x;cohereY+=q.y;count++;
+          if(d<separationRadius){const weight=(separationRadius-d)/separationRadius;sepX-=(dx/d)*weight;sepY-=(dy/d)*weight;close++;}
+        }
+        let steerX=0,steerY=0;
+        if(count){
+          const alignLength=Math.hypot(alignX,alignY)||1;
+          alignX/=alignLength;alignY/=alignLength;
+          const cx=cohereX/count-p.x,cy=cohereY/count-p.y,cohereLength=Math.hypot(cx,cy)||1;
+          const sepLength=Math.hypot(sepX,sepY)||1;
+          // Separation prevents crowding; alignment shares heading; cohesion keeps the group connected.
+          steerX=alignX*.9+(close?sepX/sepLength*1.9:0)+(cohereLength>1?cx/cohereLength*.32:0);
+          steerY=alignY*.9+(close?sepY/sepLength*1.9:0)+(cohereLength>1?cy/cohereLength*.32:0);
+        }else{steerX=Math.cos(p.a);steerY=Math.sin(p.a);}
+        // A soft inward pressure avoids hard wall reflections and edge-hugging.
+        const margin=58;
+        if(p.x<margin)steerX+=(margin-p.x)/margin*1.8;
+        if(p.x>W-margin)steerX-=(p.x-(W-margin))/margin*1.8;
+        if(p.y<margin)steerY+=(margin-p.y)/margin*1.8;
+        if(p.y>H-margin)steerY-=(p.y-(H-margin))/margin*1.8;
+        if(Math.hypot(steerX,steerY)>.001&&follow>.001){
+          const target=Math.atan2(steerY,steerX);
+          const delta=Math.atan2(Math.sin(target-p.a),Math.cos(target-p.a));
+          const maxTurn=turnRate*Math.min(Math.max(dt,0),.04);
+          p.a+=Math.max(-maxTurn,Math.min(maxTurn,delta));
+        }
+        p.x+=Math.cos(p.a)*speed*dt;
+        p.y+=Math.sin(p.a)*speed*dt;
+        p.x=Math.max(14,Math.min(W-14,p.x));
+        p.y=Math.max(14,Math.min(H-14,p.y));
+      });
       swarm.forEach((p,i)=>{c.save();c.translate(p.x,p.y);c.rotate(p.a);c.shadowColor="#77b7d2";c.shadowBlur=9;c.fillStyle=i%4===0?"#e0c09e":i%4===1?"#9bcbd3":i%4===2?"#a8c99d":"#c0b4df";c.strokeStyle="rgba(225,245,245,.65)";c.lineWidth=1;c.beginPath();if(i%4===0){c.ellipse(0,0,8,4,0,0,Math.PI*2);c.moveTo(-7,0);c.lineTo(-14,-5);c.lineTo(-12,0);c.lineTo(-14,5);c.closePath();}else if(i%4===1){c.moveTo(11,0);c.lineTo(-7,-5);c.lineTo(-4,0);c.lineTo(-7,5);c.closePath();}else if(i%4===2){c.ellipse(0,0,7,5,0,0,Math.PI*2);c.moveTo(-5,0);c.lineTo(-12,-4);c.lineTo(-10,0);c.lineTo(-12,4);c.closePath();}else{c.moveTo(9,0);c.quadraticCurveTo(1,-8,-8,-4);c.quadraticCurveTo(-5,0,-8,4);c.quadraticCurveTo(2,8,9,0);c.closePath();}c.fill();c.stroke();c.restore();});
       text("swarm","DIFFERENT CREATURES · SHARED MOTION",20,25,"#dcebf0");
-      out("cx-swarm-readout",follow>1.5?"The group turns as one flowing shape.":follow<.5?"The companions wander more independently.":"Each follows nearby companions. Together, they flow.");
+      out("cx-swarm-readout",follow>1.5?"The group turns as one flowing shape.":follow<.5?"The companions wander more independently.":"Nearby companions keep together while giving one another room.");
     }
     function render(dt=0){drawWalk();drawSquirmer();drawGranular(dt);drawGlide();drawJet();drawSwarm(dt);}
     function labels(){out("cx-slip-stiffness-value",val("cx-slip-stiffness").toFixed(0));out("cx-squirmer-b1-value",val("cx-squirmer-b1").toFixed(1));out("cx-granular-amplitude-value",val("cx-granular-amplitude").toFixed(2));out("cx-glide-breeze-value",val("cx-glide-breeze").toFixed(1));out("cx-jet-pulse-value",val("cx-jet-pulse").toFixed(1));out("cx-swarm-follow-value",val("cx-swarm-follow").toFixed(1));render();}
