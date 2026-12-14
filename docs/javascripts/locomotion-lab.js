@@ -50,7 +50,7 @@
     }
 
     function makeRunner() {
-      return {x:0,y:0.91,vx:2.2,vy:0.15,footX:0.2,stance:true,cleared:false,time:0,steps:0,failed:false,trail:[],phase:0,touchdownAngle:read("cx-slip-angle")*Math.PI/180};
+      return {x:0,y:0.91,vx:read("cx-slip-speed"),vy:0.15,footX:0.2,stance:true,cleared:false,time:0,steps:0,failed:false,trail:[],phase:0,touchdownAngle:read("cx-slip-angle")*Math.PI/180};
     }
     let runners=[makeRunner(),makeRunner()];
     const slipDt=1/600;
@@ -213,6 +213,7 @@
 
     function updateLabels() {
       output("cx-slip-stiffness-value", read("cx-slip-stiffness").toFixed(0));
+      output("cx-slip-speed-value", read("cx-slip-speed").toFixed(1));
       output("cx-slip-gravity-value", read("cx-slip-gravity").toFixed(1));
       output("cx-slip-angle-value", read("cx-slip-angle").toFixed(0) + "°");
       output("cx-slip-control-amplitude-value", read("cx-slip-control-amplitude").toFixed(0) + "°");
