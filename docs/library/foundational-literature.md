@@ -61,6 +61,8 @@ Information theory and computation provide formal tools for describing signals, 
 - **John von Neumann — *Theory of Self-Reproducing Automata* (1966).** A foundational treatment of self-reproduction in formal automata.
 - **Edwin T. Jaynes — “Information Theory and Statistical Mechanics” (1957).** Connects information-theoretic reasoning and statistical mechanics.
 - **Seth Lloyd — *Programming the Universe* (2006).** Explores the universe as a physical information-processing system; distinguish the interpretive thesis from specific physical results.
+- **John Horton Conway — “The Game of Life” (introduced in 1970; popularised by Martin Gardner).** A cellular automaton with local birth and survival rules that produces persistent structures, oscillators, propagating patterns and complex interactions. Its importance for CX is methodological: global behaviour can emerge from local interactions without a central controller. It is a mathematical model, not a model of terrestrial biology by default. See Gardner's original *Scientific American* presentation and the scholarly overview in *Scholarpedia*.
+- **Stephen Wolfram — “Universality and Complexity in Cellular Automata” (1984), *Physica D*, 10, 1–35; “Statistical Mechanics of Cellular Automata” (1983), *Reviews of Modern Physics*, 55, 601–644; and *A New Kind of Science* (2002).** Develops a computational-experimental programme around cellular automata, simple programs, universality and computational irreducibility. This is directly useful for exploring how simple local rules generate complex dynamics and for recognising when simulation itself may be the principal route to understanding. Wolfram's broader Principle of Computational Equivalence and later claims about fundamental physics remain proposals to assess critically, not settled scientific consensus.
 
 ## 5. Complexity, emergence and adaptive systems
 
@@ -119,6 +121,9 @@ These sources are included because they enlarge the range of hypotheses that can
 - **Gregory L. Matloff — “Can Panpsychism Become an Observational Science?” (2016), *Journal of Consciousness Exploration & Research*, 7(7), 524–543.** Proposes observationally assessable questions related to panpsychism and stellar motion. Its proposed interpretation is highly speculative and has not become an accepted explanation of stellar dynamics.
 - **Johnjoe McFadden — “Integrating information in the brain's EM field: the cemi field theory of consciousness” (2020), *Neuroscience of Consciousness*, 6(1), niaa016. DOI: [10.1093/nc/niaa016](https://doi.org/10.1093/nc/niaa016).** A proposed electromagnetic field account of consciousness. The author proposes that the theory accounts for features of consciousness and discusses experimental support and untested predictions; its applicability beyond nervous systems is not established.
 - **Giulio Tononi — “An Information Integration Theory of Consciousness” (2004).** A formal theory of consciousness that has generated substantial debate. Do not treat its mathematical formalism as proof that arbitrary complex systems are conscious.
+- **Terence McKenna and Dennis McKenna — *The Invisible Landscape: Mind, Hallucinogens, and the I Ching* (1975; revised edition 1993).** Presents the brothers' account of psychedelic experience, the I Ching and the construction of the Timewave/Novelty Theory. It belongs as a speculative and historically influential attempt to connect mind, time, novelty and patterns of change—not as an accepted mathematical model of temporal dynamics. Its mathematical construction, parameter choices and failed 2012 endpoint must remain visible in any discussion.
+- **Terence McKenna — *Food of the Gods: The Search for the Original Tree of Knowledge* (1992).** A provocative synthesis of ethnobotany, psychoactive plants, human culture and speculative evolutionary narratives. Separate its historical and ethnobotanical material from its larger conjectures about human evolution and consciousness; evaluate each claim against specialist archaeological, botanical and anthropological scholarship.
+- **Terence McKenna — *The Archaic Revival* (1991) and *True Hallucinations* (1993).** Useful as primary sources for McKenna's philosophical, experiential and cultural framework. They are not empirical validation of the metaphysical interpretations or predictive claims associated with that framework.
 
 ### A necessary boundary
 
@@ -145,7 +150,7 @@ The literature is not organised as a hierarchy of disciplines that CX must adopt
 | Xenomorphic world construction | Planetary science, systems theory, thermodynamics, organismic and process thought |
 | Environmental systems and dynamics | Physics, chemistry, non-equilibrium thermodynamics, ecology, cybernetics |
 | Possible life and ecological organisation | Origins of life, evolutionary theory, astrobiology, artificial life, alternative biochemistries |
-| Computational exploration and discovery | Information theory, complexity science, cybernetics, computational science |
+| Computational exploration and discovery | Information theory, complexity science, cybernetics, cellular automata, artificial life and computational experiments |
 | Model science and validation | Philosophy of science, mathematical modelling, statistics, numerical analysis |
 | Data and scientific infrastructure | Information science, measurement theory, provenance and scientific epistemology |
 
@@ -170,5 +175,9 @@ The collection should grow through critical annotation and traceable bibliograph
 - [W. Ross Ashby bibliography](https://www.ashby.info/bibliography.html)
 - [Rupert Sheldrake, “Is the Sun Conscious?”](https://doi.org/10.53765/20512201.28.3.008)
 - [Gregory L. Matloff, “Can Panpsychism Become an Observational Science?”](https://jcer.com/index.php/jcj/article/view/579)
+- [Martin Gardner, “The fantastic combinations of John Conway's new solitaire game ‘Life’” (1970)](https://www.conwaylife.com/ref/gardner/)
+- [Scholarpedia: Game of Life](http://www.scholarpedia.org/article/Game_of_Life)
+- [Stephen Wolfram, *A New Kind of Science*](https://www.wolframscience.com/nks/)
+- [Terence and Dennis McKenna, *The Invisible Landscape* and Timewave Zero: McKenna Academy's account and critical note](https://mckenna.academy/timewave-zero/)
 
 This is a living collection. Bibliographic completeness, exact edition details and the evidential assessment of individual works should be improved through dedicated source review. Do not infer that every item has undergone a full critical literature review merely because it appears here.
