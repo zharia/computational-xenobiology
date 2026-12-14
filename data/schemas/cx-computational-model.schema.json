@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zharia.github.io/computational-xenobiology/schemas/cx-computational-model.schema.json",
+  "title": "Computational Xenobiology Computational Model Specification",
+  "description": "A scientific model contract independent of its executable implementation.",
+  "type": "object",
+  "required": ["schema_version", "model_id", "title", "version", "status", "purpose", "research_question", "target_system", "system_boundary", "scales", "state_variables", "parameters", "processes", "limitations", "provenance"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "model_id": { "type": "string", "pattern": "^CXM-[A-Z0-9-]+$" },
+    "title": { "type": "string", "minLength": 3 },
+    "version": { "type": "string" },
+    "status": { "enum": ["conceptual", "specified", "implemented", "verified", "validated", "retired"] },
+    "purpose": { "enum": ["descriptive", "explanatory", "predictive", "exploratory", "generative", "methodological"] },
+    "domain": { "type": "string" },
+    "authors": { "type": "array", "items": { "type": "string" } },
+    "research_question": { "type": "string", "minLength": 5 },
+    "intended_use": { "type": "string" },
+    "target_system": {
+      "type": "object",
+      "required": ["description", "physical_status", "substrate_assumptions", "representation"],
+      "properties": {
+        "description": { "type": "string" },
+        "physical_status": { "enum": ["observed", "experimentally-realised", "hypothetical", "abstract", "virtual", "unknown"] },
+        "substrate_assumptions": { "type": "array", "items": { "type": "string" } },
+        "representation": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "system_boundary": {
+      "type": "object",
+      "required": ["included_components", "excluded_components", "environment", "exchange_quantities"],
+      "properties": {
+        "included_components": { "type": "array", "items": { "type": "string" } },
+        "excluded_components": { "type": "array", "items": { "type": "string" } },
+        "environment": { "type": "string" },
+        "exchange_quantities": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "scales": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "meaning"],
+        "properties": {
+          "name": { "type": "string" },
+          "meaning": { "type": "string" },
+          "spatial_resolution": { "type": ["string", "number", "null"] },
+          "temporal_resolution": { "type": ["string", "number", "null"] },
+          "horizon": { "type": ["string", "number", "null"] },
+          "coupling": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "state_variables": { "type": "array", "items": { "$ref": "#/$defs/quantity" } },
+    "parameters": { "type": "array", "items": { "$ref": "#/$defs/quantity" } },
+    "processes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "inputs", "outputs", "rule"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "inputs": { "type": "array", "items": { "type": "string" } },
+          "outputs": { "type": "array", "items": { "type": "string" } },
+          "rule": { "type": "string" },
+          "substrate_conditions": { "type": "array", "items": { "type": "string" } },
+          "applicability": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "initial_conditions": { "type": "array", "items": { "type": "string" } },
+    "inputs": { "type": "array", "items": { "type": "string" } },
+    "outputs": { "type": "array", "items": { "type": "string" } },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "applicable": { "type": "array", "items": { "type": "string" } },
+        "not_applicable": { "type": "array", "items": { "type": "string" } },
+        "tolerances": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "numerical_method": {
+      "type": "object",
+      "properties": {
+        "formulation": { "type": "string" },
+        "solver": { "type": ["string", "null"] },
+        "discretisation": { "type": ["string", "null"] },
+        "stochasticity": { "type": "string" },
+        "random_seed_policy": { "type": ["string", "null"] },
+        "convergence_criteria": { "type": "array", "items": { "type": "string" } },
+        "known_numerical_errors": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "verification_plan": { "type": "array", "items": { "type": "string" } },
+    "validation_plan": { "type": "array", "items": { "type": "string" } },
+    "reproducibility": {
+      "type": "object",
+      "properties": {
+        "implementation": { "type": ["string", "null"] },
+        "source_revision": { "type": ["string", "null"] },
+        "dependencies": { "type": "array", "items": { "type": "string" } },
+        "configuration": { "type": ["string", "null"] },
+        "data_sources": { "type": "array", "items": { "type": "string" } },
+        "execution_environment": { "type": ["string", "null"] },
+        "run_manifest": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "failure_conditions": { "type": "array", "items": { "type": "string" } },
+    "references": { "type": "array", "items": { "type": "string" } },
+    "provenance": {
+      "type": "object",
+      "required": ["created", "updated", "revision_note"],
+      "properties": {
+        "created": { "type": "string", "format": "date" },
+        "updated": { "type": "string", "format": "date" },
+        "derived_from": { "type": "array", "items": { "type": "string" } },
+        "revision_note": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "quantity": {
+      "type": "object",
+      "required": ["name", "description"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "symbol": { "type": ["string", "null"] },
+        "unit": { "type": ["string", "null"] },
+        "domain": { "type": ["string", "null"] },
+        "source": { "type": ["string", "null"] },
+        "uncertainty": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
