@@ -91,6 +91,7 @@ nav:
   - Protocols: protocols/index.md
   - Project:
       - project/index.md
+      - Work-item board: project/work-items.md
   - Governance:
       - governance/index.md
       - Research integrity: governance/research-integrity.md
