@@ -70,7 +70,7 @@
     function drawGranular(dt=0){
       const c=ctx("granular"),a=val("cx-granular-amplitude");base("granular","#e8dfd0","#c8b89f");
       const targets=[];for(let i=0;i<=48;i++){const x=75+i*13.4;targets.push([x,140+Math.sin((x-75)/645*Math.PI*3-time*2)*a*230]);}
-      if(!granularChain)granularChain=window.CXMorphology.createSoftChain(targets,{spring:34,iterations:5});
+      if(!granularChain)granularChain=window.CXMorphology.createSoftChain(targets,{follow:34,compliance:0.00002,iterations:5,substeps:2});
       const particles=granularChain.step(targets,dt);
       for(let row=0;row<9;row++)for(let col=0;col<25;col++){
         const x=12+col*30+(row%2)*14,y=12+row*30;
