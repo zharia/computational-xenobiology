@@ -214,7 +214,7 @@ Key sources include:
 
 **E. Plantec et al. — “Flow-Lenia: Towards Open-Ended Evolution in Cellular Automata through Mass Conservation and Parameter Localization” (2023), ALIFE.** A mass-conservative extension with localised rule parameters, enabling multiple interacting artificial species and a route towards intrinsic evolution. Treat open-ended evolution as a research objective, not an established achievement.
 
-Lenia belongs centrally in CX because it provides a tractable experimental bridge from discrete cellular automata to continuous fields, unfamiliar morphology and artificial-life organisation. Its formal state variables and kernels must not be mistaken for physical concentrations, forces or biochemical mechanisms without an explicit mapping.
+For a fuller treatment of the mathematical model, interactive demonstrations, SmoothLife, Particle Lenia, Glaberish, Flow-Lenia, Asymptotic Lenia and discovery-oriented extensions, see the dedicated [Lenia and its variants](lenia-and-its-variants.md) section. The 2025 Flow-Lenia journal study is also an important continuation: [Plantec et al. (2025)](https://doi.org/10.1162/artl_a_00471).\n\nLenia belongs centrally in CX because it provides a tractable experimental bridge from discrete cellular automata to continuous fields, unfamiliar morphology and artificial-life organisation. Its formal state variables and kernels must not be mistaken for physical concentrations, forces or biochemical mechanisms without an explicit mapping.
 
 See [Computational cosmologies and generative ontologies](computational-cosmologies-and-generative-ontologies.md) for the full research map, distinctions, questions, methodology and critical cautions.
 
