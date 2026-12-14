@@ -10,7 +10,7 @@ A programme describes a coherent area of inquiry; its existence does not imply t
 |---|---|---|
 | CX-WLD | Xenomorphic worlds | Construct integrated worlds and environmental architectures. |
 | CX-ENV | Environmental dynamics | Explain the coupled physical, chemical and geological behaviour of environments. |
-| CX-LIF | Possible life systems | Investigate life and ecological organisation under unfamiliar environmental conditions. |
+| CX-LIF | Possible life systems | Investigate life and ecological organisation under unfamiliar environmental conditions and across unfamiliar scales. |
 | CX-EXP | Computational exploration | Explore model behaviour systematically and derive testable hypotheses. |
 | CX-MOD | Models and methods | Establish trustworthy mathematical, numerical and validation methods. |
 | CX-DAT | Data and provenance | Make environmental knowledge traceable, comparable and reusable. |
@@ -44,14 +44,20 @@ A programme describes a coherent area of inquiry; its existence does not imply t
 
 ## CX-LIF — Possible life systems
 
-**Objective:** Investigate possible biological and ecological organisation as a phenomenon situated within particular environmental constraints.
+**Objective:** Investigate possible biological and other life-like organisation as phenomena situated within particular environmental constraints, without presuming that terrestrial cellular life exhausts the relevant possibilities.
 
 **Representative questions:**
 - Which environmental conditions permit or preclude candidate metabolic and organisational systems?
 - How might alternative substrates, chemistries or energy sources change biological possibilities?
 - How do organisms and ecosystems interact with the environmental systems that sustain or constrain them?
+- Could distributed, colonial, symbiotic or collective organisation produce meaningful units of persistence, regulation or adaptation across scales?
+- What physical and chemical mechanisms could support non-cellular or otherwise unfamiliar forms of organisation?
+- Which hypotheses about planetary- or stellar-scale organisation can be formulated in terms of explicit mechanisms and discriminating observations?
+- What evidence would be required to distinguish life, agency or consciousness from complexity, feedback, self-organisation or apparent goal-directed behaviour?
 
-**Methods and outputs:** Constrained biochemical and metabolic models, evolutionary and ecological models, viability analysis and environment-dependent hypotheses.
+**Methods and outputs:** Constrained biochemical and metabolic models, evolutionary and ecological models, alternative-life scenario analysis, viability analysis, multiscale organisation models, hypothesis comparison and environment-dependent predictions.
+
+**Conceptual discipline:** Life, agency and consciousness are not interchangeable categories. The existence of feedback, complexity, persistence, self-organisation or integrated information does not by itself demonstrate any of them. Philosophical and speculative hypotheses may inform research questions, but empirical and model-based claims require explicit mechanisms, evidence and limitations.
 
 **Status:** Programme defined. Life is a research subject within CX, not a prerequisite for an environment to qualify as a CX study.
 
@@ -77,7 +83,7 @@ A programme describes a coherent area of inquiry; its existence does not imply t
 - Are numerical implementations verified and empirical claims appropriately validated?
 - How do uncertainty and error propagate through coupled models?
 
-**Methods and outputs:** Model contracts, mathematical and numerical methods, multi-physics coupling, verification, validation, benchmarking and reproducibility protocols.
+**Methods and outputs:** Model contracts, mathematical and numerical methods, multi-physics coupling, verification, validation, benchmarking and reproducibility.
 
 **Status:** Programme defined. Method specifications and schemas support discipline; structural conformance alone does not establish scientific correctness.
 
@@ -109,6 +115,6 @@ A programme describes a coherent area of inquiry; its existence does not imply t
 
 ## Cross-cutting methods
 
-Physics, chemistry, planetary science, biology, mathematics, computational science, experimental methods and artificial intelligence contribute where they advance the mandate. They are not automatically independent CX programmes. AI-assisted model construction, search, hypothesis generation and analysis are cross-cutting methods, not a standalone disciplinary programme.
+Physics, chemistry, planetary science, astronomy, geology, oceanography, atmospheric science, biology, ecology, evolutionary theory, mathematics, computational science, systems science, information theory, philosophy of science and experimental methods contribute where they advance the mandate. They are not automatically independent CX programmes. AI is a cross-cutting method, not a standalone research programme.
 
 A proposed project or programme must identify its target environment, scientific question, governing constraints, methods, evidential basis and limitations. The [scope standard](../foundations/scope.md) determines whether work belongs centrally to CX; the [research taxonomy](../foundations/taxonomy.md) defines the six core domains.
