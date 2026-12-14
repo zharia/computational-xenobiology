@@ -2,7 +2,7 @@
 id: CX-0001
 title: Establish the repository and documentation platform
 type: infrastructure
-status: in-progress
+status: done
 priority: high
 workstream: WS-GOV
 milestone: M-003
@@ -24,11 +24,11 @@ Establish a maintainable, repository-native knowledge base and public documentat
 The field requires a durable source of truth for knowledge, software, publications and project execution.
 
 ## Acceptance criteria
-- [ ] Repository structure and contribution conventions are documented.
-- [ ] MkDocs Material builds in strict mode.
-- [ ] GitHub Pages deployment workflow completes successfully.
-- [ ] Repository-native work-item validation runs in CI.
-- [ ] No project state depends on GitHub Issues or Projects.
+- [x] Repository structure and contribution conventions are documented.
+- [x] MkDocs Material builds in strict mode.
+- [x] GitHub Pages deployment workflow completes successfully.
+- [x] Repository-native work-item validation runs in CI.
+- [x] No project state depends on GitHub Issues or Projects.
 
 ## Outputs
 
