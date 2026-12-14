@@ -1,4 +1,5 @@
 (() => {
+  function initLab() {
   const root = document.getElementById('cx-locomotion-lab');
   if (!root || root.dataset.initialised) return;
   root.dataset.initialised = 'true';
@@ -12,7 +13,7 @@
     ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
   };
   const clear = (ctx, w = 720, h = 260) => { ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, w, h); };
-  let running = true, phase = 0, last = 0;
+  let running = !window.matchMedia('(prefers-reduced-motion: reduce)').matches, phase = 0, last = 0, raf = 0;
   const walk = canvas('cx-lab-walk');
   const squirmer = canvas('cx-lab-squirmer');
   const granular = canvas('cx-lab-granular');
@@ -91,10 +92,18 @@
     drawWalk(phase);drawSquirmer();drawGranular(phase);
   }
   root.querySelectorAll('input[type=range]').forEach(el=>el.addEventListener('input',updateLabels));
-  root.querySelector('[data-cx-action="walk-toggle"]').addEventListener('click',e=>{running=!running;e.currentTarget.textContent=running?'Pause':'Run';});
+  root.querySelector('[data-cx-action="walk-toggle"]').addEventListener('click',e=>{running=!running;e.currentTarget.textContent=running?'Pause':'Resume';if(running&&!raf)raf=requestAnimationFrame(frame);});
   root.querySelector('[data-cx-action="walk-reset"]').addEventListener('click',()=>{ $('cx-walk-frequency').value=1.5;$('cx-walk-phase').value=180;phase=0;updateLabels();});
   root.querySelector('[data-cx-action="squirmer-reset"]').addEventListener('click',()=>{$('cx-squirmer-b1').value=1;$('cx-squirmer-beta').value=0;updateLabels();});
   root.querySelector('[data-cx-action="granular-reset"]').addEventListener('click',()=>{$('cx-granular-amplitude').value=.2;$('cx-granular-ratio').value=2;updateLabels();});
-  function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(running)phase+=dt;drawWalk(phase);drawGranular(phase);requestAnimationFrame(frame);}
+  function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!running){raf=0;return;}phase+=dt;drawWalk(phase);drawGranular(phase);raf=requestAnimationFrame(frame);}
+  updateLabels();
+  const toggle=root.querySelector('[data-cx-action="walk-toggle"]');
+  if(toggle)toggle.textContent=running?'Pause':'Resume';
+  if(running&&!raf)raf=requestAnimationFrame(frame);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLab,{once:true});else initLab();
+  if(typeof document$!=='undefined'&&documentfunction frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(running)phase+=dt;drawWalk(phase);drawGranular(phase);requestAnimationFrame(frame);}
   updateLabels();requestAnimationFrame(frame);
+})();&typeof document$.subscribe==='function')document$.subscribe(initLab);
 })();
