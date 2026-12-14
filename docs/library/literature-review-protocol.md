@@ -168,3 +168,23 @@ The first substantive reviews should proceed in this order:
 6. Field and stellar consciousness hypotheses: only after the physical environment, standard mechanisms and discriminating observables have been specified.
 
 This order gives the speculative frontier room to breathe without allowing it to displace the empirical and theoretical foundations needed to investigate it.
+
+
+## Computational and generative frameworks
+
+When reviewing cellular automata, artificial life, computational cosmologies, digital-physics proposals or other generative formalisms, apply additional tests:
+
+1. **Formal specification:** Are the state space, transition rules, update semantics, topology, dimensionality, initial conditions and boundaries explicit?
+2. **Formal result versus experiment:** Is a claim a theorem, a computational observation, a heuristic generalisation or a philosophical interpretation?
+3. **Generative capacity:** Does the system merely produce patterns, or does it construct, maintain, reproduce or modify the conditions of its own organisation?
+4. **Universality:** Is universality formally established for the relevant system, or inferred from suggestive examples? What does universality actually imply for the target question?
+5. **Computational irreducibility:** Which specific observable cannot be predicted more efficiently than simulation? Has this been established, or merely inferred from visual complexity or a finite run?
+6. **Physical interpretation:** What maps formal states and rules to physical entities, processes, units and measurable quantities? Are conservation laws and substrate constraints respected?
+7. **Generative inference:** Can the proposed rules be inferred from observations, and do they predict data not used to construct the model?
+8. **Alternative explanations:** Could the same pattern arise from different rules, mechanisms or representations?
+9. **Ontology discipline:** Does the source move from “this system can be modelled computationally” to “reality is fundamentally computation” without an independently discriminating argument?
+10. **Temporal claims:** Are novelty, acceleration, historical cycles and temporal singularities operationally defined before data are examined? Are predictions prospective, or fitted retrospectively?
+
+For unconventional temporal or cosmological hypotheses, preserve the original construction and its strongest criticism. Record failed predictions plainly. A failed prediction does not make a source historically or philosophically irrelevant, but it does change what claims CX can responsibly attribute to it.
+
+A computational demonstration establishes properties of the implemented formal system. It does not by itself establish physical realisability, the existence of the proposed world, or the ontology of our universe.
