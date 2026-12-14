@@ -16,7 +16,8 @@
     const out = (id, value) => { const el=$(id); if(el) el.textContent=value; };
     const W=720,H=280;
     const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
-    let time=0, raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0;
+    const clocks={walk:0,squirmer:0,granular:0,glide:0,jet:0};
+    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0;
     function resetSwarm(){swarmAccumulator=0;swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+Math.sin(i*12.9898)*9,y:72+Math.floor(i/9)*62+Math.cos(i*7.233)*10,a:(i%9)*.12+Math.PI/5+Math.sin(i*3.17)*.12,speed:26+(i%5)*2,agility:.78+(i%4)*.14,spacing:29+(i%3)*4,scale:.88+(i%4)*.08}));}
     resetSwarm();
     function ctx(id){return canvases[id].ctx;}
@@ -30,11 +31,11 @@
     function path(id,pts,color,width=2){const c=ctx(id);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=color;c.lineWidth=width;c.lineCap="round";c.lineJoin="round";c.stroke();}
     function text(id,s,x=22,y=25,color=C.ink){const c=ctx(id);c.fillStyle=color;c.font="600 11px system-ui";c.fillText(s,x,y);}
     function drawWalk(){
-      const c=ctx("walk"),stiffness=val("cx-slip-stiffness"),p=time*2.4+kick;
+      const c=ctx("walk"),t=clocks.walk,stiffness=val("cx-slip-stiffness"),p=t*2.4+kick;
       base("walk","#e5eff0","#f4eee2");
       c.fillStyle="#d2dfd6";c.beginPath();c.moveTo(0,220);c.quadraticCurveTo(170,190,340,218);c.quadraticCurveTo(520,240,720,205);c.lineTo(720,280);c.lineTo(0,280);c.fill();
       path("walk",[[0,224],[720,224]],"#8b9c91",2);
-      const bounce=Math.abs(Math.sin(p))*(.42+stiffness/900),flight=Math.max(0,Math.sin(p)),x=350+Math.sin(time*.45)*100,y=204-bounce*112;
+      const bounce=Math.abs(Math.sin(p))*(.42+stiffness/900),flight=Math.max(0,Math.sin(p)),x=350+Math.sin(t*.45)*100,y=204-bounce*112;
       const compression=1-flight*.22,stretch=1+flight*.18;
       c.fillStyle="rgba(70,90,83,.13)";c.beginPath();c.ellipse(x,224,38-bounce*20,6,0,0,Math.PI*2);c.fill();
       for(let i=0;i<7;i++){c.fillStyle="#b6c7c0";c.beginPath();c.ellipse(80+i*100,218,24,5,0,0,Math.PI*2);c.fill();}
@@ -56,7 +57,7 @@
       out("cx-walk-readout",bounce>.55?"Look at that leap!":bounce>.25?"Its knees bend and the legs spring back.":"Gathering energy for the next hop.");
     }
         function drawSquirmer(){
-      const c=ctx("squirmer"),b=val("cx-squirmer-b1"),x=360+Math.sin(time*.3)*22,y=137,phase=time*2.1;
+      const c=ctx("squirmer"),t=clocks.squirmer,b=val("cx-squirmer-b1"),x=360+Math.sin(t*.3)*22,y=137,phase=t*2.1;
       base("squirmer","#d8edf1","#a8cbd4");
       // Layered current lines make the surrounding water legible without implying a CFD solution.
       for(let i=0;i<12;i++){const yy=22+i*21,pts=[];for(let xx=0;xx<=720;xx+=8)pts.push([xx+Math.sin(phase+yy*.08+xx*.018)*b*3,yy+Math.sin(xx*.025-phase*1.15+i*.25)*b*5]);path("squirmer",pts,i%2?"rgba(255,255,255,.65)":"rgba(77,130,157,.5)",1.5);}
@@ -73,20 +74,20 @@
         path("squirmer",[[px,py],[px-5,py+flutter]],"rgba(194,139,112,.85)",1.5);
       }
       // Wake trails drift aft from the body.
-      for(let i=0;i<7;i++){const yy=y+(i-3)*10,offset=(time*28+i*19)%95;path("squirmer",[[x-48-offset,yy+Math.sin(phase+offset*.05+i)*3],[x-62-offset,yy+Math.sin(phase+offset*.05+i+0.5)*5]],"rgba(255,255,255,.7)",1.3);}
+      for(let i=0;i<7;i++){const yy=y+(i-3)*10,offset=(t*28+i*19)%95;path("squirmer",[[x-48-offset,yy+Math.sin(phase+offset*.05+i)*3],[x-62-offset,yy+Math.sin(phase+offset*.05+i+0.5)*5]],"rgba(255,255,255,.7)",1.3);}
       c.beginPath();c.arc(x+28,y-8,3.6,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
       c.beginPath();c.arc(x+29,y-9,1,0,Math.PI*2);c.fillStyle="#fff";c.fill();
       text("squirmer","A FLEXIBLE BODY SENDS WAVES THROUGH WATER",20,25,"#244c5d");
       out("cx-squirmer-readout",b>1.45?"Its little membranes flutter as waves travel down its body.":b<.55?"A quiet swimmer drifts on a gentle ripple.":"A travelling body wave and flexible fins help it move.");
     }
     function drawGranular(dt=0){
-      const c=ctx("granular"),a=val("cx-granular-amplitude");base("granular","#e8dfd0","#c8b89f");
+      const c=ctx("granular"),t=clocks.granular,a=val("cx-granular-amplitude");base("granular","#e8dfd0","#c8b89f");
       const targets=[];
       // A travelling wave begins at the head and passes down the body towards the tail.
       // The tapered envelope keeps the leading end readable while the mid-body supplies thrust.
       for(let i=0;i<=48;i++){
         const along=i/48,baseX=75+along*645;
-        const phase=along*Math.PI*2*1.35-time*2.6;
+        const phase=along*Math.PI*2*1.35-t*2.6;
         const envelope=.22+.78*Math.pow(Math.sin(Math.PI*along),.7);
         const lateral=Math.sin(phase)*a*112*envelope;
         const longitudinal=Math.cos(phase)*a*5*envelope;
@@ -116,7 +117,7 @@
         // The shared response model couples normal pressure and tangential
         // grain shear to the local travelling-wave phase.
         const displacement=window.CXMorphology.granularGrainResponse({
-          distance,side,tangentX,tangentY,along:(bestIndex+bestT)/48,amplitude:a,time
+          distance,side,tangentX,tangentY,along:(bestIndex+bestT)/48,amplitude:a,time:t
         });
         const targetX=grain.baseX+displacement.x;
         const targetY=grain.baseY+displacement.y;
@@ -140,12 +141,12 @@
       out("cx-granular-readout",a>.34?"A stronger travelling wave parts and drags the grains aside.":a<.12?"A gentle ripple makes a smaller passage.":"The grains shift sideways and along the creature as its wave passes.");
     }
         function drawGlide(){
-      const c=ctx("glide"),b=val("cx-glide-breeze");
+      const c=ctx("glide"),t=clocks.glide,b=val("cx-glide-breeze");
       base("glide","#dcebf0","#e9e5d6");
       c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
-      for(let i=0;i<5;i++){const y=50+i*35,pts=[];for(let x=0;x<=720;x+=10)pts.push([x,y+Math.sin(x*.012-time*.65+i)*13*b]);path("glide",pts,"rgba(77,130,157,.45)",2);}
-      const x=355+Math.sin(time*.38)*120,y=126-Math.sin(time*.7)*18*b;
-      const phase=time*1.05, leftBeat=Math.sin(phase-.34),rightBeat=Math.sin(phase+.22);
+      for(let i=0;i<5;i++){const y=50+i*35,pts=[];for(let x=0;x<=720;x+=10)pts.push([x,y+Math.sin(x*.012-t*.65+i)*13*b]);path("glide",pts,"rgba(77,130,157,.45)",2);}
+      const x=355+Math.sin(t*.38)*120,y=126-Math.sin(t*.7)*18*b;
+      const phase=t*1.05, leftBeat=Math.sin(phase-.34),rightBeat=Math.sin(phase+.22);
       const leftTipY=y-7*b+leftBeat*12*b,rightTipY=y-7*b+rightBeat*12*b;
       const leftLift=22*b+Math.max(0,leftBeat)*8*b,rightLift=22*b+Math.max(0,rightBeat)*8*b;
       const leftTip=[x-157,leftTipY],rightTip=[x+157,rightTipY];
@@ -174,12 +175,12 @@
       out("cx-glide-readout",b>1.5?"The stronger breeze lifts the broad, flexible wings.":b<.5?"With little air moving, the wings settle into a quiet glide.":"The wing supports hold shape while each membrane flexes with the air.");
     }
     function drawJet(){
-      const c=ctx("jet"),power=val("cx-jet-pulse");
+      const c=ctx("jet"),t=clocks.jet,power=val("cx-jet-pulse");
       base("jet","#cfe7eb","#8bb8c5");
-      for(let i=0;i<8;i++){const x=(i*110+time*25)%820-50;path("jet",[[x,30],[x+12,45],[x,60]],"rgba(255,255,255,.55)",2);}
-      const phase=time*2.2,pulse=(Math.sin(phase)+1)/2;
+      for(let i=0;i<8;i++){const x=(i*110+t*25)%820-50;path("jet",[[x,30],[x+12,45],[x,60]],"rgba(255,255,255,.55)",2);}
+      const phase=t*2.2,pulse=(Math.sin(phase)+1)/2;
       const contraction=Math.pow(pulse,1.7)*power;
-      const x=380+Math.sin(time*.35)*35,y=137-Math.sin(phase)*7*power;
+      const x=380+Math.sin(t*.35)*35,y=137-Math.sin(phase)*7*power;
       const width=1-.2*contraction,height=1-.16*contraction;
       // The bell is drawn as a real contracting silhouette, not merely a pulsing oval.
       c.save();c.translate(x,y);c.scale(width,height);
@@ -206,13 +207,13 @@
       c.closePath();c.fillStyle=plume;c.fill();
       for(let i=0;i<10;i++){
         const t=(i/10),spread=plumeWidth*(.25+t*1.5),yy=y+43+t*plumeLength;
-        const wobble=Math.sin(time*4+i*1.7)*3;
+        const wobble=Math.sin(t*4+i*1.7)*3;
         c.beginPath();c.arc(x+wobble+(i%2?1:-1)*spread*.55,yy,1.2+(i%3)*.45,0,Math.PI*2);
         c.fillStyle="rgba(255,255,255,"+(0.72-t*.55)+")";c.fill();
       }
       // During refill, small bubbles drift inward towards the opening.
       if(contraction<.35)for(let i=0;i<5;i++){
-        const bx=x+(i-2)*24,by=y+50+((time*18+i*13)%42);
+        const bx=x+(i-2)*24,by=y+50+((t*18+i*13)%42);
         c.beginPath();c.arc(bx,by,2.2,0,Math.PI*2);c.strokeStyle="rgba(255,255,255,.72)";c.lineWidth=1;c.stroke();
       }
       c.beginPath();c.arc(x+13,y-20,4,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
@@ -276,13 +277,13 @@
     }
     function render(dt=0){drawWalk();drawSquirmer();drawGranular(dt);drawGlide();drawJet();drawSwarm(dt);}
     function labels(){out("cx-slip-stiffness-value",val("cx-slip-stiffness").toFixed(0));out("cx-squirmer-b1-value",val("cx-squirmer-b1").toFixed(1));out("cx-granular-amplitude-value",val("cx-granular-amplitude").toFixed(2));out("cx-glide-breeze-value",val("cx-glide-breeze").toFixed(1));out("cx-jet-pulse-value",val("cx-jet-pulse").toFixed(1));out("cx-swarm-follow-value",val("cx-swarm-follow").toFixed(1));render();}
-    function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;time+=dt;render(dt);raf=requestAnimationFrame(frame);}
+    function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;Object.keys(clocks).forEach(key=>{clocks[key]+=dt;});render(dt);raf=requestAnimationFrame(frame);}
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
     root.querySelectorAll('input[type="range"]').forEach(el=>el.addEventListener("input",labels));
     root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause all":"Resume all";start();});
-    const resets={"walk-reset":()=>{time=0;kick=0;},"squirmer-reset":()=>{$("cx-squirmer-b1").value=1;},"granular-reset":()=>{$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{$("cx-glide-breeze").value=1;},"jet-reset":()=>{$("cx-jet-pulse").value=1;time=0;},"swarm-reset":()=>resetSwarm()};
+    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
     Object.entries(resets).forEach(([action,fn])=>root.querySelector('[data-cx-action="'+action+'"]')?.addEventListener("click",()=>{fn();labels();}));
-    root.querySelector('[data-cx-action="slip-kick"]').addEventListener("click",()=>{kick+=Math.PI*.65;time+=.12;render();});
+    root.querySelector('[data-cx-action="slip-kick"]').addEventListener("click",()=>{kick+=Math.PI*.65;clocks.walk+=.12;render();});
     labels();root.querySelector('[data-cx-action="walk-toggle"]').textContent=running?"Pause all":"Resume all";start();
     if(reduced.addEventListener)reduced.addEventListener("change",e=>{running=!e.matches;const button=root.querySelector('[data-cx-action="walk-toggle"]');button.textContent=running?"Pause all":"Resume all";start();});
   }
