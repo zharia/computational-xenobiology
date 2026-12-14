@@ -1,16 +1,20 @@
 # Computational Xenobiology
 
-**The science of alternative biological architectures.**
+**The science of constructing and exploring realistic xenomorphic environments.**
 
-Computational Xenobiology (CX) investigates alternative biological architectures through computational representation, theoretical investigation, simulation, design and experimental evaluation. It asks how biological organisation might be realised beyond the molecular, informational and organisational conventions observed in terrestrial life.
+Computational Xenobiology (CX) constructs, represents and systematically explores computational models of unfamiliar and otherwise inaccessible worlds. It seeks to make scientifically disciplined access possible to environments that may be distant, unreachable, ancient, future, unobserved or carefully hypothesised, and to use those environments as systems for scientific exploration and discovery.
 
-This repository is the field's central, version-controlled knowledge base and development environment. It contains the discipline's foundations, research programmes, literature, publications, data catalogues, protocols, software and the complete record of its project operations.
+The central research object is the **xenomorphic environment**. Physics, chemistry, planetary science, biology, mathematics, computation and artificial intelligence provide constraints, knowledge and instruments; none of them alone defines the field. Life is a major subject of investigation where relevant, but neither biology nor AI is the disciplinary centre.
 
-> **Status:** Foundational research initiative. Its scope, terminology and theoretical claims remain under development and scrutiny; proposed concepts are not to be mistaken for established scientific consensus.
+This repository is the field's central, version-controlled knowledge base and development environment. It contains the mandate, scope, research programmes, literature, publications, models, data, protocols, software and project operations.
+
+> **Status:** Foundational research initiative. Its mandate, terminology and theoretical claims remain open to scholarly scrutiny; proposed conventions are not to be mistaken for established scientific consensus.
 
 ## Begin here
 
-- [Foundations and scope](docs/foundations/index.md)
+- [The CX mandate](docs/foundations/mandate.md)
+- [Scope and disciplinary boundaries](docs/foundations/scope.md)
+- [Definition](docs/foundations/definition.md)
 - [Research taxonomy](docs/foundations/taxonomy.md)
 - [Grand challenges](docs/research/grand-challenges.md)
 - [Research programmes](docs/research/programmes.md)
@@ -62,7 +66,7 @@ The documentation portal uses [MkDocs Material](https://squidfunk.github.io/mkdo
 
 ## Research integrity
 
-Distinguish empirical evidence, established theory, interpretation, hypothesis, proposed formalism and speculation. A computational demonstration does not by itself establish physical or biological viability. Record assumptions, model boundaries, validation, uncertainty, provenance and limitations. See [Research integrity](docs/governance/research-integrity.md).
+Distinguish empirical evidence, established theory, interpretation, hypothesis, proposed formalism and speculation. A computational demonstration establishes behaviour within a model under its assumptions; it does not by itself establish that a modelled environment exists or that its contents are physically realisable. Record assumptions, model boundaries, validation, uncertainty, provenance and limitations. See [Research integrity](docs/governance/research-integrity.md).
 
 ## Licensing
 
