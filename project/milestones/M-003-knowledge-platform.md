@@ -8,13 +8,21 @@ target: 2027-Q2
 # M-003 — Establish the knowledge and computational platform
 
 ## Outcome
-A maintainable documentation site and reproducible base for computational research.
+
+A maintainable documentation site and reproducible base for computational research, supported by explicit scientific knowledge and model contracts.
 
 ## Exit criteria
+
 - MkDocs site builds strictly and deploys to GitHub Pages.
 - Repository-native project records and validation are operational.
-- Data, protocol and software metadata conventions documented.
-- First reference model and reproducible execution path specified.
+- Scientific knowledge records have documented semantics, provenance and a machine-readable schema.
+- Computational models have a portable specification for boundaries, scales, state, processes, constraints and validation.
+- Data, protocol and software metadata conventions are documented.
+- A first reference model and reproducible execution path are specified.
 
 ## Work items
-To be populated with CX-000N identifiers.
+
+- CX-0001 — Repository and documentation platform.
+- CX-0005 — Substrate-independent computational ontology.
+- CX-0006 — Scientific Knowledge Model.
+- CX-0007 — Computational Model Specification.
