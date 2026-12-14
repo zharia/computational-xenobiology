@@ -1,5 +1,10 @@
 # Computational demonstrations
 
+## CX Locomotion Laboratory
+
+The [CX Locomotion Laboratory](../labs/locomotion/index.md) provides interactive, scientifically annotated comparisons of substrate gait kinematics, low-Reynolds-number squirmer propulsion and granular undulation. The experiments use independent model formulations and a shared scientific description; they are exploratory demonstrations, not validated organism simulators.
+
+
 Computational demonstrations make the methods and possibilities of CX tangible. They provide interactive systems to inspect, question and learn from—but their scientific status must be assessed independently of their visual or computational sophistication.
 
 ## Chronos Aquarium: a hyperdimensional aquatic ecosystem
