@@ -16,3 +16,5 @@ The first describes the knowledge records; the second describes the scientific m
 - [Computational methods](computational-methods.md)
 - [Model validation](validation.md)
 - [Reproducibility](reproducibility.md)
+
+These v0.1 contracts are provisional and will be revised against real research records and model examples. Their schemas check structure, not scientific correctness.
