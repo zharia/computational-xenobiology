@@ -35,3 +35,15 @@ assert.throws(() => chain.step([[0, 0]], 1 / 60), error => error.name === "TypeE
 assert.throws(() => chain.step(targets, -1), error => error.name === "RangeError");
 assert.throws(() => chain.step([[0, 0], [NaN, 1], [20, 0]], 1 / 60), error => error.name === "TypeError");
 console.log("Morphology solver checks passed.");
+const response = window.CXMorphology.granularGrainResponse;
+const grainArgs = { distance: 12, side: 1, tangentX: 1, tangentY: 0, along: 0.35, amplitude: 0.2, time: 0.4 };
+const gentle = response(grainArgs);
+const strong = response({ ...grainArgs, amplitude: 0.4 });
+assert.ok(strong.pressure > gentle.pressure, "stronger body waves should displace nearby grains more strongly");
+const forward = response(grainArgs);
+const reversed = response({ ...grainArgs, time: grainArgs.time + Math.PI / 2.6 });
+assert.ok(forward.shear * reversed.shear < 0, "opposite local wave velocities should reverse tangential grain shear");
+assert.ok(Math.abs(gentle.x) > 0 && Number.isFinite(gentle.y), "grain response should produce finite displacement");
+assert.throws(() => response({ ...grainArgs, distance: -1 }), error => error.name === "TypeError");
+console.log("Granular interaction checks passed.");
+
