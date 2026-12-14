@@ -55,7 +55,7 @@
     }
     function drawGranular(){
       const c=ctx("granular"),a=val("cx-granular-amplitude");base("granular","#e8dfd0","#c8b89f");
-      for(let row=0;row<9;row++)for(let col=0;col<25;col++){const x=12+col*30+(row%2)*14,y=12+row*30,near=Math.exp(-((y-140)/78)**2)*Math.exp(-((x-360)/250)**4),shift=near*Math.sin(x/76-time*2)*a*48;c.beginPath();c.arc(x+shift,y+Math.cos(x/76-time*2)*near*a*14,2+(col*7+row*3)%4,0,Math.PI*2);c.fillStyle=near>.2?"#987d64":"#b9a78d";c.fill();}
+      for(let row=0;row<9;row++)for(let col=0;col<25;col++){const x=12+col*30+(row%2)*14,y=12+row*30,near=Math.exp(-(((y-140)/78)**2))*Math.exp(-(((x-360)/250)**4)),shift=near*Math.sin(x/76-time*2)*a*48;c.beginPath();c.arc(x+shift,y+Math.cos(x/76-time*2)*near*a*14,2+(col*7+row*3)%4,0,Math.PI*2);c.fillStyle=near>.2?"#987d64":"#b9a78d";c.fill();}
       const pts=[];for(let i=0;i<=160;i++){const x=75+i*3.55;pts.push([x,140+Math.sin((x-75)/645*Math.PI*3-time*2)*a*230]);}path("granular",pts,C.copper,12);
       path("granular",pts.map(([x,y])=>[x,y-2]),"#e6b89d",2);
       text("granular","A WAVE MOVES ALONG THE BODY");
