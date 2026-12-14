@@ -1,0 +1,88 @@
+# CX locomotion experiment record — copy and complete.
+# This record describes the scientific model, not merely its software implementation.
+record_version: "0.1"
+experiment_id: "CXL-0001"
+title: "Replace with experiment title"
+status: "conceptual" # conceptual | implemented | verified | calibrated | validated
+evidence_class: "constrained_hypothetical" # observed | reconstructed | plausible_extrapolation | constrained_hypothetical | speculative_sandbox
+
+research_question: "State one bounded question."
+target_system:
+  description: "What physical or hypothetical system is represented?"
+  physical_status: "hypothetical"
+  intended_inference: "What may legitimately be inferred from this model?"
+  excluded_inferences: ["Do not infer physical existence from a computational demonstration."]
+
+environment:
+  medium_phase: "liquid | gas | granular | solid | interface | other"
+  composition: []
+  temperature: { value: null, unit: "K", status: "unspecified" }
+  pressure: { value: null, unit: "Pa", status: "unspecified" }
+  density: { value: null, unit: "kg m-3", status: "unspecified" }
+  viscosity_or_rheology: "Declare constitutive law and parameters, or explain why inapplicable."
+  gravity: { value: null, unit: "m s-2", status: "unspecified" }
+  fields_and_gradients: []
+  heterogeneity: "Describe spatial and temporal variation."
+
+embodiment:
+  geometry: "Shape, dimensions, topology and reference frame."
+  characteristic_length: { value: null, unit: "m", status: "unspecified" }
+  deformability: "rigid | compliant | articulated | continuum | other"
+  materials_and_constitutive_laws: []
+  actuation: "How forces or shape changes are generated."
+  energy_source: "Chemical, metabolic, stored elastic, external or model-native."
+  sensing_and_observation_model: "Sensors, observables, noise, latency and information constraints."
+  controller: "CPG, feedback, MPC, learned policy, distributed rule or none."
+
+physics:
+  governing_equations: []
+  constitutive_laws: []
+  coupling_terms: []
+  assumptions: []
+  conservation_or_balance_laws: []
+  dimensionless_regimes: []
+
+numerics:
+  algorithm_family: "e.g. multibody, Stokes flow, DEM, RFT, agent-based"
+  solver_and_version: "Name/version or analytical formulation."
+  discretisation: "Mesh, particles, body segments, time step or none."
+  domain_and_boundary_conditions: []
+  initial_conditions: []
+  tolerances_and_convergence: []
+  numerical_verification: []
+
+comparison:
+  comparator_experiment_id: null
+  matched_conditions: []
+  observables: []
+  metrics:
+    - name: "displacement"
+      definition: "Declare frame, interval and unit."
+      unit: "m"
+    - name: "power"
+      definition: "Declare whether mechanical, actuator or metabolic."
+      unit: "W"
+  uncertainty_and_sensitivity: []
+  computational_cost: "Hardware, wall time, memory and scaling."
+
+validation:
+  analytical_limits: []
+  benchmark_cases: []
+  calibration_data: []
+  prospective_tests: []
+  validation_status: "not_validated"
+  validity_envelope: "State the domain over which results are defensible."
+
+reproducibility:
+  source_repository: null
+  source_revision: null
+  configuration: {}
+  parameter_provenance: []
+  random_seed_policy: "none"
+  run_manifest: null
+  execution_environment: null
+
+limitations: []
+failure_conditions: []
+references: []
+revision_note: "Initial experiment record."
