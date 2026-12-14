@@ -92,6 +92,7 @@ nav:
   - Project:
       - project/index.md
       - Work-item board: project/work-items.md
+      - Work management: project/work-management.md
   - Governance:
       - governance/index.md
       - Research integrity: governance/research-integrity.md
