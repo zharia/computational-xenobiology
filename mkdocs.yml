@@ -67,6 +67,7 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js
   - javascripts/cx.js
   - javascripts/locomotion-lab.js
+  - javascripts/locomotion-lab.js
 
 plugins:
   - search
@@ -91,7 +92,7 @@ nav:
       - research/index.md
       - Research programmes: research/programmes.md
       - Computational demonstrations: research/demonstrations.md
-      - Locomotion prototypes: labs/locomotion/index.md
+      - CX Locomotion Laboratory: labs/locomotion/index.md
       - Grand challenges: research/grand-challenges.md
       - Research roadmap: roadmap/index.md
   - Methods:
@@ -110,8 +111,6 @@ nav:
           - Annotated literature guide: library/foundational-literature.md
           - Critical literature review protocol: library/literature-review-protocol.md
           - Simulated locomotion: library/simulated-locomotion.md
-          - CX Locomotion Laboratory: laboratory/index.md
-          - Locomotion experiment contract: laboratory/experimental-contract.md
           - Lenia and its variants: library/lenia-and-its-variants.md
           - Computational cosmologies: library/computational-cosmologies-and-generative-ontologies.md
           - Biological atlases and data infrastructure: library/biological-atlases-and-integrative-data-infrastructure.md
