@@ -1,3 +1,9 @@
+---
+title: Computational Xenobiology — The science of alternative biological architectures
+description: Explore Computational Xenobiology: an emerging research field investigating alternative molecular substrates, biological information systems, artificial metabolisms and the possible architectures of life.
+keywords: computational xenobiology, xenobiology, alternative biology, artificial life, synthetic biology, origins of life, biological information, astrobiology, computational biology
+---
+
 <div class="cx-home">
 <section class="cx-hero">
   <div class="cx-hero-grid"></div>
