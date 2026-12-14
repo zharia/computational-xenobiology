@@ -49,59 +49,53 @@
       ctx.fillRect(0, 0, 720, 260);
     }
 
-    function drawWalk(time) {
-      const ctx = walk.ctx;
-      const frequency = read("cx-walk-frequency");
-      const offset = read("cx-walk-phase") * Math.PI / 180;
-      clear(ctx);
-      const travel = (time * frequency * 72) % 640;
-      // Moving ground texture gives the gait a spatial reference rather than
-      // leaving the organism suspended over a static line.
-      for (let i = 0; i < 34; i++) {
-        const x = ((i * 23 - travel) % 720 + 720) % 720;
-        ctx.fillStyle = "#c9c5b9";
-        ctx.fillRect(x, 224, 9, 2);
-      }
-      line(ctx, [[0, 220], [720, 220]], "#aeb9b5", 2);
-      const cx = 360;
-      const gait = 2 * Math.PI * frequency * time;
-      const bodyBob = 5 + Math.abs(Math.sin(gait * 2)) * 5;
-      const hipY = 88 + bodyBob;
-      // Torso, head, pelvis and a small forward-facing marker.
-      ctx.beginPath(); ctx.ellipse(cx, hipY + 2, 25, 17, -0.12, 0, Math.PI * 2);
-      ctx.fillStyle = colors.blue; ctx.fill();
-      ctx.beginPath(); ctx.arc(cx + 3, hipY - 27, 13, 0, Math.PI * 2);
-      ctx.fillStyle = "#d8b49b"; ctx.fill();
-      line(ctx, [[cx - 8, hipY + 10], [cx + 10, hipY + 10]], colors.ink, 5);
-      for (let index = 0; index < 2; index++) {
-        const angle = gait + index * offset;
-        const swing = Math.sin(angle);
-        const lift = Math.max(0, Math.cos(angle)) * 37;
-        const hipX = cx + (index ? 10 : -10);
-        const kneeX = hipX + swing * 30 + (index ? 4 : -4);
-        const kneeY = 151 + bodyBob * 0.4 - lift * 0.25;
-        const footX = hipX + swing * 57;
-        const footY = 218 - lift;
-        const color = index ? colors.copper : colors.blue;
-        line(ctx, [[hipX, hipY + 14], [kneeX, kneeY], [footX, footY]], color, 9);
-        ctx.beginPath(); ctx.arc(kneeX, kneeY, 5, 0, Math.PI * 2);
-        ctx.fillStyle = "#f8f6ef"; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.stroke();
-        line(ctx, [[footX - 5, footY], [footX + 13, footY]], color, 5);
-        if (lift < 2) {
-          ctx.beginPath(); ctx.ellipse(footX + 3, 221, 13, 3, 0, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(77,130,157,.22)"; ctx.fill();
+    const slip = { x:0, y:0.91, vx:2.2, vy:0.15, footX:-0.28, stance:true, time:0, steps:0, failed:false, trail:[] };
+    const slipDt = 1 / 600;
+    function resetSlip() {
+      slip.x=0; slip.y=0.91; slip.vx=2.2; slip.vy=0.15;
+      slip.footX=-Math.sin(read("cx-slip-angle")*Math.PI/180);
+      slip.stance=true; slip.time=0; slip.steps=0; slip.failed=false; slip.trail=[];
+    }
+    function stepSlip(dt) {
+      const g=read("cx-slip-gravity"), k=read("cx-slip-stiffness"), theta=read("cx-slip-angle")*Math.PI/180;
+      if (slip.stance) {
+        const dx=slip.x-slip.footX, dy=slip.y, len=Math.max(1e-6,Math.hypot(dx,dy));
+        const vr=(dx*slip.vx+dy*slip.vy)/len;
+        const f=Math.max(0,k*(1-len)-1.4*vr);
+        slip.vx += f*dx/len*dt; slip.vy += (f*dy/len-g)*dt;
+        slip.x += slip.vx*dt; slip.y += slip.vy*dt;
+        const nl=Math.hypot(slip.x-slip.footX,slip.y);
+        const nvr=((slip.x-slip.footX)*slip.vx+slip.y*slip.vy)/Math.max(nl,1e-6);
+        if(nl>=1 && nvr>0) { slip.stance=false; slip.steps++; }
+      } else {
+        slip.vy -= g*dt; slip.x += slip.vx*dt; slip.y += slip.vy*dt;
+        if(slip.vy<0 && slip.y<=Math.cos(theta) && slip.x>slip.footX+0.2) {
+          slip.y=Math.cos(theta); slip.footX=slip.x+Math.sin(theta); slip.stance=true;
         }
       }
-      // Cadence trace and stance/swing indicator.
-      const stance = Math.sin(gait) < 0;
-      ctx.fillStyle = colors.muted; ctx.font = "12px system-ui";
-      ctx.fillText("COORDINATION MODEL · " + (stance ? "LEFT STANCE / RIGHT SWING" : "RIGHT STANCE / LEFT SWING"), 22, 25);
-      ctx.fillText("Body oscillation", 22, 249);
-      ctx.fillStyle = colors.pale; ctx.fillRect(135, 240, 150, 7);
-      ctx.fillStyle = colors.blue; ctx.fillRect(135, 240, 150 * (0.5 + 0.5 * Math.sin(gait * 2)), 7);
-      output("cx-walk-readout", "Alternating gait · " + frequency.toFixed(1) + " Hz · " + (stance ? "left support" : "right support") + " · kinematic, not force-balanced");
+      slip.time += dt;
+      if(slip.y<0.22 || !Number.isFinite(slip.y) || Math.abs(slip.vx)>20) slip.failed=true;
+      if(!slip.trail.length || slip.time-slip.trail[slip.trail.length-1].t>0.025) {
+        slip.trail.push({x:slip.x,y:slip.y,t:slip.time}); if(slip.trail.length>90) slip.trail.shift();
+      }
     }
-
+    function drawWalk() {
+      const ctx=walk.ctx; clear(ctx); const ground=214, scale=112, px=x=>360+(x-slip.x)*scale, py=y=>ground-y*scale;
+      line(ctx,[[0,ground],[720,ground]],"#899a9c",2);
+      for(let i=-8;i<=8;i++){ctx.fillStyle="#c9c5b9";ctx.fillRect(360+i*56,ground+7,18,2);}
+      if(slip.trail.length>1) line(ctx,slip.trail.map(p=>[px(p.x),py(p.y)]),"rgba(77,130,157,.35)",2);
+      const bx=px(slip.x), by=py(slip.y), fx=px(slip.footX);
+      if(slip.stance){line(ctx,[[fx,ground],[bx,by]],colors.copper,7);ctx.beginPath();ctx.arc(fx,ground,7,0,Math.PI*2);ctx.fillStyle=colors.copper;ctx.fill();}
+      else {line(ctx,[[bx-7,by+8],[bx-27,by+27],[bx-11,by+40]],colors.copper,6);}
+      ctx.beginPath();ctx.ellipse(bx,by,17,23,-0.18,0,Math.PI*2);ctx.fillStyle=colors.blue;ctx.fill();ctx.strokeStyle=colors.ink;ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.arc(bx+4,by-24,10,0,Math.PI*2);ctx.fillStyle="#d8b49b";ctx.fill();
+      ctx.fillStyle=colors.ink;ctx.font="12px system-ui";
+      ctx.fillText("HYBRID SLIP · "+(slip.failed?"FALLEN / RESET":slip.stance?"STANCE · SPRING FORCE":"FLIGHT · BALLISTIC"),18,23);
+      ctx.fillText("x "+slip.x.toFixed(2)+"*   y "+slip.y.toFixed(2)+"*   speed "+Math.hypot(slip.vx,slip.vy).toFixed(2)+"*",18,246);
+      const ke=0.5*(slip.vx*slip.vx+slip.vy*slip.vy), pe=read("cx-slip-gravity")*slip.y;
+      const len=Math.hypot(slip.x-slip.footX,slip.y), se=slip.stance?0.5*read("cx-slip-stiffness")*Math.pow(Math.max(0,1-len),2):0;
+      output("cx-walk-readout",(slip.stance?"STANCE":"FLIGHT")+" · "+slip.steps+" liftoffs · mechanical energy "+(ke+pe+se).toFixed(2)+" model units");
+    }
     function drawSquirmer(time = 0) {
       const ctx = squirmer.ctx;
       const b1 = read("cx-squirmer-b1");
@@ -212,13 +206,14 @@
     }
 
     function updateLabels() {
-      output("cx-walk-frequency-value", read("cx-walk-frequency").toFixed(1) + " Hz");
-      output("cx-walk-phase-value", read("cx-walk-phase") + "°");
+      output("cx-slip-stiffness-value", read("cx-slip-stiffness").toFixed(0));
+      output("cx-slip-gravity-value", read("cx-slip-gravity").toFixed(1));
+      output("cx-slip-angle-value", read("cx-slip-angle").toFixed(0) + "°");
       output("cx-squirmer-b1-value", read("cx-squirmer-b1").toFixed(1));
       output("cx-squirmer-beta-value", read("cx-squirmer-beta").toFixed(1));
       output("cx-granular-amplitude-value", read("cx-granular-amplitude").toFixed(2));
       output("cx-granular-ratio-value", read("cx-granular-ratio").toFixed(1));
-      drawWalk(phase);
+      drawWalk();
       drawSquirmer(phase);
       drawGranular(phase);
     }
@@ -255,11 +250,9 @@
     }
 
     root.querySelector('[data-cx-action="walk-reset"]')?.addEventListener("click", () => {
-      $("cx-walk-frequency").value = 1.5;
-      $("cx-walk-phase").value = 180;
-      phase = 0;
-      updateLabels();
+      resetSlip(); phase=0; updateLabels();
     });
+    root.querySelector('[data-cx-action="slip-kick"]')?.addEventListener("click", () => { slip.vy+=1.6; slip.vx*=0.88; });
     root.querySelector('[data-cx-action="squirmer-reset"]')?.addEventListener("click", () => {
       $("cx-squirmer-b1").value = 1;
       $("cx-squirmer-beta").value = 0;
@@ -271,6 +264,7 @@
       updateLabels();
     });
 
+    resetSlip();
     updateLabels();
     if (walkToggle) walkToggle.textContent = running ? "Pause" : "Resume";
     startAnimation();
