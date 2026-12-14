@@ -1,0 +1,104 @@
+site_name: Computational Xenobiology
+site_description: The science of alternative biological architectures
+site_url: https://zharia.github.io/computational-xenobiology/
+repo_url: https://github.com/zharia/computational-xenobiology
+repo_name: zharia/computational-xenobiology
+edit_uri: edit/main/docs/
+docs_dir: docs
+site_dir: site
+strict: true
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Foundations:
+      - foundations/index.md
+      - Definition and scope: foundations/definition.md
+      - Disciplinary boundaries: foundations/boundaries.md
+      - Research taxonomy: foundations/taxonomy.md
+      - Foundational principles: foundations/principles.md
+  - Theory:
+      - theory/index.md
+      - Concepts of life: theory/concepts-of-life.md
+      - Biological information: theory/biological-information.md
+      - Thermodynamics: theory/thermodynamics.md
+      - Evolutionary dynamics: theory/evolutionary-dynamics.md
+  - Research:
+      - research/index.md
+      - Grand challenges: research/grand-challenges.md
+      - Programmes: research/programmes.md
+  - Methods:
+      - methods/index.md
+      - Computational methods: methods/computational-methods.md
+      - Model validation: methods/validation.md
+      - Reproducibility: methods/reproducibility.md
+  - Roadmap:
+      - roadmap/index.md
+      - Research roadmap: roadmap/README.md
+  - Publications: publications/index.md
+  - Software: software/index.md
+  - Data: data/index.md
+  - Protocols: protocols/index.md
+  - Project:
+      - project/index.md
+      - Operating model: project/README.md
+      - Workstreams: project/workstreams/index.md
+      - Milestones: project/milestones/index.md
+      - Sprints: project/sprints/index.md
+      - Decisions: project/decisions/index.md
+  - Governance:
+      - governance/index.md
+      - Research integrity: governance/research-integrity.md
+  - Reference:
+      - reference/index.md
+      - Glossary: reference/glossary.md
