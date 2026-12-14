@@ -19,15 +19,15 @@ keywords: computational xenobiology, xenomorphic environments, computational wor
     <div class="cx-orbit orbit-a"></div><div class="cx-orbit orbit-b"></div><div class="cx-orbit orbit-c"></div>
     <div class="cx-core"><span></span><i></i><b></b></div>
     <div class="cx-node node-a"></div><div class="cx-node node-b"></div><div class="cx-node node-c"></div>
-    <div class="cx-art-label label-a">MOLECULAR<br>SUBSTRATES</div><div class="cx-art-label label-b">INFORMATION<br>ARCHITECTURES</div><div class="cx-art-label label-c">EVOLUTIONARY<br>DYNAMICS</div>
-    <div class="cx-art-caption">A SPACE OF POSSIBLE BIOLOGIES <span>FIG. 001</span></div>
+    <div class="cx-art-label label-a">PLANETARY<br>CONDITIONS</div><div class="cx-art-label label-b">ENVIRONMENTAL<br>DYNAMICS</div><div class="cx-art-label label-c">POSSIBLE<br>WORLDS</div>
+    <div class="cx-art-caption">A SPACE OF POSSIBLE WORLDS <span>FIG. 001</span></div>
   </div>
   <div class="cx-scroll-cue">SCROLL TO EXPLORE <span>↓</span></div>
 </section>
 
 <section class="cx-intro cx-section">
   <div class="cx-kicker">THE PREMISE <span>— 01</span></div>
-  <div class="cx-intro-grid"><h2>Earth is one<br>known world.<br><em>Not the limit.</em></h2><div class="cx-intro-body"><p class="cx-lede-dark">Earth is the environment we know best, not the full space of environments that may exist. Many worlds are inaccessible to direct investigation; others remain hypothetical because their conditions have never been encountered together.</p><p>What happens under unfamiliar combinations of pressure, temperature, chemistry, radiation, gravity and energy flow? What structures and dynamics emerge when an entire environment is modelled as a coherent system?</p><a class="cx-arrow-link" href="theory/concepts-of-life/">Read the field mandate <span>↗</span></a></div></div>
+  <div class="cx-intro-grid"><h2>Earth is one<br>known world.<br><em>Not the limit.</em></h2><div class="cx-intro-body"><p class="cx-lede-dark">Earth is the environment we know best, not the full space of environments that may exist. Many worlds are inaccessible to direct investigation; others remain hypothetical because their conditions have never been encountered together.</p><p>What happens under unfamiliar combinations of pressure, temperature, chemistry, radiation, gravity and energy flow? What structures and dynamics emerge when an entire environment is modelled as a coherent system?</p><a class="cx-arrow-link" href="foundations/mandate/">Read the field mandate <span>↗</span></a></div></div>
 </section>
 
 
@@ -51,8 +51,8 @@ keywords: computational xenobiology, xenomorphic environments, computational wor
 <section class="cx-section cx-domains">
   <div class="cx-section-head"><div><div class="cx-kicker">THE RESEARCH LANDSCAPE <span>— 02</span></div><h2>Four domains.<br><em>One mandate.</em></h2></div><p>CX integrates the sciences and computational methods required to construct and explore complete, unfamiliar environments.</p></div>
   <div class="cx-domain-grid">
-    <a class="cx-domain" href="foundations/taxonomy/"><span class="cx-domain-no">01 / MATTER</span><div class="cx-domain-symbol symbol-molecule"><i></i><b></b><em></em></div><h3>Xenomorphic<br>Worlds</h3><p>Planetary, atmospheric, oceanic, subsurface and hypothetical environments with unfamiliar conditions and composition.</p><span class="cx-domain-link">Explore the domain ↗</span></a>
-    <a class="cx-domain" href="theory/biological-information/"><span class="cx-domain-no">02 / MEANING</span><div class="cx-domain-symbol symbol-code"><span>01</span><span>10</span><span>11</span><span>00</span></div><h3>Environmental<br>Dynamics</h3><p>Physical, chemical, geological and geochemical processes, energy flows and coupled environmental systems.</p><span class="cx-domain-link">Explore the domain ↗</span></a>
+    <a class="cx-domain" href="foundations/mandate/"><span class="cx-domain-no">01 / MATTER</span><div class="cx-domain-symbol symbol-molecule"><i></i><b></b><em></em></div><h3>Xenomorphic<br>Worlds</h3><p>Planetary, atmospheric, oceanic, subsurface and hypothetical environments with unfamiliar conditions and composition.</p><span class="cx-domain-link">Explore the domain ↗</span></a>
+    <a class="cx-domain" href="research/programmes/"><span class="cx-domain-no">02 / MEANING</span><div class="cx-domain-symbol symbol-code"><span>01</span><span>10</span><span>11</span><span>00</span></div><h3>Environmental<br>Dynamics</h3><p>Physical, chemical, geological and geochemical processes, energy flows and coupled environmental systems.</p><span class="cx-domain-link">Explore the domain ↗</span></a>
     <a class="cx-domain" href="research/programmes/"><span class="cx-domain-no">03 / DYNAMICS</span><div class="cx-domain-symbol symbol-network"><i></i><i></i><i></i><i></i><i></i></div><h3>Possible Life<br>and Ecologies</h3><p>Origins, alternative biochemistries, metabolisms, evolution and ecosystems where life is relevant to the environment.</p><span class="cx-domain-link">Explore the domain ↗</span></a>
     <a class="cx-domain" href="methods/computational-methods/"><span class="cx-domain-no">04 / DESIGN</span><div class="cx-domain-symbol symbol-structure"><i></i><i></i><i></i></div><h3>Computational<br>Exploration</h3><p>Simulation, virtual experiments, AI-assisted search, inference and discovery across vast environmental search spaces.</p><span class="cx-domain-link">Explore the domain ↗</span></a>
   </div>
