@@ -10,6 +10,7 @@ It is deliberately broader than a conventional astrobiology reading list. CX is 
 
 - [Foundational literature: annotated guide](foundational-literature.md) — authors, works, intellectual contributions, CX relevance and evidential cautions.
 - [Critical literature review protocol](literature-review-protocol.md) — review method, evidence classification, source assessment and initial priority matrix.
+- [Review 01: Cybernetics and environmental organisation](reviews/cybernetics-environmental-organisation.md) — feedback, regulation, requisite variety, autopoiesis, ecological circuits and observer effects.
 - [Structured bibliography](https://github.com/zharia/computational-xenobiology/blob/main/publications/bibliography/foundational.bib) — BibTeX records for citation managers and future literature tooling.
 
 ## Editorial principles
