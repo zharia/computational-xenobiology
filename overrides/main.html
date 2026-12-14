@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  {% set seo_title = page.meta.seo_title or page.meta.title or page.title %}
+  {% set seo_description = page.meta.description or config.site_description %}
+  {% set canonical = page.canonical_url or config.site_url %}
+  <meta name="description" content="{{ seo_description | e }}">
+  <meta name="keywords" content="{{ page.meta.keywords or 'computational xenobiology, xenobiology, alternative biology, artificial life, synthetic biology, origins of life, biological information, astrobiology, computational biology' }}">
+  <meta name="author" content="{{ config.site_author }}">
+  <meta name="robots" content="{{ page.meta.robots or 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
+  <meta name="googlebot" content="{{ page.meta.robots or 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="theme-color" content="#09131d">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:type" content="{{ page.meta.og_type or 'website' }}">
+  <meta property="og:title" content="{{ seo_title | e }} | {{ config.site_name }}">
+  <meta property="og:description" content="{{ seo_description | e }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ seo_title | e }} | {{ config.site_name }}">
+  <meta name="twitter:description" content="{{ seo_description | e }}">
+  <meta name="twitter:site" content="@computationalxenobiology">
+  <meta name="twitter:creator" content="@computationalxenobiology">
+  <meta property="og:updated_time" content="{{ page.meta.date or '' }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://zharia.github.io/computational-xenobiology/#website",
+        "url": "https://zharia.github.io/computational-xenobiology/",
+        "name": "Computational Xenobiology",
+        "description": "The science of alternative biological architectures",
+        "inLanguage": "en",
+        "publisher": {"@id": "https://zharia.github.io/computational-xenobiology/#organization"}
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://zharia.github.io/computational-xenobiology/#organization",
+        "name": "Computational Xenobiology",
+        "url": "https://zharia.github.io/computational-xenobiology/",
+        "description": "An emerging research initiative investigating alternative biological architectures through computation, theory and experimental evaluation.",
+        "sameAs": ["https://github.com/zharia/computational-xenobiology"]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": "{{ seo_title | e }}",
+        "description": "{{ seo_description | e }}",
+        "isPartOf": {"@id": "https://zharia.github.io/computational-xenobiology/#website"},
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+{% endblock %}
