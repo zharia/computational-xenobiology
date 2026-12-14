@@ -5,3 +5,11 @@ Each `CX-NNNN-*.md` file is one work item. Its YAML front matter is the canonica
 The public project board is generated from these files by `scripts/render_project_board.py`. Do not manually maintain a second status list. Allocate the next unused sequential identifier and copy `templates/work-item.md` when creating a new item.
 
 Completed and cancelled work items remain in the repository as part of the project's audit trail.
+
+## Knowledge and model architecture sequence
+
+- **CX-0006 — Scientific Knowledge Model:** establishes the common record semantics, status vocabularies, evidence links and provenance conventions.
+- **CX-0005 — Computational ontology:** uses the knowledge model to define the domain ontology without tying it to a specific implementation.
+- **CX-0007 — Computational Model Specification:** defines the model-level contract for semantics, scales, boundaries, transformations and validation.
+
+The order is intentional: record semantics precede the domain ontology; the model specification then binds scientific models to those semantics.
