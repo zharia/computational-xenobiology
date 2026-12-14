@@ -40,8 +40,11 @@ The environment must be more than a decorative setting or incidental dataset. It
 - Possible metabolisms, heredity, replication, adaptation and evolutionary dynamics.
 - Ecological interactions, coexistence, competition, symbiosis and ecosystem dynamics.
 - Abiotic/biotic coupling and the environmental conditions for emergence, persistence or extinction.
+- Distributed, colonial, collective, symbiotic and other multiscale forms of biological organisation where their environmental context is central.
+- Artificial, synthetic, non-cellular or field-mediated life hypotheses when they are formulated as constrained investigations of possible organisation in a specified environment.
+- Hypotheses about planetary, stellar or other large-scale organismic organisation where the environment is explicitly modelled and the proposed mechanisms, observables and evidential limitations are made clear.
 
-Life-related work is a major application domain, not a compulsory feature of every CX model.
+Life-related work is a major application domain, not a compulsory feature of every CX model. CX does not assume that terrestrial cellular life exhausts the possible forms of living organisation. Nor does it assume that complexity, self-organisation, feedback, persistence or apparent goal-directed behaviour alone establishes life or consciousness.
 
 ### 4. Computational exploration and virtual experimentation
 
@@ -69,9 +72,8 @@ The following may be essential sources of theory, data or methods, but are not i
 - biology, biochemistry, ecology, evolutionary theory and origins-of-life research;
 - computational science, numerical analysis, high-performance computing and scientific visualisation;
 - machine learning, artificial intelligence, optimisation and statistical inference;
-- mathematics, information theory, systems science and network theory.
-
-CX integrates these disciplines around its own research object: realistic xenomorphic environments.
+- mathematics, information theory, systems science and network theory;
+- philosophy of science, philosophy of biology, philosophy of mind and metaphysics, where they clarify concepts, assumptions, hypotheses or inference relevant to environmental research.
 
 ## Explicit exclusions
 
@@ -93,11 +95,21 @@ The following are outside the central scope unless they are materially integrate
 
 Exclusion from central CX does not imply that an activity is unimportant or scientifically invalid. It means that it belongs to another discipline or serves as a supporting capability.
 
-## Treatment of hypothetical physics
+## Treatment of hypothetical physics and unconventional hypotheses
 
 CX may investigate environments with unusual parameter values, boundary conditions, phases, materials or regimes while retaining established physical laws. This is a central and productive form of xenomorphic exploration.
 
 A study that alters fundamental laws or mathematical structures is more speculative. It may be retained as an explicitly labelled exploratory extension when it asks a rigorous question about consequences, consistency or observability. It must not be presented as an empirically grounded realistic environment unless the altered assumptions have independent justification.
+
+Hypotheses about unfamiliar life, large-scale organismic systems, field-mediated organisation, agency or consciousness may be included when they are connected to a specified environment or a defensible question about its possible organisation. Their inclusion does not make their claims established. A proposal must distinguish:
+
+- the observed or modelled physical system;
+- the proposed organising mechanism;
+- the interpretation of that mechanism as life, agency or consciousness;
+- the observations that could discriminate the proposal from alternatives;
+- the evidence and assumptions currently available.
+
+A philosophical framework may inform hypothesis formation, but does not alone satisfy the environmental and evidential requirements for central CX research. A literature entry may nevertheless be retained as relevant intellectual context when it materially informs a qualifying research question.
 
 ## Environment classes and evidential labels
 
@@ -109,7 +121,7 @@ Every environment record must identify which class it represents:
 4. **Constrained hypothetical:** a deliberately hypothetical environment whose assumptions are explicit and whose internal and physical implications can be assessed.
 5. **Speculative theoretical sandbox:** explores assumptions beyond currently established physical grounding; clearly separated from empirically anchored and physically plausible work.
 
-These classes are not a simple quality ranking. Each model must state its evidence, assumptions, uncertainties and intended inferential reach.
+These classes are not a simple quality ranking. Each model must state its evidence, assumptions, uncertainties and intended inferential reach. The evidential status of a hypothesis about life or consciousness must be assessed separately from the status of the underlying environmental model.
 
 ## Boundary test for proposed work
 
