@@ -61,6 +61,11 @@ keywords: computational xenobiology, xenomorphic environments, computational wor
   <p class="cx-domain-note">These are the six core research domains. Governance and research integrity provide cross-cutting oversight; they are not presented as a seventh scientific domain. <a href="research/programmes/">See the seven coordinating programmes.</a></p>
 </section>
 
+<section class="cx-section cx-method">
+ <div class="cx-kicker">A WORKING EXAMPLE <span>— 02A</span></div>
+ <div class="cx-method-grid"><h2>Explore a<br><em>living world.</em></h2><div><p class="cx-lede-dark">Chronos Aquarium is an interactive computational ecosystem combining procedural marine life, environmental dynamics, evolving geology and a four-dimensional simulation model. It offers a concrete example of the kinds of interconnected systems computational exploration can make inspectable.</p><p>It is presented as a computational demonstration and constrained speculative sandbox—not as a validated physical model of an actual ocean.</p><a class="cx-arrow-link" href="research/demonstrations/">Explore the Chronos Aquarium demonstration <span>↗</span></a></div></div>
+</section>
+
 <section class="cx-question-section">
  <div class="cx-question-art" aria-hidden="true"><div class="cx-question-ring"></div><div class="cx-question-ring ring-two"></div><div class="cx-question-dot"></div><span>UNKNOWN<br>CONFIGURATION</span></div>
  <div class="cx-question-copy"><div class="cx-kicker">THE OPEN FRONTIER <span>— 03</span></div><h2>What happens<br>in worlds we<br>cannot <em>reach?</em></h2><p>These worlds cannot be explored by visual imagination alone. They demand explicit environmental models, defensible physical constraints, coupled dynamics and a disciplined distinction between simulated behaviour and evidence about the physical universe.</p><a class="cx-button cx-button-light" href="research/grand-challenges/">View the grand challenges <span>↗</span></a></div>
