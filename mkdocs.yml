@@ -1,6 +1,7 @@
 site_name: Computational Xenobiology
-site_description: The science of alternative biological architectures
+site_description: Computational Xenobiology investigates alternative biological architectures, biological information systems and the computational foundations of life beyond terrestrial biochemistry.
 site_url: https://zharia.github.io/computational-xenobiology/
+site_author: Computational Xenobiology
 repo_url: https://github.com/zharia/computational-xenobiology
 repo_name: zharia/computational-xenobiology
 edit_uri: edit/main/docs/
@@ -10,6 +11,7 @@ strict: true
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   features:
     - navigation.tabs
@@ -63,6 +65,7 @@ extra_javascript:
 
 plugins:
   - search
+  - sitemap
 
 nav:
   - Home: index.md
