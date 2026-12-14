@@ -1,3 +1,2 @@
 mkdocs-material>=9.5,<10
 PyYAML>=6.0,<7
-mkdocs-sitemap-plugin>=2.0,<3
