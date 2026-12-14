@@ -58,4 +58,4 @@ Use focused branches for changes that benefit from isolation. Keep commits coher
 
 ## Validation
 
-Install documentation dependencies with `python -m pip install -r requirements-docs.txt`, then run `mkdocs build --strict`. Run `python scripts/validate_project.py` to check repository-native work-item metadata.
+Install documentation dependencies with `python -m pip install -r requirements-docs.txt`, then run `python scripts/validate_project.py`, `python scripts/render_project_board.py` and `mkdocs build --strict`. The board page is generated from canonical work-item front matter and is not edited directly.
