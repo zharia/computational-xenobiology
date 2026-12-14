@@ -103,20 +103,28 @@
       });
       const response=1-Math.exp(-12*Math.min(Math.max(dt,0),.04));
       granularParticles.forEach(grain=>{
-        let bestDistance=Infinity,bestX=0,bestY=0,tangentX=1,tangentY=0;
+        let bestDistance=Infinity,bestX=0,bestY=0,tangentX=1,tangentY=0,bestIndex=0,bestT=0;
         for(let i=0;i<pts.length-1;i++){
           const p=pts[i],q=pts[i+1],dx=q[0]-p[0],dy=q[1]-p[1],length2=dx*dx+dy*dy||1;
           const t=Math.max(0,Math.min(1,((grain.baseX-p[0])*dx+(grain.baseY-p[1])*dy)/length2));
           const nearX=p[0]+dx*t,nearY=p[1]+dy*t,ex=grain.baseX-nearX,ey=grain.baseY-nearY,distance2=ex*ex+ey*ey;
-          if(distance2<bestDistance){bestDistance=distance2;bestX=nearX;bestY=nearY;const length=Math.sqrt(length2);tangentX=dx/length;tangentY=dy/length;}
+          if(distance2<bestDistance){bestDistance=distance2;bestX=nearX;bestY=nearY;bestIndex=i;bestT=t;const length=Math.sqrt(length2);tangentX=dx/length;tangentY=dy/length;}
         }
         const offsetX=grain.baseX-bestX,offsetY=grain.baseY-bestY;
         const signed= tangentX*offsetY-tangentY*offsetX;
         const side=signed<0?-1:1,distance=Math.sqrt(bestDistance);
-        const pressure=Math.exp(-distance/58)*Math.max(0,25-distance*.22);
+        const along=(bestIndex+bestT)/48;
+        const phase=along*Math.PI*2*1.35-time*2.6;
+        const envelope=.22+.78*Math.pow(Math.sin(Math.PI*along),.7);
+        const waveStrength=.35+a*1.45;
+        const pressure=Math.exp(-distance/58)*Math.max(0,25-distance*.22)*waveStrength;
+        // The passing bend also shears nearby grains along the body, coupling
+        // their movement to the local wave velocity rather than only its shape.
+        const lateralVelocity=-Math.cos(phase)*a*112*2.6*envelope;
+        const shear=Math.max(-10,Math.min(10,-lateralVelocity*.025));
         const normalX=-tangentY,normalY=tangentX;
-        const targetX=grain.baseX+normalX*side*pressure;
-        const targetY=grain.baseY+normalY*side*pressure;
+        const targetX=grain.baseX+normalX*side*pressure+tangentX*shear;
+        const targetY=grain.baseY+normalY*side*pressure+tangentY*shear;
         grain.x+=(targetX-grain.x)*response;
         grain.y+=(targetY-grain.y)*response;
         c.beginPath();c.arc(grain.x,grain.y,grain.radius,0,Math.PI*2);
@@ -133,8 +141,8 @@
       c.beginPath();c.arc(7.6,-3.6,.7,0,Math.PI*2);c.fillStyle="#fff";c.fill();
       c.restore();
       path("granular",pts.map(([x,y])=>[x,y-2]),"#e6b89d",2);
-      text("granular","A FLEXIBLE BODY PUSHES THROUGH GRAINS");
-      out("cx-granular-readout",a>.34?"A bold, flexible wave pushes through the shifting grains.":a<.12?"A small ripple slips between the grains.":"The body flexes as its wave travels forward.");
+      text("granular","A HEAD-LED WAVE PARTS AND SHIFTS THE GRAINS");
+      out("cx-granular-readout",a>.34?"A stronger travelling wave parts and drags the grains aside.":a<.12?"A gentle ripple makes a smaller passage.":"The grains shift sideways and along the creature as its wave passes.");
     }
         function drawGlide(){
       const c=ctx("glide"),b=val("cx-glide-breeze");
