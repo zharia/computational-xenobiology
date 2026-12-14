@@ -1,34 +1,49 @@
 # Definition and scope
 
-**Status: Proposed definition v0.1 — open for scholarly review.**
+**Status: Proposed definition v0.2 — subordinate to the [founding mandate](mandate.md) and [scope standard](scope.md).**
 
-Computational Xenobiology is the interdisciplinary science of the computational representation, theoretical investigation, simulation, design and experimental evaluation of alternative biological architectures, including systems employing non-canonical molecular substrates, genetic information structures, biochemical processes, metabolic organisations and evolutionary mechanisms.
+Computational Xenobiology (CX) is the scientific discipline concerned with constructing, representing and systematically exploring realistic xenomorphic environments: computationally modelled worlds whose conditions and interacting processes differ materially from familiar terrestrial environments.
 
-Its purpose is to investigate the possible architectures of life, establish conditions under which alternative biological systems may emerge and persist, and develop computational methods for understanding and responsibly engineering such systems.
+Its purpose is to make otherwise inaccessible, impractical, distant, past, future or hypothetical environments available for disciplined scientific investigation, in order to discover and evaluate phenomena, configurations, dynamics and possibilities that cannot readily be reached through direct observation or experiment.
 
-## Scope
+CX treats the environment as an integrated scientific system. Depending on the research question, its models may include planetary and geophysical conditions, atmospheres, oceans, materials, chemistry, energy and matter flows, biological systems, ecologies and their interactions.
 
-CX studies alternative biological organisation across several levels:
+## Governing principle
 
-1. **Molecular:** alternative polymers, catalysts, monomers, solvents and reaction networks.
-2. **Informational:** hereditary media, encoding, decoding, replication, error correction and evolvability.
-3. **Metabolic:** energy transduction, matter exchange, catalytic cycles and maintenance far from equilibrium.
-4. **Organisational:** compartments, networks, regulation, autonomy and system boundaries.
-5. **Evolutionary:** variation, inheritance, selection, adaptation and open-ended change.
-6. **Ecological:** interaction, competition, cooperation and co-evolution among biological systems.
-7. **Computational:** formal models, simulation, inference, search and design methods used to investigate the preceding levels.
+**Construct realistic worlds; explore them as scientific systems; use what they reveal to extend the boundaries of knowledge.**
 
-Computational models are instruments of inquiry. A simulated organism is not thereby a physically realised organism. Claims must identify whether they concern mathematical possibility, computational behaviour, chemical demonstration or independently reproduced biological function.
+The xenomorphic environment is the central research object. Biology, chemistry, physics, planetary science, mathematics and computation provide constraints and methods. Artificial intelligence is one tool among many; none of these supporting disciplines defines CX.
 
-## Working distinction
+## Scope at a glance
 
-The field is not limited to replacing DNA with another polymer. It investigates alternative combinations of substrate, information, metabolism, organisation and evolutionary dynamics.
+CX centrally includes:
 
-The term *xenobiology* has been used in different contexts. This proposed definition therefore makes the computational and alternative-architecture focus explicit rather than assuming a settled universal meaning.
+1. Construction of scientifically constrained xenomorphic worlds and environments.
+2. Modelling of their physical, chemical, geological, atmospheric and other relevant dynamics.
+3. Investigation of abiotic complexity, possible life, alternative biological architectures and ecological systems where relevant.
+4. Computational exploration, virtual experimentation, parameter search, inference and hypothesis generation.
+5. Development and validation of methods and infrastructure specifically needed for these activities.
 
-## Questions for review
+CX is not a general-purpose AI discipline, a synonym for computational biology, a replacement for planetary science, a branch of synthetic biology, a speculative worldbuilding practice or a generic artificial-life programme. The [scope standard](scope.md) defines inclusion and exclusion criteria.
 
-- What minimum properties should qualify an architecture as biological?
-- Which alternative systems belong within CX rather than adjacent fields?
-- How should digital life and physically instantiated life be compared?
-- What evidence is required before a model is described as viable?
+## Realism and evidence
+
+A xenomorphic environment need not have been observed. It must, however, declare its governing assumptions, physical constraints, environmental composition, dynamics, scales, evidence, uncertainty and limitations. Environments may be empirically anchored, reconstructed, physically plausible extrapolations, constrained hypotheticals or speculative theoretical sandboxes. These categories must not be conflated.
+
+A computational demonstration establishes behaviour within a model under its assumptions. It does not, by itself, establish that the modelled environment exists or that its contents are physically realisable. Claims must identify their evidential basis and inferential limits.
+
+## Relationship to life
+
+Life is a major subject that may be investigated within xenomorphic environments, but it is not the mandatory centre of every CX investigation. Terrestrial biology supplies invaluable constraints and comparative knowledge; it does not define the full space of possible environments or biological architectures.
+
+## Relationship to AI
+
+AI may assist with constructing models, exploring search spaces, generating hypotheses, discovering configurations and analysing results. The scientific question, environmental model, constraints and validation remain primary. AI-generated output is not evidence merely by virtue of having been generated.
+
+## Terminology
+
+*Xenomorphic* denotes an environment whose form, conditions or organisation differs materially from familiar terrestrial environments. It does not imply arbitrary fantasy, nor does it imply that the environment is necessarily extraterrestrial. The term *xenomorphic environment* is a proposed CX term and should be used consistently with the mandate.
+
+## Status
+
+CX is an emerging research initiative. This definition is a proposed disciplinary convention, not an assertion of established scientific consensus.
