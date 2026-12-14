@@ -12,7 +12,7 @@ keywords: computational xenobiology, xenomorphic environments, computational wor
     <p class="cx-eyebrow"><span class="cx-pulse"></span> AN EMERGING SCIENTIFIC DISCIPLINE</p>
     <h1>Worlds beyond<br><em>our world.</em></h1>
     <p class="cx-lede">Computational Xenobiology constructs and explores realistic xenomorphic environments: scientifically constrained computational worlds that open otherwise inaccessible domains to investigation and discovery.</p>
-    <div class="cx-actions"><a class="cx-button cx-button-primary" href="foundations/definition/">Explore the field <span>↗</span></a><a class="cx-text-link" href="research/grand-challenges/">Enter the research agenda <span>→</span></a></div>
+    <div class="cx-actions"><a class="cx-button cx-button-primary" href="foundations/mandate/">Explore the field <span>↗</span></a><a class="cx-text-link" href="research/grand-challenges/">Enter the research agenda <span>→</span></a></div>
     <div class="cx-hero-note"><span>01 / THE MANDATE</span><span>What worlds remain unexplored?</span></div>
   </div>
   <div class="cx-orbit-art" aria-hidden="true">
