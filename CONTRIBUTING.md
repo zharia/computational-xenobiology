@@ -2,6 +2,10 @@
 
 This repository is the canonical knowledge base and working environment for Computational Xenobiology (CX).
 
+## Disciplinary fit
+
+Every substantive contribution must comply with the [CX mandate](docs/foundations/mandate.md) and [scope standard](docs/foundations/scope.md). A proposal must identify its xenomorphic environment, the scientific question that environment enables, its governing constraints and the discovery or methodological contribution sought. General AI, software, biology, chemistry or planetary research is not central CX merely because it is computational or unfamiliar. Supporting work must identify the CX research activity it enables.
+
 ## Principles
 
 - Prefer evidence over rhetoric. Distinguish established findings, interpretation, hypotheses and conjecture.
