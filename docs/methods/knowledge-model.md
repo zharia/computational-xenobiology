@@ -129,7 +129,7 @@ Every canonical record must provide:
 - provenance and revision information;
 - typed links to related records where such links exist.
 
-The machine-readable contract is [`cx-knowledge-record.schema.json`](../../data/schemas/cx-knowledge-record.schema.json). The starting record is [`scientific-knowledge-record.yaml`](../../templates/scientific-knowledge-record.yaml).
+The machine-readable contract is [`cx-knowledge-record.schema.json`](https://github.com/zharia/computational-xenobiology/blob/main/data/schemas/cx-knowledge-record.schema.json). The starting record is [`scientific-knowledge-record.yaml`](https://github.com/zharia/computational-xenobiology/blob/main/templates/scientific-knowledge-record.yaml).
 
 ## What the model does not do
 
