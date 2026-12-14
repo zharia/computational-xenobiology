@@ -103,6 +103,7 @@ nav:
           - Critical literature review protocol: library/literature-review-protocol.md
           - Critical reviews:
               - Cybernetics and environmental organisation: library/reviews/cybernetics-environmental-organisation.md
+              - Non-equilibrium thermodynamics and organisation: library/reviews/non-equilibrium-thermodynamics-and-organisation.md
       - Publications: publications/index.md
       - Software: software/index.md
       - Data: data/index.md
