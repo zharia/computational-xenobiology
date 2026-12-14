@@ -20,7 +20,7 @@ The environment must be more than a decorative setting or incidental dataset. It
 
 ### 1. Xenomorphic world and environment construction
 
-- Planetary, exoplanetary, satellite, oceanic, subsurface, atmospheric and other environmental models.
+- Planetary, exoplanetary, satellite, oceanic, subsurface, atmospheric and other environmental models, including Earth-analogue worlds where inaccessibility or unfamiliar context makes them scientifically valuable.
 - Reconstructed past environments and scientifically bounded future or counterfactual environments.
 - Environmental composition, structure, boundary conditions, energy sources and material reservoirs.
 - Environments with unfamiliar combinations of temperature, pressure, radiation, gravity, chemistry, solvents, phases or resource gradients.
