@@ -70,6 +70,12 @@ keywords: computational xenobiology, xenomorphic environments, computational wor
  </a>
 </section>
 
+<section class="cx-section cx-method cx-locomotion-feature">
+ <div class="cx-kicker">INTERACTIVE RESEARCH INSTRUMENT <span>— 02B</span></div>
+ <div class="cx-method-grid"><h2>Movement<br><em>under other laws.</em></h2><div><p class="cx-lede-dark">Locomotion is not an animation problem. It is the problem of producing controlled displacement by exchanging momentum with a surrounding medium. Change the medium, scale or governing regime, and the viable strategies change with it.</p><p>The CX Locomotion Laboratory puts three contrasting models on screen: terrestrial gait kinematics, low-Reynolds-number squirmer propulsion and undulatory movement through granular media. Adjust their parameters and inspect the assumptions behind each model.</p><a class="cx-button cx-button-primary" href="labs/locomotion/">Open the interactive Locomotion Laboratory <span>↗</span></a><p class="cx-lab-home-note">Three executable conceptual demonstrations · transparent assumptions · no claim of physical validation.</p></div></div>
+ <div class="cx-locomotion-strip"><span>01 / SUBSTRATE</span><span>02 / LOW-RE FLUID</span><span>03 / GRANULAR</span></div>
+</section>
+
 <section class="cx-question-section">
  <div class="cx-question-art" aria-hidden="true"><div class="cx-question-ring"></div><div class="cx-question-ring ring-two"></div><div class="cx-question-dot"></div><span>UNKNOWN<br>CONFIGURATION</span></div>
  <div class="cx-question-copy"><div class="cx-kicker">THE OPEN FRONTIER <span>— 03</span></div><h2>What happens<br>in worlds we<br>cannot <em>reach?</em></h2><p>These worlds cannot be explored by visual imagination alone. They demand explicit environmental models, defensible physical constraints, coupled dynamics and a disciplined distinction between simulated behaviour and evidence about the physical universe.</p><a class="cx-button cx-button-light" href="research/grand-challenges/">View the grand challenges <span>↗</span></a></div>
