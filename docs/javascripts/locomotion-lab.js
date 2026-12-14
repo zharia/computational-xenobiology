@@ -50,62 +50,53 @@
     }
 
     function makeRunner() {
-      return {x:0,y:0.91,vx:read("cx-slip-speed"),vy:0.15,footX:0.2,stance:true,cleared:false,time:0,steps:0,failed:false,trail:[],phase:0,touchdownAngle:read("cx-slip-angle")*Math.PI/180};
+      return {x:0,y:0.91,vx:3.4,vy:0.15,footX:0.2,stance:true,cleared:false,time:0,steps:0,failed:false,trail:[],touchdownAngle:18*Math.PI/180};
     }
-    let runners=[makeRunner(),makeRunner()];
+    let runner=makeRunner();
     const slipDt=1/600;
-    function resetSlip(){runners=[makeRunner(),makeRunner()];}
-    function controllerAngle(state,controller){
-      const nominal=read("cx-slip-angle")*Math.PI/180, amplitude=read("cx-slip-control-amplitude")*Math.PI/180;
-      if(controller==="CPG"){return nominal+amplitude*Math.sin(state.phase);}
-      const error=read("cx-slip-target-height")-state.y;
-      return Math.max(0.08,Math.min(0.62,nominal+read("cx-slip-feedback-gain")*error-0.035*state.vy));
-    }
-    function stepSlip(state,dt,controller){
-      const g=read("cx-slip-gravity"),k=read("cx-slip-stiffness");
-      if(controller==="CPG") state.phase+=dt*read("cx-slip-cpg-frequency")*2*Math.PI;
+    function resetSlip(){runner=makeRunner();}
+    function stepSlip(state,dt){
+      const gravity=9.8, stiffness=read("cx-slip-stiffness");
       if(state.stance){
         const dx=state.x-state.footX,dy=state.y,len=Math.max(1e-6,Math.hypot(dx,dy));
-        const vr=(dx*state.vx+dy*state.vy)/len,f=Math.max(0,k*(1-len)-1.4*vr);
-        state.vx+=f*dx/len*dt;state.vy+=(f*dy/len-g)*dt;state.x+=state.vx*dt;state.y+=state.vy*dt;
-        const nl=Math.hypot(state.x-state.footX,state.y),nvr=((state.x-state.footX)*state.vx+state.y*state.vy)/Math.max(nl,1e-6);
-        if(nl>=1&&nvr>0){state.stance=false;state.cleared=false;state.steps++;}
+        const radialSpeed=(dx*state.vx+dy*state.vy)/len;
+        const springForce=Math.max(0,stiffness*(1-len)-1.4*radialSpeed);
+        state.vx+=springForce*dx/len*dt; state.vy+=(springForce*dy/len-gravity)*dt;
+        state.x+=state.vx*dt; state.y+=state.vy*dt;
+        const newLength=Math.hypot(state.x-state.footX,state.y);
+        const newRadialSpeed=((state.x-state.footX)*state.vx+state.y*state.vy)/Math.max(newLength,1e-6);
+        if(newLength>=1&&newRadialSpeed>0){state.stance=false;state.cleared=false;state.steps++;}
       }else{
-        state.vy-=g*dt;state.x+=state.vx*dt;state.y+=state.vy*dt;
+        state.vy-=gravity*dt; state.x+=state.vx*dt; state.y+=state.vy*dt;
         if(state.y>Math.cos(state.touchdownAngle))state.cleared=true;
         if(state.cleared&&state.vy<0&&state.y<=Math.cos(state.touchdownAngle)&&state.x>state.footX+0.2){
-          state.y=Math.cos(state.touchdownAngle);state.touchdownAngle=controllerAngle(state,controller);
-          state.footX=state.x+Math.sin(state.touchdownAngle);state.stance=true;
+          state.y=Math.cos(state.touchdownAngle); state.footX=state.x+Math.sin(state.touchdownAngle); state.stance=true;
         }
       }
       state.time+=dt;
       if(state.y<0.22||!Number.isFinite(state.y)||Math.abs(state.vx)>20)state.failed=true;
       if(!state.trail.length||state.time-state.trail[state.trail.length-1].t>0.025){state.trail.push({x:state.x,y:state.y,t:state.time});if(state.trail.length>90)state.trail.shift();}
     }
-    function drawRunner(ctx,state,lane,label,color){
-      const ground=lane+70,scale=70,px=x=>360+(x-state.x)*scale,py=y=>ground-y*scale;
-      line(ctx,[[18,ground],[702,ground]],"#899a9c",1.5);
-      if(state.trail.length>1)line(ctx,state.trail.map(p=>[px(p.x),py(p.y)]),color+"66",2);
-      const bx=px(state.x),by=py(state.y),fx=px(state.footX);
-      if(state.stance){line(ctx,[[fx,ground],[bx,by]],colors.copper,5);ctx.beginPath();ctx.arc(fx,ground,5,0,Math.PI*2);ctx.fillStyle=colors.copper;ctx.fill();}
-      else line(ctx,[[bx-5,by+6],[bx-18,by+20],[bx-7,by+30]],colors.copper,4);
-      ctx.beginPath();ctx.ellipse(bx,by,12,16,-0.18,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=colors.ink;ctx.lineWidth=1.5;ctx.stroke();
-      ctx.beginPath();ctx.arc(bx+3,by-17,7,0,Math.PI*2);ctx.fillStyle="#d8b49b";ctx.fill();
-      ctx.fillStyle=colors.ink;ctx.font="bold 11px system-ui";ctx.fillText(label,18,lane+12);
-      ctx.font="10px system-ui";ctx.fillText(state.failed?"FALLEN":state.stance?"STANCE":"FLIGHT",620,lane+12);
-    }
     function drawWalk(){
-      const ctx=walk.ctx;clear(ctx);
-      drawRunner(ctx,runners[0],24,"CPG-INSPIRED",colors.blue);
-      drawRunner(ctx,runners[1],142,"STATE FEEDBACK",colors.copper);
-      ctx.fillStyle=colors.muted;ctx.font="10px system-ui";ctx.fillText("SAME SLIP PLANT · SAME INITIAL STATE · SAME DISTURBANCE",18,254);
-      const c=runners[0],f=runners[1];
-      output("cx-walk-readout","CPG: "+c.steps+" liftoffs, "+c.x.toFixed(2)+" m* "+(c.failed?"(fallen)":"")+" · Feedback: "+f.steps+" liftoffs, "+f.x.toFixed(2)+" m* "+(f.failed?"(fallen)":""));
+      const ctx=walk.ctx; clear(ctx);
+      const ground=214,scale=112,px=x=>360+(x-runner.x)*scale,py=y=>ground-y*scale;
+      line(ctx,[[0,ground],[720,ground]],"#899a9c",2);
+      for(let i=-8;i<=8;i++){ctx.fillStyle="#c9c5b9";ctx.fillRect(360+i*56,ground+7,18,2);}
+      if(runner.trail.length>1)line(ctx,runner.trail.map(p=>[px(p.x),py(p.y)]),"rgba(77,130,157,.35)",2);
+      const bx=px(runner.x),by=py(runner.y),fx=px(runner.footX);
+      if(runner.stance){line(ctx,[[fx,ground],[bx,by]],colors.copper,7);ctx.beginPath();ctx.arc(fx,ground,7,0,Math.PI*2);ctx.fillStyle=colors.copper;ctx.fill();}
+      else line(ctx,[[bx-7,by+8],[bx-27,by+27],[bx-11,by+40]],colors.copper,6);
+      ctx.beginPath();ctx.ellipse(bx,by,17,23,-0.18,0,Math.PI*2);ctx.fillStyle=colors.blue;ctx.fill();ctx.strokeStyle=colors.ink;ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.arc(bx+4,by-24,10,0,Math.PI*2);ctx.fillStyle="#d8b49b";ctx.fill();
+      ctx.fillStyle=colors.ink;ctx.font="12px system-ui";
+      ctx.fillText(runner.failed?"TAKE ANOTHER RUN":runner.stance?"SPRING · PUSH!":"FLIGHT · SOAR!",18,23);
+      ctx.fillText("A simple spring-legged creature",18,246);
+      output("cx-walk-readout",runner.failed?"It lost its rhythm. Give it another run!":runner.steps+" little leaps · "+(runner.stance?"pushing off the ground":"sailing through the air"));
     }
     function drawSquirmer(time = 0) {
       const ctx = squirmer.ctx;
       const b1 = read("cx-squirmer-b1");
-      const beta = read("cx-squirmer-beta");
+      const beta = 0;
       const b2 = b1 * beta;
       clear(ctx);
       const cx = 360, cy = 132, radius = 43;
@@ -175,7 +166,7 @@
     function drawGranular(time) {
       const ctx = granular.ctx;
       const amplitude = read("cx-granular-amplitude");
-      const ratio = read("cx-granular-ratio");
+      const ratio = 2;
       clear(ctx);
       const bodyY = 130, bodyX = 360;
       // Grain displacement is exaggerated for legibility and is not DEM.
@@ -213,17 +204,9 @@
 
     function updateLabels() {
       output("cx-slip-stiffness-value", read("cx-slip-stiffness").toFixed(0));
-      output("cx-slip-speed-value", read("cx-slip-speed").toFixed(1));
-      output("cx-slip-gravity-value", read("cx-slip-gravity").toFixed(1));
-      output("cx-slip-angle-value", read("cx-slip-angle").toFixed(0) + "°");
-      output("cx-slip-control-amplitude-value", read("cx-slip-control-amplitude").toFixed(0) + "°");
-      output("cx-slip-cpg-frequency-value", read("cx-slip-cpg-frequency").toFixed(1) + " Hz");
-      output("cx-slip-target-height-value", read("cx-slip-target-height").toFixed(2));
-      output("cx-slip-feedback-gain-value", read("cx-slip-feedback-gain").toFixed(2));
+
       output("cx-squirmer-b1-value", read("cx-squirmer-b1").toFixed(1));
-      output("cx-squirmer-beta-value", read("cx-squirmer-beta").toFixed(1));
       output("cx-granular-amplitude-value", read("cx-granular-amplitude").toFixed(2));
-      output("cx-granular-ratio-value", read("cx-granular-ratio").toFixed(1));
       drawWalk();
       drawSquirmer(phase);
       drawGranular(phase);
@@ -237,7 +220,7 @@
       const delta = Math.min(0.05, (timestamp - last) / 1000 || 0);
       last = timestamp;
       phase += delta;
-      let rem=delta; while(rem>1e-9){const h=Math.min(slipDt,rem);if(!runners[0].failed)stepSlip(runners[0],h,"CPG");if(!runners[1].failed)stepSlip(runners[1],h,"FEEDBACK");rem-=h;}
+      let rem=delta; while(rem>1e-9){const h=Math.min(slipDt,rem);if(!runner.failed)stepSlip(runner,h);rem-=h;}
       drawWalk();
       drawSquirmer(phase);
       drawGranular(phase);
@@ -264,15 +247,13 @@
     root.querySelector('[data-cx-action="walk-reset"]')?.addEventListener("click", () => {
       resetSlip(); phase=0; updateLabels();
     });
-    root.querySelector('[data-cx-action="slip-kick"]')?.addEventListener("click", () => { runners.forEach(state=>{state.vy+=1.6;state.vx*=0.88;}); });
+    root.querySelector('[data-cx-action="slip-kick"]')?.addEventListener("click", () => { runner.vy+=1.6;runner.vx*=0.88; });
     root.querySelector('[data-cx-action="squirmer-reset"]')?.addEventListener("click", () => {
       $("cx-squirmer-b1").value = 1;
-      $("cx-squirmer-beta").value = 0;
       updateLabels();
     });
     root.querySelector('[data-cx-action="granular-reset"]')?.addEventListener("click", () => {
       $("cx-granular-amplitude").value = 0.2;
-      $("cx-granular-ratio").value = 2;
       updateLabels();
     });
 
