@@ -8,7 +8,7 @@
   <meta name="keywords" content="{{ (page.meta.keywords if page else none) or 'computational xenobiology, xenobiology, alternative biology, artificial life, synthetic biology, origins of life, biological information, astrobiology, computational biology' }}">
   <meta name="author" content="{{ config.site_author }}">
   <meta name="robots" content="{{ (page.meta.robots if page else none) or 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
-  <meta name="googlebot" content="{{ page.meta.robots or 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
+  <meta name="googlebot" content="{{ (page.meta.robots if page else none) or 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
   <link rel="canonical" href="{{ canonical }}">
   <meta name="theme-color" content="#09131d">
   <meta property="og:locale" content="en_US">
