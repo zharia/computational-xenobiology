@@ -1,41 +1,46 @@
 # Research taxonomy
 
-**Status: Proposed taxonomy v0.1.**
+**Status: Proposed taxonomy v0.2.** This taxonomy organises research by its contribution to the construction and scientific exploration of realistic xenomorphic environments. It is subordinate to the [mandate](mandate.md) and [scope standard](scope.md).
 
-## Domains
+## Core domains
 
-### Molecular xenobiology
-Alternative molecular substrates, polymers, monomers, catalysts, solvents and reaction chemistries.
+### 1. Xenomorphic world construction
 
-### Informational xenobiology
-Alternative hereditary systems, encoding and decoding, replication, translation, error management and evolvability.
+The specification and computational construction of unfamiliar or inaccessible worlds as integrated systems. Includes planetary and non-planetary environments, environmental composition, boundary conditions, reservoirs, spatial structure and relevant external influences.
 
-### Metabolic xenobiology
-Alternative reaction networks, energy coupling, redox systems, resource acquisition and maintenance.
+### 2. Environmental systems and dynamics
 
-### Organisational xenobiology
-Compartments, boundaries, regulation, autonomy, multicompartment systems and system-level integration.
+The physical, chemical, geological, atmospheric, oceanic, geochemical and other processes that determine how a modelled environment behaves. Includes energy and matter transport, gradients, phase behaviour, reaction networks, cycles, stability and transitions.
 
-### Evolutionary xenobiology
-Variation, inheritance, selection and adaptation in systems with non-canonical substrates or informational architectures.
+### 3. Possible life and ecological organisation
 
-### Computational xenobiology
-Formal representation, simulation, model comparison, computational search, inference and design of alternative biological systems.
+The investigation of prebiotic chemistry, alternative biological architectures, metabolisms, heredity, evolution and ecological interactions within xenomorphic environments. Life is an important research subject, but it is not a prerequisite for an environment to be within CX.
 
-### Ecological xenobiology
-Interactions among alternative biological systems and between alternative and terrestrial systems.
+### 4. Computational exploration and discovery
 
-### Experimental xenobiology
-Chemical, biochemical and biological validation of computationally proposed architectures.
+The simulation and systematic exploration of modelled environments through virtual experiments, parameter-space search, ensembles, sensitivity analysis, uncertainty quantification, inference, optimisation and hypothesis generation.
+
+### 5. Model science and validation
+
+The mathematical, numerical and methodological foundations required to construct scientifically interpretable environments. Includes multi-physics and multi-scale coupling, model verification, empirical validation, benchmarking, uncertainty propagation and reproducibility.
+
+### 6. Data and scientific infrastructure
+
+Environmental datasets, reference conditions, model metadata, provenance, ontologies, schemas, interoperability and reusable instruments that directly enable xenomorphic environment research.
 
 ## Cross-cutting capabilities
 
-- Mathematical foundations and formal methods
-- Thermodynamics and statistical mechanics
-- Computational chemistry and molecular simulation
-- Network science and systems modelling
-- Evolutionary computation and artificial life
-- Data standards, provenance and reproducibility
-- Biosafety, biosecurity and research ethics
+These are capabilities used across the core domains, not independent definitions of CX:
 
-The taxonomy separates research domains from methods and enabling capabilities. It is not a claim that every domain is equally mature or that each requires a separate institution.
+- physics, chemistry, thermodynamics and statistical mechanics;
+- planetary science, astronomy, geology, oceanography and atmospheric science;
+- biology, biochemistry, ecology, evolutionary theory and origins-of-life research;
+- mathematics, information theory, systems science and network theory;
+- computational science, numerical analysis, high-performance computing and visualisation;
+- artificial intelligence, machine learning, optimisation and statistical inference;
+- experimental science, measurement and instrument design;
+- research integrity, safety, ethics and governance.
+
+## Taxonomic discipline
+
+A method is not a research domain merely because it is powerful or novel. A subject is not a CX domain merely because it is unfamiliar. Every domain must contribute directly to the mandate, and every proposed addition must pass the [scope-change control](scope.md#scope-change-control).
