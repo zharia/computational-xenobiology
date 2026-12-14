@@ -5,6 +5,7 @@ keywords: computational xenobiology, xenobiology, alternative biology, artificia
 ---
 
 <div class="cx-home">
+<!-- Landing-page artwork and editorial interlude. -->
 <section class="cx-hero">
   <div class="cx-hero-grid"></div>
   <div class="cx-hero-copy">
