@@ -84,7 +84,6 @@ nav:
       - Reproducibility: methods/reproducibility.md
   - Roadmap:
       - roadmap/index.md
-      - Research roadmap: roadmap/README.md
   - Publications: publications/index.md
   - Software: software/index.md
   - Data: data/index.md
