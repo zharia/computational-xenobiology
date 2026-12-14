@@ -46,8 +46,12 @@ jobs:
           cache-dependency-path: requirements-docs.txt
       - name: Install documentation dependencies
         run: python -m pip install -r requirements-docs.txt
-      - name: Check interactive laboratory JavaScript syntax
-        run: node --check docs/javascripts/locomotion-lab.js
+      - name: Check morphology and laboratory JavaScript syntax
+        run: |
+          node --check docs/javascripts/cx-morphology.js
+          node --check docs/javascripts/locomotion-lab.js
+      - name: Test morphology solver
+        run: node scripts/test_morphology.cjs
       - name: Validate repository-native work records
         run: python scripts/validate_project.py
       - name: Validate scientific schemas and templates
