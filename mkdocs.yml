@@ -91,7 +91,7 @@ nav:
       - research/index.md
       - Research programmes: research/programmes.md
       - Computational demonstrations: research/demonstrations.md
-      - Locomotion laboratory: labs/locomotion/index.md
+      - Locomotion prototypes: labs/locomotion/index.md
       - Grand challenges: research/grand-challenges.md
       - Research roadmap: roadmap/index.md
   - Methods:
