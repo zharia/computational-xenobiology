@@ -90,6 +90,7 @@ nav:
       - Research roadmap: roadmap/index.md
   - Methods:
       - methods/index.md
+      - Units and quantities: methods/units-and-quantities.md
       - Computational methods: methods/computational-methods.md
       - Scientific knowledge model: methods/knowledge-model.md
       - Computational model specification: methods/computational-model-specification.md
