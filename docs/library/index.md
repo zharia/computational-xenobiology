@@ -9,10 +9,13 @@ It is deliberately broader than a conventional astrobiology reading list. CX is 
 ## Browse the collection
 
 - [Foundational literature: annotated guide](foundational-literature.md) — authors, works, intellectual contributions, CX relevance and evidential cautions.
-- [Computational cosmologies and generative ontologies](computational-cosmologies-and-generative-ontologies.md) — cellular automata, generative rules, computational irreducibility, artificial life, digital-physics hypotheses, temporal novelty and world-generating systems.\n- [Critical literature review protocol](literature-review-protocol.md) — review method, evidence classification, source assessment and initial priority matrix.
+- [Computational cosmologies and generative ontologies](computational-cosmologies-and-generative-ontologies.md) — cellular automata, generative rules, computational irreducibility, artificial life, digital-physics hypotheses, temporal novelty and world-generating systems.
+- [Critical literature review protocol](literature-review-protocol.md) — review method, evidence classification, source assessment and initial priority matrix.
 - [Review 01: Cybernetics and environmental organisation](reviews/cybernetics-environmental-organisation.md) — feedback, regulation, requisite variety, autopoiesis, ecological circuits and observer effects.
 - [Review 02: Non-equilibrium thermodynamics and the emergence of organisation](reviews/non-equilibrium-thermodynamics-and-organisation.md) — dissipative structures, environmental gradients, autocatalysis, chemical organisation, compartments and the limits of dissipation-based explanations.
 - [Structured bibliography](https://github.com/zharia/computational-xenobiology/blob/main/publications/bibliography/foundational.bib) — BibTeX records for citation managers and future literature tooling.
+
+The computational-cosmologies strand now includes [Lenia](computational-cosmologies-and-generative-ontologies.md#lenia-continuous-cellular-automata-and-artificial-morphologies), a continuous cellular-automaton platform for exploring artificial morphologies and life-like organisation.
 
 ## Editorial principles
 
