@@ -75,6 +75,16 @@ A simulation can establish that a model produces a behaviour under its implement
 - Are numerical stability, resolution, sensitivity and uncertainty addressed?
 - Are alternative models and explanations compared?
 - Does the conclusion exceed what the evidence can support?
+- For philosophical, experiential or visionary sources, are first-person reports, cultural interpretation, formal argument and empirical claims kept distinct?
+- Are speculative models assessed for mathematical consistency, predictive performance and independent criticism rather than protected by their imaginative value?
+
+### 3A. Computational, mathematical and formal models
+- Are the rules, state space, update schedule, neighbourhood, initial conditions and boundary conditions explicit?
+- Is the observed behaviour a theorem, a numerical result, an empirical observation or a visual impression?
+- Has universality been proved for the specific system, or merely suggested by patterns that look complex?
+- Are computational irreducibility and unpredictability defined precisely, and distinguished from practical limits in current computing?
+- Are alternative rules, parameterisations, lattice geometries and null models explored?
+- Does the model preserve the physical quantities and couplings that matter for the proposed environment, or is it an abstract possibility space?
 
 ### 4. Scale and transfer
 - Is a mechanism demonstrated only at one scale, or shown to remain valid across scales?
