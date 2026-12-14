@@ -1,7 +1,7 @@
 (() => {
   "use strict";
-  // Small, dependency-free morphology primitives for the visitor-facing sketches.
-  // These are drawing tools, not claims of anatomically or physically complete organisms.
+  // Dependency-free morphology primitives for the visitor-facing sketches.
+  // These are drawing tools, not claims of anatomically complete organisms.
   function radialBody(ctx, x, y, rx, ry, phase, amount, fill, stroke, segments=48) {
     const pts=[];
     for(let i=0;i<=segments;i++){
@@ -40,63 +40,71 @@
     ctx.beginPath();ctx.arc(points[points.length-1][0],points[points.length-1][1],radius*.13,0,Math.PI*2);ctx.fillStyle=highlight;ctx.fill();
   }
 
-  // XPBD distance-constrained chain. Target points describe the creature's desired
-  // travelling wave; compliance controls stretch, while fixedEnds can pin its tips.
-  // This remains a deliberately small visual solver, not a general soft-body engine.
+  // Fixed-step XPBD chain for soft silhouettes and flexible appendages.
+  // Compliance permits controlled stretch; this is not a general collision solver.
   function createSoftChain(initialPoints, options={}) {
+    if(!Array.isArray(initialPoints)||initialPoints.length<2)throw new TypeError("A soft chain needs at least two points.");
+    const particles=initialPoints.map(point=>{
+      if(!Array.isArray(point)||point.length<2||!Number.isFinite(point[0])||!Number.isFinite(point[1]))throw new TypeError("Soft-chain points must contain finite x/y coordinates.");
+      return {x:point[0],y:point[1],px:point[0],py:point[1]};
+    });
     const damping=options.damping??.92;
-    const iterations=Math.max(1,Math.floor(options.iterations??6));
-    const substeps=Math.max(1,Math.floor(options.substeps??2));
-    const compliance=Math.max(0,options.compliance??0.00002);
-    const follow=Math.max(0,options.follow??28);
-    const fixedEnds=Boolean(options.fixedEnds);
-    const particles=initialPoints.map(p=>({x:p[0],y:p[1],px:p[0],py:p[1]}));
-    const lengths=particles.slice(1).map((p,i)=>Math.hypot(p.x-particles[i].x,p.y-particles[i].y));
-    const lambdas=new Float64Array(lengths.length);
+    const spring=options.spring??34;
+    const iterations=options.iterations??6;
+    const compliance=options.compliance??.00002;
+    const fixedStep=options.fixedStep??1/120;
+    const maxSubsteps=options.maxSubsteps??12;
+    if(!(damping>0&&damping<=1)||!(spring>=0)||!Number.isInteger(iterations)||iterations<1||!(compliance>=0)||!(fixedStep>0)||!Number.isInteger(maxSubsteps)||maxSubsteps<1)throw new RangeError("Invalid soft-chain solver options.");
+    const restLengths=particles.slice(1).map((p,i)=>Math.hypot(p.x-particles[i].x,p.y-particles[i].y));
+    const lambdas=new Float64Array(restLengths.length);
+    let accumulator=0;
+
+    function validateTargets(targets) {
+      if(!Array.isArray(targets)||targets.length!==particles.length)throw new TypeError("Soft-chain targets must match the particle count.");
+      targets.forEach(target=>{
+        if(!Array.isArray(target)||target.length<2||!Number.isFinite(target[0])||!Number.isFinite(target[1]))throw new TypeError("Soft-chain targets must contain finite x/y coordinates.");
+      });
+    }
+
+    function solveConstraints(h) {
+      const alpha=compliance/(h*h);
+      lambdas.fill(0);
+      for(let pass=0;pass<iterations;pass++)for(let i=0;i<restLengths.length;i++){
+        const a=particles[i],b=particles[i+1],dx=b.x-a.x,dy=b.y-a.y;
+        const distance=Math.hypot(dx,dy)||1e-9;
+        const constraint=distance-restLengths[i];
+        const deltaLambda=(-constraint-alpha*lambdas[i])/(2+alpha);
+        lambdas[i]+=deltaLambda;
+        const nx=dx/distance,ny=dy/distance;
+        a.x-=nx*deltaLambda;a.y-=ny*deltaLambda;
+        b.x+=nx*deltaLambda;b.y+=ny*deltaLambda;
+      }
+    }
 
     function step(targets,dt) {
-      if(!Array.isArray(targets)||targets.length!==particles.length) return particles;
-      const frame=Math.max(0,Math.min(.04,Number(dt)||0));
-      if(frame===0){
-        targets.forEach((t,i)=>{const p=particles[i];p.x=p.px=t[0];p.y=p.py=t[1];});
+      validateTargets(targets);
+      if(!Number.isFinite(dt)||dt<0)throw new RangeError("Soft-chain delta time must be finite and non-negative.");
+      if(dt===0){
+        accumulator=0;
+        targets.forEach((target,i)=>{const p=particles[i];p.x=p.px=target[0];p.y=p.py=target[1];});
         return particles;
       }
-      const h=frame/substeps,alpha=compliance/(h*h);
-      for(let sub=0;sub<substeps;sub++){
-        lambdas.fill(0);
+      accumulator=Math.min(accumulator+Math.min(dt,.1),fixedStep*maxSubsteps);
+      let count=0;
+      while(accumulator+1e-12>=fixedStep&&count<maxSubsteps){
+        const h=fixedStep,retention=Math.pow(damping,h*60);
         particles.forEach((p,i)=>{
-          const tx=targets[i][0],ty=targets[i][1];
-          if(fixedEnds&&(i===0||i===particles.length-1)){
-            p.x=p.px=tx;p.y=p.py=ty;return;
-          }
-          const vx=(p.x-p.px)*Math.pow(damping,h*60);
-          const vy=(p.y-p.py)*Math.pow(damping,h*60);
-          p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy;
-          const blend=1-Math.exp(-follow*h);
-          p.x+=(tx-p.x)*blend;p.y+=(ty-p.y)*blend;
+          const vx=(p.x-p.px)*retention,vy=(p.y-p.py)*retention;
+          p.px=p.x;p.py=p.y;
+          p.x+=vx+(targets[i][0]-p.x)*spring*h*h;
+          p.y+=vy+(targets[i][1]-p.y)*spring*h*h;
         });
-        for(let pass=0;pass<iterations;pass++){
-          for(let i=0;i<lengths.length;i++){
-            const a=particles[i],b=particles[i+1];
-            const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
-            const constraint=d-lengths[i],denominator=2+alpha;
-            const delta=(-constraint-alpha*lambdas[i])/denominator;
-            lambdas[i]+=delta;
-            const nx=dx/d,ny=dy/d;
-            if(!(fixedEnds&&i===0)){a.x-=nx*delta;a.y-=ny*delta;}
-            if(!(fixedEnds&&i+1===particles.length)){b.x+=nx*delta;b.y+=ny*delta;}
-          }
-          if(fixedEnds){
-            const first=targets[0],last=targets[targets.length-1];
-            particles[0].x=particles[0].px=first[0];particles[0].y=particles[0].py=first[1];
-            const end=particles[particles.length-1];
-            end.x=end.px=last[0];end.y=end.py=last[1];
-          }
-        }
+        solveConstraints(h);
+        accumulator-=h;count++;
       }
       return particles;
     }
-    return Object.freeze({step,particles,restLengths:Object.freeze(lengths.slice())});
+    return Object.freeze({step,particles,restLengths:Object.freeze(restLengths.slice())});
   }
 
   window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain});
