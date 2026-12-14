@@ -14,7 +14,7 @@ This repository is the field's central, version-controlled knowledge base and de
 - [Research taxonomy](docs/foundations/taxonomy.md)
 - [Grand challenges](docs/research/grand-challenges.md)
 - [Research programmes](docs/research/programmes.md)
-- [Research roadmap](docs/roadmap/README.md)
+- [Research roadmap](docs/roadmap/index.md)
 - [Project operating model](project/README.md)
 - [Contributing](CONTRIBUTING.md)
 - [Glossary](docs/reference/glossary.md)
