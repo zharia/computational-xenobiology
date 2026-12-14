@@ -28,6 +28,7 @@ Cybernetics studies communication, control, feedback and regulation in animals, 
 - **Stafford Beer — *Brain of the Firm* (1972).** Applies cybernetic principles to viable organisation and regulation. Useful comparatively for questions of autonomy and nested control.
 - **Gordon Pask — *An Approach to Cybernetics* (1961).** A historical and conceptual treatment of cybernetic systems and interaction.
 - **Humberto Maturana and Francisco Varela — *Autopoiesis and Cognition: The Realization of the Living* (1980).** Develops autopoiesis and operational closure. Important to theories of living organisation, while its definitions and generalisations remain subjects of debate.
+- **Manfred Drack and David Pouvreau — “On the history of Ludwig von Bertalanffy's ‘General Systemology’, and on its relationship to cybernetics – Part III: convergences and divergences” (2015), *International Journal of General Systems*, 44(5), 523–571.** A detailed historical and conceptual comparison of general systems theory, cybernetics, first- and second-order approaches, and organismic systems thinking. It is especially useful for preventing CX from treating these traditions as interchangeable. DOI: [10.1080/03081079.2014.1000642](https://doi.org/10.1080/03081079.2014.1000642).
 
 ## 2. General systems theory, organismic thought and multiscale organisation
 
