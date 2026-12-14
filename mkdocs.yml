@@ -65,7 +65,6 @@ extra_javascript:
 
 plugins:
   - search
-  - sitemap
 
 nav:
   - Home: index.md
