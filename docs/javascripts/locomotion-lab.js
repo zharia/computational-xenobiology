@@ -115,8 +115,8 @@
       const c=ctx("swarm"),follow=val("cx-swarm-follow");base("swarm","#132b39","#244b59",true);
       const copy=swarm.map(p=>({...p}));
       swarm.forEach((p,i)=>{let sx=0,sy=0,n=0;copy.forEach((q,j)=>{if(i!==j&&Math.hypot(q.x-p.x,q.y-p.y)<130){sx+=Math.cos(q.a);sy+=Math.sin(q.a);n++;}});if(n){const target=Math.atan2(sy,sx);let d=Math.atan2(Math.sin(target-p.a),Math.cos(target-p.a));p.a+=d*Math.min(1,dt*follow*1.7);}p.x+=Math.cos(p.a)*dt*30;p.y+=Math.sin(p.a)*dt*30;if(p.x<20||p.x>700)p.a=Math.PI-p.a;if(p.y<20||p.y>260)p.a=-p.a;p.x=Math.max(20,Math.min(700,p.x));p.y=Math.max(20,Math.min(260,p.y));});
-      swarm.forEach(p=>{c.save();c.translate(p.x,p.y);c.rotate(p.a);c.beginPath();c.moveTo(11,0);c.lineTo(-7,-5);c.lineTo(-4,0);c.lineTo(-7,5);c.closePath();c.fillStyle="#9bcbd3";c.shadowColor="#77b7d2";c.shadowBlur=9;c.fill();c.restore();});
-      text("swarm","NO LEADER · JUST NEIGHBOURS",20,25,"#dcebf0");
+      swarm.forEach((p,i)=>{c.save();c.translate(p.x,p.y);c.rotate(p.a);c.shadowColor="#77b7d2";c.shadowBlur=9;c.fillStyle=i%4===0?"#e0c09e":i%4===1?"#9bcbd3":i%4===2?"#a8c99d":"#c0b4df";c.strokeStyle="rgba(225,245,245,.65)";c.lineWidth=1;c.beginPath();if(i%4===0){c.ellipse(0,0,8,4,0,0,Math.PI*2);c.moveTo(-7,0);c.lineTo(-14,-5);c.lineTo(-12,0);c.lineTo(-14,5);c.closePath();}else if(i%4===1){c.moveTo(11,0);c.lineTo(-7,-5);c.lineTo(-4,0);c.lineTo(-7,5);c.closePath();}else if(i%4===2){c.ellipse(0,0,7,5,0,0,Math.PI*2);c.moveTo(-5,0);c.lineTo(-12,-4);c.lineTo(-10,0);c.lineTo(-12,4);c.closePath();}else{c.moveTo(9,0);c.quadraticCurveTo(1,-8,-8,-4);c.quadraticCurveTo(-5,0,-8,4);c.quadraticCurveTo(2,8,9,0);c.closePath();}c.fill();c.stroke();c.restore();});
+      text("swarm","DIFFERENT CREATURES · SHARED MOTION",20,25,"#dcebf0");
       out("cx-swarm-readout",follow>1.5?"The group turns as one flowing shape.":follow<.5?"The companions wander more independently.":"Each follows nearby companions. Together, they flow.");
     }
     function render(dt=0){drawWalk();drawSquirmer();drawGranular(dt);drawGlide();drawJet();drawSwarm(dt);}
@@ -124,12 +124,12 @@
     function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;time+=dt;render(dt);raf=requestAnimationFrame(frame);}
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
     root.querySelectorAll('input[type="range"]').forEach(el=>el.addEventListener("input",labels));
-    root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause":"Resume";start();});
+    root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause all":"Resume all";start();});
     const resets={"walk-reset":()=>{time=0;kick=0;},"squirmer-reset":()=>{$("cx-squirmer-b1").value=1;},"granular-reset":()=>{$("cx-granular-amplitude").value=.2;},"glide-reset":()=>{$("cx-glide-breeze").value=1;},"jet-reset":()=>{$("cx-jet-pulse").value=1;time=0;},"swarm-reset":()=>resetSwarm()};
     Object.entries(resets).forEach(([action,fn])=>root.querySelector('[data-cx-action="'+action+'"]')?.addEventListener("click",()=>{fn();labels();}));
     root.querySelector('[data-cx-action="slip-kick"]').addEventListener("click",()=>{kick+=Math.PI*.65;time+=.12;render();});
-    labels();root.querySelector('[data-cx-action="walk-toggle"]').textContent=running?"Pause":"Resume";start();
-    if(reduced.addEventListener)reduced.addEventListener("change",e=>{running=!e.matches;const button=root.querySelector('[data-cx-action="walk-toggle"]');button.textContent=running?"Pause":"Resume";start();});
+    labels();root.querySelector('[data-cx-action="walk-toggle"]').textContent=running?"Pause all":"Resume all";start();
+    if(reduced.addEventListener)reduced.addEventListener("change",e=>{running=!e.matches;const button=root.querySelector('[data-cx-action="walk-toggle"]');button.textContent=running?"Pause all":"Resume all";start();});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
   if(typeof document$!=="undefined"&&document$&&typeof document$.subscribe==="function")document$.subscribe(init);
