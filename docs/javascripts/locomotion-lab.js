@@ -56,16 +56,28 @@
       out("cx-walk-readout",bounce>.55?"Look at that leap!":bounce>.25?"Its knees bend and the legs spring back.":"Gathering energy for the next hop.");
     }
         function drawSquirmer(){
-      const c=ctx("squirmer"),b=val("cx-squirmer-b1");base("squirmer","#d8edf1","#a8cbd4");
-      for(let i=0;i<12;i++){const y=22+i*21,pts=[];for(let x=0;x<=720;x+=8)pts.push([x,y+Math.sin(x*.025-time*2.1+i*.25)*b*5]);path("squirmer",pts,i%2?"rgba(255,255,255,.65)":"rgba(77,130,157,.5)",1.5);}
-      const x=360+Math.sin(time*.3)*22,y=137;
-      for(let i=0;i<36;i++){const a=i*Math.PI*2/36,slip=Math.sin(a*2-time*2)*b;path("squirmer",[[x+40*Math.cos(a),y+40*Math.sin(a)],[x+(40+slip*10)*Math.cos(a),y+(40+slip*10)*Math.sin(a)]],C.copper,2);}
-      const g=c.createRadialGradient(x-12,y-15,4,x,y,48);g.addColorStop(0,"#fff");g.addColorStop(1,"#78aabd");
-      window.CXMorphology.radialBody(c,x,y,40,40,time*2,.13*b,g,"#416c80");
-      c.beginPath();c.arc(x+12,y-8,4,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
-      for(let i=0;i<9;i++){const a=i*Math.PI*2/9+time*.18;c.beginPath();c.arc(x+Math.cos(a)*48,y+Math.sin(a)*48,1.5,0,Math.PI*2);c.fillStyle="rgba(255,255,255,.75)";c.fill();}
-      text("squirmer","RIPPLES CARRY THE SWIMMER",20,25,"#244c5d");
-      out("cx-squirmer-readout",b>1.45?"A lively ripple travels across its surface.":b<.55?"A gentle shimmer, a gentle journey.":"Tiny waves help this swimmer travel.");
+      const c=ctx("squirmer"),b=val("cx-squirmer-b1"),x=360+Math.sin(time*.3)*22,y=137,phase=time*2.1;
+      base("squirmer","#d8edf1","#a8cbd4");
+      // Layered current lines make the surrounding water legible without implying a CFD solution.
+      for(let i=0;i<12;i++){const yy=22+i*21,pts=[];for(let xx=0;xx<=720;xx+=8)pts.push([xx+Math.sin(phase+yy*.08+xx*.018)*b*3,yy+Math.sin(xx*.025-phase*1.15+i*.25)*b*5]);path("squirmer",pts,i%2?"rgba(255,255,255,.65)":"rgba(77,130,157,.5)",1.5);}
+      // A tapered, deforming body with paired membranes: an unmistakably different silhouette.
+      const flex=Math.sin(phase)*b;
+      window.CXMorphology.membrane(c,x-8,y-10,x-61,y-48-flex*8,phase,10*b,"rgba(194,139,112,.72)",.9);
+      window.CXMorphology.membrane(c,x-8,y+10,x-61,y+48+flex*8,phase+Math.PI,10*b,"rgba(194,139,112,.72)",.9);
+      const g=c.createRadialGradient(x+10,y-10,3,x,y,60);g.addColorStop(0,"#fff");g.addColorStop(1,"#78aabd");
+      window.CXMorphology.radialBody(c,x,y,51,29,phase,.12*b,g,"#416c80");
+      // Fine cilia ripple along the rear half of the body.
+      for(let i=0;i<15;i++){
+        const t=i/14,px=x-16-t*37,py=y+Math.sin(t*Math.PI*2-phase)*3*b;
+        const flutter=Math.sin(phase*2+t*9)*b*5;
+        path("squirmer",[[px,py],[px-5,py+flutter]],"rgba(194,139,112,.85)",1.5);
+      }
+      // Wake trails drift aft from the body.
+      for(let i=0;i<7;i++){const yy=y+(i-3)*10,offset=(time*28+i*19)%95;path("squirmer",[[x-48-offset,yy+Math.sin(phase+offset*.05+i)*3],[x-62-offset,yy+Math.sin(phase+offset*.05+i+0.5)*5]],"rgba(255,255,255,.7)",1.3);}
+      c.beginPath();c.arc(x+28,y-8,3.6,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      c.beginPath();c.arc(x+29,y-9,1,0,Math.PI*2);c.fillStyle="#fff";c.fill();
+      text("squirmer","A FLEXIBLE BODY SENDS WAVES THROUGH WATER",20,25,"#244c5d");
+      out("cx-squirmer-readout",b>1.45?"Its little membranes flutter as waves travel down its body.":b<.55?"A quiet swimmer drifts on a gentle ripple.":"A travelling body wave and flexible fins help it move.");
     }
     function drawGranular(dt=0){
       const c=ctx("granular"),a=val("cx-granular-amplitude");base("granular","#e8dfd0","#c8b89f");
