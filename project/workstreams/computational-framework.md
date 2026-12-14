@@ -14,7 +14,8 @@ Develop formal representations and reusable computational infrastructure for alt
 1. **Scientific Knowledge Model (CX-0006):** shared record semantics, epistemic distinctions, evidence classification, relationships and provenance.
 2. **Computational ontology (CX-0005):** domain entities and relations defined against the shared knowledge semantics.
 3. **Computational Model Specification (CX-0007):** portable contracts for model boundaries, scales, state, processes, constraints, implementation and validation.
-4. **Reference models and execution tooling:** implementations and validation suites built only after the scientific semantics are explicit.
+4. **Xenomorphic Environment Specification (CX-0008):** environment-level contracts for world composition, physical constraints, coupled dynamics, realism, evidence and validation.
+5. **Reference models and execution tooling:** implementations and validation suites built only after the scientific semantics are explicit.
 
 ## Outputs
 
