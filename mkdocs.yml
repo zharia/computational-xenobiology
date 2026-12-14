@@ -85,6 +85,7 @@ nav:
   - Research:
       - research/index.md
       - Research programmes: research/programmes.md
+      - Computational demonstrations: research/demonstrations.md
       - Grand challenges: research/grand-challenges.md
       - Research roadmap: roadmap/index.md
   - Methods:
