@@ -68,27 +68,25 @@ plugins:
 
 nav:
   - Home: index.md
-  - News:
-      - news/index.md
-      - Field announcement: news/establishing-computational-xenobiology.md
-  - Foundations:
+  - Start here: start-here.md
+  - Explore:
       - foundations/index.md
       - The CX mandate: foundations/mandate.md
-      - Scope and exclusions: foundations/scope.md
+      - Scope and boundaries: foundations/scope.md
       - Definition: foundations/definition.md
-      - Disciplinary boundaries: foundations/boundaries.md
       - Research taxonomy: foundations/taxonomy.md
       - Foundational principles: foundations/principles.md
-  - Theory:
-      - theory/index.md
-      - Concepts of life: theory/concepts-of-life.md
-      - Biological information: theory/biological-information.md
-      - Thermodynamics: theory/thermodynamics.md
-      - Evolutionary dynamics: theory/evolutionary-dynamics.md
+      - Theory:
+          - theory/index.md
+          - Concepts of life: theory/concepts-of-life.md
+          - Biological information: theory/biological-information.md
+          - Thermodynamics: theory/thermodynamics.md
+          - Evolutionary dynamics: theory/evolutionary-dynamics.md
   - Research:
       - research/index.md
+      - Research programmes: research/programmes.md
       - Grand challenges: research/grand-challenges.md
-      - Programmes: research/programmes.md
+      - Research roadmap: roadmap/index.md
   - Methods:
       - methods/index.md
       - Computational methods: methods/computational-methods.md
@@ -96,19 +94,22 @@ nav:
       - Computational model specification: methods/computational-model-specification.md
       - Model validation: methods/validation.md
       - Reproducibility: methods/reproducibility.md
-  - Roadmap:
-      - roadmap/index.md
-  - Publications: publications/index.md
-  - Software: software/index.md
-  - Data: data/index.md
-  - Protocols: protocols/index.md
-  - Project:
-      - project/index.md
-      - Work-item board: project/work-items.md
-      - Work management: project/work-management.md
-  - Governance:
-      - governance/index.md
-      - Research integrity: governance/research-integrity.md
-  - Reference:
-      - reference/index.md
-      - Glossary: reference/glossary.md
+      - Protocols: protocols/index.md
+  - Library:
+      - Publications: publications/index.md
+      - Software: software/index.md
+      - Data: data/index.md
+      - Reference:
+          - reference/index.md
+          - Glossary: reference/glossary.md
+  - About:
+      - News:
+          - news/index.md
+          - Field announcement: news/establishing-computational-xenobiology.md
+      - Governance:
+          - governance/index.md
+          - Research integrity: governance/research-integrity.md
+      - Project:
+          - project/index.md
+          - Work-item board: project/work-items.md
+          - Work management: project/work-management.md
