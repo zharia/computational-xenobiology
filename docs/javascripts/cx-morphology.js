@@ -43,5 +43,22 @@
     }
     return Object.freeze({step,particles,restLengths:Object.freeze(restLengths.slice())});
   }
-  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain});
+  // Local grain response driven by the burrower's travelling body wave.
+  // Returns displacement components in the supplied tangent/normal frame.
+  function granularGrainResponse({distance,side,tangentX,tangentY,along,amplitude,time}){
+    const values=[distance,side,tangentX,tangentY,along,amplitude,time];
+    if(!values.every(Number.isFinite)||distance<0||![-1,1].includes(side)||along<0||along>1||amplitude<0)throw new TypeError("Invalid granular response inputs.");
+    const phase=along*Math.PI*2*1.35-time*2.6;
+    const envelope=.22+.78*Math.pow(Math.sin(Math.PI*along),.7);
+    const pressure=Math.exp(-distance/58)*Math.max(0,25-distance*.22)*(.35+amplitude*1.45);
+    const lateralVelocity=-Math.cos(phase)*amplitude*112*2.6*envelope;
+    const shear=Math.max(-10,Math.min(10,-lateralVelocity*.025));
+    const normalX=-tangentY,normalY=tangentX;
+    return Object.freeze({
+      x:normalX*side*pressure+tangentX*shear,
+      y:normalY*side*pressure+tangentY*shear,
+      pressure,shear
+    });
+  }
+  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain,granularGrainResponse});
 })();
