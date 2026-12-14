@@ -12,3 +12,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Generated documentation page
+/docs/project/work-items.md
