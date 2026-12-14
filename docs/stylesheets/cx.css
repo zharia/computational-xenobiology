@@ -123,3 +123,23 @@
 
 /* CX Locomotion Laboratory */
 .cx-lab{margin:2rem 0}.cx-lab-intro{font-size:1.05rem;max-width:70ch}.cx-lab-panel{background:#fbfaf6;border:1px solid rgba(16,28,39,.16);padding:clamp(1rem,3vw,2rem);margin:1.5rem 0 2rem}.cx-lab-heading{display:flex;gap:1rem;align-items:baseline;flex-wrap:wrap}.cx-lab-heading span{font-size:.68rem;letter-spacing:.14em;font-weight:700;color:#4d829d}.cx-lab-heading h2{margin:0}.cx-lab-panel canvas{display:block;width:100%;height:auto;max-height:300px;background:#f8f6ef;border:1px solid #d9ddd7;margin:1rem 0}.cx-lab-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;align-items:end;margin:1.25rem 0}.cx-lab-controls label{display:grid;gap:.35rem;font-size:.82rem;font-weight:600}.cx-lab-controls output{color:#4d829d;font-variant-numeric:tabular-nums}.cx-lab-controls input{width:100%;accent-color:#4d829d}.cx-lab-controls button{padding:.55rem .9rem;border:1px solid #52636b;background:#152832;color:#fff;cursor:pointer}.cx-lab-controls button:hover{background:#31566a}.cx-lab-readout{font-size:.85rem;font-weight:650;color:#31566a;font-variant-numeric:tabular-nums}.cx-lab-panel details{border-top:1px solid #d9ddd7;padding-top:.7rem;font-size:.88rem}.cx-lab-panel summary{cursor:pointer;font-weight:650}@media(max-width:600px){.cx-lab-panel{padding:1rem}.cx-lab-heading{display:block}.cx-lab-heading span{display:block;margin-bottom:.4rem}}
+
+/* Locomotion garden: six illustrated windows into unfamiliar movement */
+.cx-motion-garden{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:2.5rem 0}
+.cx-motion-garden>.cx-lab-intro{grid-column:1/-1;max-width:60ch;margin:0 0 .25rem;color:#5e706f;font-size:1.05rem}
+.cx-motion-garden .cx-lab-panel{min-width:0;margin:0;padding:clamp(1rem,2.2vw,1.65rem);background:#fbfaf6;border:1px solid rgba(16,28,39,.12);box-shadow:0 12px 34px rgba(16,28,39,.045);display:flex;flex-direction:column}
+.cx-motion-garden .cx-lab-heading{display:block;min-height:5.1rem}
+.cx-motion-garden .cx-lab-heading span{display:block;margin-bottom:.5rem;color:#68899a}
+.cx-motion-garden .cx-lab-heading h2{font-size:clamp(1.55rem,2.2vw,2rem);line-height:1.05;letter-spacing:-.045em}
+.cx-motion-garden .cx-lab-panel>p:not(.cx-lab-readout){min-height:5.2rem;color:#617078;font-size:.91rem;line-height:1.7}
+.cx-motion-garden .cx-lab-panel canvas{width:100%;height:auto;aspect-ratio:18/7;max-height:none;margin:1rem 0 .7rem;border:0;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(20,40,50,.08)}
+.cx-motion-garden .cx-lab-controls{grid-template-columns:minmax(0,1fr) auto;gap:.7rem .9rem;margin:.8rem 0}
+.cx-motion-garden .cx-lab-controls label{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center;color:#394b54}
+.cx-motion-garden .cx-lab-controls label input{grid-column:1/-1}
+.cx-motion-garden .cx-lab-controls button{font-size:.76rem;padding:.55rem .75rem;border-color:#344e59;background:#18313d}
+.cx-motion-garden .cx-lab-readout{min-height:2.7rem;margin:.25rem 0 .8rem;color:#416f83;font-size:.86rem;font-weight:650;line-height:1.5}
+.cx-motion-garden .cx-lab-panel details{margin-top:auto;color:#617078}
+.cx-motion-garden .cx-lab-panel summary{color:#28434f}
+@media(max-width:850px){.cx-motion-garden{grid-template-columns:1fr}.cx-motion-garden .cx-lab-panel>p:not(.cx-lab-readout){min-height:0}.cx-motion-garden .cx-lab-heading{min-height:0}.cx-motion-garden .cx-lab-panel canvas{aspect-ratio:18/7}}
+@media(max-width:520px){.cx-motion-garden .cx-lab-controls{grid-template-columns:1fr 1fr}.cx-motion-garden .cx-lab-controls label{grid-column:1/-1}.cx-motion-garden .cx-lab-controls button{width:100%}.cx-motion-garden .cx-lab-panel canvas{aspect-ratio:5/3}}
+@media(prefers-reduced-motion:reduce){.cx-motion-garden canvas{image-rendering:auto}}
