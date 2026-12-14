@@ -181,3 +181,25 @@ The collection should grow through critical annotation and traceable bibliograph
 - [Terence and Dennis McKenna, *The Invisible Landscape* and Timewave Zero: McKenna Academy's account and critical note](https://mckenna.academy/timewave-zero/)
 
 This is a living collection. Bibliographic completeness, exact edition details and the evidential assessment of individual works should be improved through dedicated source review. Do not infer that every item has undergone a full critical literature review merely because it appears here.
+
+
+## 13. Computational cosmologies and generative ontologies
+
+This strand investigates how formal rules, computation, information, geometry and dynamical processes generate worlds, structures and unfamiliar organisation. It is cross-cutting rather than a new research domain. Its dedicated research map distinguishes rule-generated patterns from systems that construct or maintain their own world-forming conditions.
+
+Key sources include:
+
+- **John Horton Conway and Martin Gardner — Game of Life (1970).** Local cellular-automaton rules yield stable structures, oscillators, propagating patterns and complex interactions. A mathematical laboratory for emergence, not a biological theory by default.
+- **John von Neumann — *Theory of Self-Reproducing Automata* (1966); Stanisław Ulam — *A Collection of Mathematical Problems* (1960).** Foundational work on cellular automata, formal construction and self-reproduction.
+- **Stephen Wolfram — “Statistical Mechanics of Cellular Automata” (1983); “Universality and Complexity in Cellular Automata” (1984); *A New Kind of Science* (2002).** Simple programs, universality and computational irreducibility. His broader physical and philosophical claims remain open to critical assessment.
+- **Christopher Langton (ed.) — *Artificial Life* (1989).** The synthesis and simulation of life-like systems; essential for distinguishing simulated behaviour from physical realisation.
+- **Gregory Chaitin — *Algorithmic Information Theory* (1987).** Program-size descriptions, algorithmic information and formal limits.
+- **Edward Fredkin — digital philosophy/digital mechanics.** A speculative programme proposing a computational substrate for physical reality.
+- **Konrad Zuse — *Rechnender Raum* (1969; English translation, *Calculating Space*).** An early computational interpretation of physical processes.
+- **Benoît Mandelbrot — *The Fractal Geometry of Nature* (1982).** Scaling, self-similarity and irregular geometry; descriptive fit is not causal explanation.
+- **Douglas Hofstadter — *Gödel, Escher, Bach* (1979).** Formal systems, recursion and self-reference; philosophical and conceptual rather than an empirical consciousness theory.
+- **James P. Crutchfield — computational mechanics.** Predictive structure, causal states and inference of generative models from observed processes.
+- **Robert Rosen — *Anticipatory Systems* (1985).** Internal models, anticipation and the relation between formal and natural systems.
+- **Terence McKenna and Dennis McKenna — *The Invisible Landscape* (1975); Terence McKenna's later Novelty Theory and Timewave Zero.** A speculative temporal cosmology. Its 2012 prediction failed; the mathematical construction has also been challenged. Its inclusion supports critical study of novelty and temporal hypotheses, not endorsement.
+
+See [Computational cosmologies and generative ontologies](computational-cosmologies-and-generative-ontologies.md) for the full research map, distinctions, questions, methodology and critical cautions.
