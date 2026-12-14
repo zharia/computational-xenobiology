@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zharia.github.io/computational-xenobiology/schemas/cx-knowledge-record.schema.json",
+  "title": "Computational Xenobiology Scientific Knowledge Record",
+  "description": "A substrate-open, provenance-aware record for a scientific concept, claim, model, system, method or evidence item in CX.",
+  "type": "object",
+  "required": ["schema_version", "id", "title", "type", "definition", "scales", "scope", "provenance"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "id": { "type": "string", "pattern": "^CXK-[A-Z0-9]+-[0-9]{4,}$" },
+    "title": { "type": "string", "minLength": 3 },
+    "type": {
+      "enum": ["concept", "claim", "substrate", "architecture", "process", "mechanism", "model", "organism", "environment", "experiment", "dataset", "evidence", "software", "protocol", "publication", "parameter"]
+    },
+    "definition": { "type": "string", "minLength": 10 },
+    "epistemic_status": {
+      "enum": ["established", "supported", "provisional", "proposed", "speculative", "contested", "unresolved", "refuted"]
+    },
+    "research_status": {
+      "enum": ["not-started", "under-investigation", "active", "suspended", "completed", "archived"]
+    },
+    "model_status": {
+      "enum": ["not-applicable", "conceptual", "specified", "implemented", "verified", "validated", "retired"]
+    },
+    "scales": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["molecular", "supramolecular", "reaction-network", "informational", "compartmental", "cellular", "organismal", "population", "ecological", "planetary-environmental", "computational"]
+      }
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "includes": { "type": "array", "items": { "type": "string" } },
+        "excludes": { "type": "array", "items": { "type": "string" } },
+        "assumptions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "substrate": {
+      "type": ["object", "null"],
+      "properties": {
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "physical_or_computational": { "enum": ["physical", "computational", "hybrid", "unspecified"] }
+      },
+      "additionalProperties": true
+    },
+    "evidence_class": {
+      "enum": ["theoretical-possibility", "computationally-demonstrated", "experimentally-demonstrated", "independently-reproduced"]
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["statement"],
+        "properties": {
+          "statement": { "type": "string", "minLength": 5 },
+          "epistemic_status": { "$ref": "#/properties/epistemic_status" },
+          "evidence_class": { "$ref": "#/properties/evidence_class" },
+          "references": { "type": "array", "items": { "type": "string" } },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relation", "target"],
+        "properties": {
+          "relation": {
+            "enum": ["is_part_of", "has_part", "implements", "represented_by", "models", "depends_on", "constrains", "enables", "transforms", "catalyses", "regulates", "encodes", "replicates", "inherits", "interacts_with", "occurs_in", "supported_by", "contradicted_by", "derived_from", "validated_by", "reproduced_by"]
+          },
+          "target": { "type": "string" },
+          "description": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "references": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "provenance": {
+      "type": "object",
+      "required": ["created", "updated", "authors"],
+      "properties": {
+        "created": { "type": "string", "format": "date" },
+        "updated": { "type": "string", "format": "date" },
+        "authors": { "type": "array", "items": { "type": "string" } },
+        "derived_from": { "type": "array", "items": { "type": "string" } },
+        "revision_note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "extensions": { "type": "object" }
+  },
+  "additionalProperties": false
+}
