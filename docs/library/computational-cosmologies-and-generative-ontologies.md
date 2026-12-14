@@ -72,7 +72,7 @@ The useful methodological insight is that simple rules can have consequences tha
 
 **Gregory Chaitin** — Algorithmic information theory studies the information content of objects in terms of the shortest programs that generate them, alongside formal limits on what can be proved about such descriptions. This gives CX tools for discussing compressibility, randomness, description length and the limits of formal prediction. Algorithmic randomness is not synonymous with physical randomness, and program length is not a universal measure of scientific complexity.
 
-**Edward Fredkin** — Digital philosophy and digital mechanics explore the possibility that physical reality may have a discrete, information-processing substrate. These ideas belong in CX as foundational speculative programmes, with careful separation between formal cellular-automaton models, physical interpretations and empirical evidence.
+**Edward Fredkin** — “Digital Mechanics: An Informational Process Based on Reversible Universal Cellular Automata” (1990) and “An Introduction to Digital Philosophy” (2003) develop digital mechanics and digital philosophy. These works explore the possibility that physical reality may have a discrete, information-processing substrate. These ideas belong in CX as foundational speculative programmes, with careful separation between formal cellular-automaton models, physical interpretations and empirical evidence.
 
 **Konrad Zuse** — *Rechnender Raum* (1969), translated as *Calculating Space*, is an early proposal that physical processes may be understood through computation. Its historical significance is clear; its stronger ontological interpretation remains a hypothesis rather than an established result.
 
