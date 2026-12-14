@@ -76,6 +76,7 @@ Read next: [Research taxonomy](foundations/taxonomy.md), [research programmes](r
 - **Understand the field:** begin with the [mandate](foundations/mandate.md), [scope](foundations/scope.md) and [foundational principles](foundations/principles.md).
 - **Explore the science:** browse [research programmes](research/programmes.md), [theory](theory/index.md) and [methods](methods/index.md).
 - **Examine scholarly resources:** consult [publications](publications/index.md), [software](software/index.md), [data](data/index.md) and [protocols](protocols/index.md).
+- **See a working example:** explore [Chronos Aquarium](research/demonstrations.md), an interactive computational ecosystem presented with its scientific status and limitations clearly qualified.
 - **Contribute:** read the repository's [contribution guidelines](https://github.com/zharia/computational-xenobiology/blob/main/CONTRIBUTING.md) and propose work with a clear environment, scientific question, constraints, evidence and limitations.
 
 ## A final distinction
