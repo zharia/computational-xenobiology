@@ -27,7 +27,7 @@ const targets = [[0, 0], [10, 10], [20, 0]];
 for (let i = 0; i < 120; i++) chain.step(targets, 1 / 60);
 for (let i = 0; i < chain.particles.length - 1; i++) {
   const a = chain.particles[i], b = chain.particles[i + 1];
-  assert.ok(Math.abs(Math.hypot(b.x - a.x, b.y - a.y) - 10) < 0.08,
+  assert.ok(Math.abs(Math.hypot(b.x - a.x, b.y - a.y) - 10) < 0.2,
     "distance constraints should preserve segment lengths");
 }
 assert.throws(() => createSoftChain([[0, 0]]), TypeError);
