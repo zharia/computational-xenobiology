@@ -29,6 +29,20 @@ keywords: computational xenobiology, xenobiology, alternative biology, artificia
   <div class="cx-intro-grid"><h2>Earth gives us<br>a specimen.<br><em>Not a boundary.</em></h2><div class="cx-intro-body"><p class="cx-lede-dark">All known life shares a remarkable biochemical heritage. Yet the fact that one architecture succeeded does not establish that it is the only architecture capable of living organisation.</p><p>What if heredity used a different molecular alphabet? What if metabolism emerged from unfamiliar reaction networks? What if an evolving system did not resemble a cell at all?</p><a class="cx-arrow-link" href="theory/concepts-of-life/">Interrogate the foundations <span>↗</span></a></div></div>
 </section>
 
+
+<section class="cx-creature-interlude">
+  <div class="cx-creature-copy">
+    <div class="cx-kicker">A GLIMPSE OF THE POSSIBLE <span>— 01A</span></div>
+    <h2>Imagine life<br><em>otherwise.</em></h2>
+    <p>An artistic provocation: an unfamiliar organism rendered as an invitation to investigate, not as a claim about an undiscovered species. The scientific task begins where imagination meets explicit architecture, testable models and evidence.</p>
+    <a class="cx-arrow-link" href="foundations/definition/">What makes a system biological? <span>↗</span></a>
+  </div>
+  <figure class="cx-creature-figure">
+    <img src="https://raw.githubusercontent.com/zharia/computational-xenobiology/main/artifacts/000_cover_art_flying-creature.png" alt="Conceptual cover artwork depicting an imagined flying organism, illustrating the possibility of biological architectures beyond familiar terrestrial forms." loading="lazy">
+    <figcaption><span>ARTIFACT 000</span><span>CONCEPTUAL XENOBIOLOGICAL ARTWORK</span></figcaption>
+  </figure>
+</section>
+
 <section class="cx-band">
   <div class="cx-band-inner"><span class="cx-band-mark">CX / 00</span><p>To understand life more deeply, we must investigate not only the life that exists — but the space of life that <em>could</em> exist.</p><span class="cx-band-foot">A RESEARCH PROGRAMME, NOT A CLAIM OF DISCOVERY</span></div>
 </section>
