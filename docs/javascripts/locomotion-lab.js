@@ -112,16 +112,51 @@
       out("cx-glide-readout",b>1.5?"The stronger breeze carries it higher.":b<.5?"The air is still; the glide grows shorter.":"It spreads its wings and rides the moving air.");
     }
     function drawJet(){
-      const c=ctx("jet"),power=val("cx-jet-pulse");base("jet","#cfe7eb","#8bb8c5");
+      const c=ctx("jet"),power=val("cx-jet-pulse");
+      base("jet","#cfe7eb","#8bb8c5");
       for(let i=0;i<8;i++){const x=(i*110+time*25)%820-50;path("jet",[[x,30],[x+12,45],[x,60]],"rgba(255,255,255,.55)",2);}
-      const pulse=(Math.sin(time*2.2)+1)/2, squeeze=pulse*power*.22, x=380+Math.sin(time*.35)*35,y=135;
-      const g=c.createRadialGradient(x-12,y-18,4,x,y,85);g.addColorStop(0,"#fff");g.addColorStop(1,"#6fa8b6");
-      window.CXMorphology.radialBody(c,x,y,39,57,time*2.2,.18*power*(.35+pulse),g,"#426f7e");
-      c.beginPath();c.ellipse(x,y+48,22+squeeze*30,5,0,0,Math.PI*2);c.fillStyle="rgba(255,255,255,.55)";c.fill();
-      for(let i=0;i<7;i++){const yy=y+12+i*8,spread=(1-pulse)*power*24;path("jet",[[x-8,yy],[x-30-spread-i*8,yy+4],[x-70-spread-i*15,yy+Math.sin(time*3+i)*8]],"rgba(255,255,255,.8)",2);}
-      c.beginPath();c.arc(x+13,y-18,4,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
-      text("jet","WATER OUT · SWIMMER FORWARD",20,25,"#244c5d");
-      out("cx-jet-readout",pulse>.72?"A strong pulse sends a stream behind it.":pulse<.2?"Drawing water in for the next pulse…":"The bell contracts and sends water streaming back.");
+      const phase=time*2.2,pulse=(Math.sin(phase)+1)/2;
+      const contraction=Math.pow(pulse,1.7)*power;
+      const x=380+Math.sin(time*.35)*35,y=137-Math.sin(phase)*7*power;
+      const width=1-.2*contraction,height=1-.16*contraction;
+      // The bell is drawn as a real contracting silhouette, not merely a pulsing oval.
+      c.save();c.translate(x,y);c.scale(width,height);
+      c.beginPath();c.moveTo(0,-52);
+      c.bezierCurveTo(27,-51,39,-25,36,7);
+      c.bezierCurveTo(34,27,20,38,11,42);
+      c.quadraticCurveTo(0,34,-11,42);
+      c.bezierCurveTo(-20,38,-34,27,-36,7);
+      c.bezierCurveTo(-39,-25,-27,-51,0,-52);c.closePath();
+      const g=c.createRadialGradient(-12,-24,4,0,0,65);
+      g.addColorStop(0,"rgba(255,255,255,.96)");g.addColorStop(.55,"rgba(133,190,201,.92)");g.addColorStop(1,"rgba(66,111,126,.95)");
+      c.fillStyle=g;c.fill();c.strokeStyle="#426f7e";c.lineWidth=2.2;c.stroke();
+      // Radial muscle bands make the bell's contraction legible.
+      for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(i*7,-39);c.quadraticCurveTo(i*12,0,i*5,35);c.strokeStyle="rgba(255,255,255,.42)";c.lineWidth=1.2;c.stroke();}
+      c.restore();
+      // A tapered water jet exits the bell opening; its length and width follow contraction.
+      const plumeLength=24+contraction*100,plumeWidth=5+contraction*18;
+      const plume=c.createLinearGradient(x,y+39,x,y+39+plumeLength);
+      plume.addColorStop(0,"rgba(255,255,255,.72)");plume.addColorStop(1,"rgba(255,255,255,0)");
+      c.beginPath();c.moveTo(x-plumeWidth,y+38);
+      c.quadraticCurveTo(x-plumeWidth*.8,y+39+plumeLength*.55,x-plumeWidth*.15,y+39+plumeLength);
+      c.lineTo(x+plumeWidth*.15,y+39+plumeLength);
+      c.quadraticCurveTo(x+plumeWidth*.8,y+39+plumeLength*.55,x+plumeWidth,y+38);
+      c.closePath();c.fillStyle=plume;c.fill();
+      for(let i=0;i<10;i++){
+        const t=(i/10),spread=plumeWidth*(.25+t*1.5),yy=y+43+t*plumeLength;
+        const wobble=Math.sin(time*4+i*1.7)*3;
+        c.beginPath();c.arc(x+wobble+(i%2?1:-1)*spread*.55,yy,1.2+(i%3)*.45,0,Math.PI*2);
+        c.fillStyle="rgba(255,255,255,"+(0.72-t*.55)+")";c.fill();
+      }
+      // During refill, small bubbles drift inward towards the opening.
+      if(contraction<.35)for(let i=0;i<5;i++){
+        const bx=x+(i-2)*24,by=y+50+((time*18+i*13)%42);
+        c.beginPath();c.arc(bx,by,2.2,0,Math.PI*2);c.strokeStyle="rgba(255,255,255,.72)";c.lineWidth=1;c.stroke();
+      }
+      c.beginPath();c.arc(x+13,y-20,4,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      c.beginPath();c.arc(x+14,y-21,1.2,0,Math.PI*2);c.fillStyle="#fff";c.fill();
+      text("jet","CONTRACT · EXPEL · GLIDE",20,25,"#244c5d");
+      out("cx-jet-readout",contraction>.72?"The bell contracts and sends a strong jet of water below.":contraction<.16?"The bell relaxes and draws water back in.":"A gentle pulse sends a small stream behind it.");
     }
     function drawSwarm(dt){
       const c=ctx("swarm"),follow=val("cx-swarm-follow");base("swarm","#132b39","#244b59",true);
