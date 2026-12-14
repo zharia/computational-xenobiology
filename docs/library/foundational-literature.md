@@ -82,7 +82,7 @@ These works provide the empirical and theoretical grounding for understanding ho
 - **Lynn Margulis — *Symbiosis in Cell Evolution* (1981).** Develops the endosymbiotic account of major evolutionary transitions.
 - **Manfred Eigen — “Selforganization of Matter and the Evolution of Biological Macromolecules” (1971).** Connects molecular evolution, selection and self-organisation.
 - **Addy Pross — *What Is Life? How Chemistry Becomes Biology* (2012).** Investigates the relationship between chemical stability, dynamic kinetic stability and living systems.
-- **Robert M. Hazen — *Genesis: The Scientific Quest for Life's Origin* (2012).** Reviews chemical and geological pathways relevant to life's emergence.
+- **Robert M. Hazen — *Genesis: The Scientific Quest for Life's Origin* (2005).** Reviews chemical and geological pathways relevant to life's emergence.
 
 ## 7. Morphogenesis, development and spatial pattern
 
