@@ -120,6 +120,10 @@ However, terms such as *self-repair*, *individuality*, *species* and *life form*
 
 ## 4. Principal variants and related extensions
 
+SmoothLife, developed by Stephan Rafler, is an important precursor rather than a Lenia variant. It explored continuous-valued states and smooth spatial and temporal updates, helping establish the design space from which Lenia emerged. The original Lenia demo itself includes comparisons with SmoothLife and Conway's Game of Life.
+
+- Rafler, S. (2011). [Generalization of Conway's Game of Life to a continuous domain — SmoothLife](https://arxiv.org/abs/1111.1567).
+
 The Lenia family is not a single immutable algorithm. Several extensions alter its dimensionality, update dynamics, interaction channels, conservation properties or relationship to physical processes. Other projects use Lenia as a substrate for search, learning or analysis rather than changing the core automaton itself.
 
 ### Original Lenia
@@ -148,7 +152,7 @@ The dimensional extension is especially relevant to CX. A simulation may have tw
 This is important both mathematically and numerically: the update rule is not a superficial implementation detail. It helps determine the dynamical system being studied, its stability properties and the interpretation of its trajectories.
 
 - Kawaguchi, T., Suzuki, R., Arita, T. and Chan, B. W.-C. (2021). [Introducing Asymptotics to the State-Updating Rule in Lenia](https://doi.org/10.1162/isal_a_00425). *Artificial Life Conference Proceedings*.
-- [Asymptotic Lenia presentation](https://www.youtube.com/watch?v=placeholder).
+- [Asymptotic Lenia presentation](https://www.youtube.com/watch?v=jwAqkMJzCJA).
 
 ### Flow-Lenia
 
@@ -169,13 +173,13 @@ Particle Lenia explores a particle-based perspective and energy-based formulatio
 The relationship between particle and field descriptions is a productive CX question: which behaviours depend on the representation, and which persist across different formulations?
 
 - [Particle Lenia research article and interactive material](https://google-research.github.io/self-organising-systems/particle-lenia/).
-- [Interactive Particle Lenia demonstration](https://znah.net/particle-lenia/).
+- [Interactive Particle Lenia demonstration](https://znah.net/lenia/).
 
 ### Glaberish and generalised life-like cellular automata
 
 **Glaberish** generalises the continuously valued cellular-automaton framework towards arbitrary life-like cellular automata. It is relevant as a boundary case: rather than treating Lenia's particular kernel and growth choices as definitive, it explores a broader design space of continuous-valued local rules.
 
-- Davis, Q. T. and Bongard, J. (2022). [Glaberish: Generalizing the Continuously-Valued Lenia Framework to Arbitrary Life-Like Cellular Automata](https://rivesunder.github.io/).
+- Davis, Q. T. and Bongard, J. (2022). [Glaberish: Generalizing the Continuously-Valued Lenia Framework to Arbitrary Life-Like Cellular Automata](https://doi.org/10.1162/isal_a_00530) and [arXiv preprint](https://arxiv.org/abs/2205.10463). The [YUCA research library](https://rivesunder.github.io/yuca/) collects Glaberish and related continuous-automaton work.
 
 ### Search, learning and sensorimotor extensions
 
