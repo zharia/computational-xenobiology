@@ -87,6 +87,8 @@ nav:
   - Methods:
       - methods/index.md
       - Computational methods: methods/computational-methods.md
+      - Scientific knowledge model: methods/knowledge-model.md
+      - Computational model specification: methods/computational-model-specification.md
       - Model validation: methods/validation.md
       - Reproducibility: methods/reproducibility.md
   - Roadmap:
