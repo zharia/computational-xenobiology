@@ -12,7 +12,7 @@ It is deliberately broader than a conventional astrobiology reading list. CX is 
 - [Simulated locomotion across modalities](simulated-locomotion.md) — mechanics, body plans, propulsion, control, energetics, computational methods and validation across terrestrial, aquatic, aerial, granular, interfacial, microbial and collective movement.
 - [CX Locomotion Laboratory](../laboratory/index.md) — comparative computational experiments across substrate, viscous-fluid and granular locomotion, with a shared scientific description.
 - [Locomotion experiment contract](../laboratory/experimental-contract.md) — the minimum model, numerical, validation and provenance record required for each laboratory experiment.
-- [CX Locomotion Laboratory](../labs/locomotion/index.md) — interactive comparative experiments with explicit models, assumptions and limitations.
+- [Interactive locomotion prototypes](../labs/locomotion/index.md) — exploratory visual models of gait kinematics, squirmer propulsion and granular undulation.
 - [Lenia and its variants](lenia-and-its-variants.md) — dedicated introduction to continuous cellular automata, interactive demonstrations, mathematical foundations, principal variants, research extensions and CX relevance.
 - [Computational cosmologies and generative ontologies](computational-cosmologies-and-generative-ontologies.md) — cellular automata, generative rules, computational irreducibility, artificial life, digital-physics hypotheses, temporal novelty and world-generating systems.
 - [Biological atlases and integrative data infrastructure](biological-atlases-and-integrative-data-infrastructure.md) — Virtual Fly Brain and design principles for spatially registered, ontology-backed, provenance-preserving scientific knowledge systems.
