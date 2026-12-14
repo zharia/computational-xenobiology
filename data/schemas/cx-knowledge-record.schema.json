@@ -13,6 +13,7 @@
       "enum": ["concept", "claim", "substrate", "architecture", "process", "mechanism", "model", "organism", "environment", "experiment", "dataset", "evidence", "software", "protocol", "publication", "parameter"]
     },
     "definition": { "type": "string", "minLength": 10 },
+    "domains": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
     "epistemic_status": {
       "enum": ["established", "supported", "provisional", "proposed", "speculative", "contested", "unresolved", "refuted"]
     },
