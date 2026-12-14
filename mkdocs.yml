@@ -1,5 +1,5 @@
 site_name: Computational Xenobiology
-site_description: Computational Xenobiology investigates alternative biological architectures, biological information systems and the computational foundations of life beyond terrestrial biochemistry.
+site_description: Computational Xenobiology constructs and explores realistic xenomorphic environments as computational worlds for scientific exploration and discovery.
 site_url: https://zharia.github.io/computational-xenobiology/
 site_author: Computational Xenobiology
 repo_url: https://github.com/zharia/computational-xenobiology
@@ -70,7 +70,9 @@ nav:
   - Home: index.md
   - Foundations:
       - foundations/index.md
-      - Definition and scope: foundations/definition.md
+      - The CX mandate: foundations/mandate.md
+      - Scope and exclusions: foundations/scope.md
+      - Definition: foundations/definition.md
       - Disciplinary boundaries: foundations/boundaries.md
       - Research taxonomy: foundations/taxonomy.md
       - Foundational principles: foundations/principles.md
