@@ -6,7 +6,7 @@ For every dataset record its identifier, creator, source, collection method, dat
 
 ## Foundational schemas
 
-- [Scientific knowledge record schema](schemas/cx-knowledge-record.schema.json) — validates the shared metadata and relationship structure for CX knowledge records.
-- [Computational model schema](schemas/cx-computational-model.schema.json) — validates the scientific model specification independently of its implementation.
+- [Scientific knowledge record schema](https://github.com/zharia/computational-xenobiology/blob/main/data/schemas/cx-knowledge-record.schema.json) — validates the shared metadata and relationship structure for CX knowledge records.
+- [Computational model schema](https://github.com/zharia/computational-xenobiology/blob/main/data/schemas/cx-computational-model.schema.json) — validates the scientific model specification independently of its implementation.
 
 The corresponding human-readable contracts are documented in [Methods](../methods/index.md), with reusable YAML starting points in the repository's `templates/` directory. The JSON Schemas define structural constraints; they do not establish scientific validity or validate the truth of a record's claims.
