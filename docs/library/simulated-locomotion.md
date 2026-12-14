@@ -296,7 +296,7 @@ There is no single best algorithm for a modality. Selection depends on the physi
 **Useful introductions and references**
 
 - [Vortices and Forces in Biological Flight: Insects, Birds, and Bats](https://doi.org/10.1146/annurev-fluid-120821-032304) — unsteady flapping aerodynamics, leading-edge vortices, wake vortices, CFD and reduced-order models.
-- [Bio-inspired Flapping Wing Aerodynamics: A Review](https://doi.org/10.1007/s42235-024-00573-5) — unsteady mechanisms and computational approaches including dynamic meshes, IBM and LBM.
+- [Bio-inspired Flapping Wing Aerodynamics: A Review](https://ris.utwente.nl/ws/portalfiles/portal/484545701/s41745-024-00420-0.pdf) — unsteady mechanisms and computational approaches including dynamic meshes, IBM and LBM.
 - [Immersed Boundary Methods for Simulations of Biological Flows](https://www.mdpi.com/2076-3417/13/7/4208) — methods shared by swimming and flying systems.
 
 **Representative software:** [OpenFOAM](https://www.openfoam.com/) and [SU2](https://su2code.github.io/) support computational flow analysis; [QBlade](https://qblade.org/) is a specialist open-source environment for wind-turbine aerodynamics and BEM-based analysis, useful as a methodological example rather than a biological-flight simulator.
