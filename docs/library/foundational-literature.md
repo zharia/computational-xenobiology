@@ -70,6 +70,7 @@ Complexity science investigates collective behaviour that cannot be understood s
 - **Stuart A. Kauffman — *The Origins of Order* (1993).** Explores self-organisation and evolutionary dynamics in complex systems.
 - **Per Bak — *How Nature Works: The Science of Self-Organized Criticality* (1996).** Presents self-organised criticality and its proposed relevance to natural systems.
 - **Christopher G. Langton (ed.) — *Artificial Life: Proceedings of an Interdisciplinary Workshop on the Synthesis and Simulation of Living Systems* (1989).** A foundational collection for artificial-life research and the investigation of life-like organisation in computational systems.
+- **Susan Stepney — “Towards origins of virtual artificial life: an overview” (2025), *Philosophical Transactions of the Royal Society B*, 380(1936), 20240298.** Reviews definitions, detection and engineering of virtual artificial life. Particularly valuable for separating component mechanisms from a complete living system: the review reports progress in individual mechanisms but no demonstrated virtual ALife system satisfying all the proposed requirements. DOI: [10.1098/rstb.2024.0298](https://doi.org/10.1098/rstb.2024.0298).
 
 ## 6. Ecology, evolution and origins of life
 
@@ -102,6 +103,7 @@ This literature directly challenges the assumption that terrestrial biochemistry
 - **Sara Imari Walker and Paul C. W. Davies — “The Algorithmic Origins of Life” (2013).** Explores information-theoretic and computational perspectives on life's origins.
 - **Astrobiology Primer 3.0, Chapter 9: Natalie Grefenstette et al., “Life as We Don't Know It” (2024).** A contemporary review of possible differences in composition, lifestyle, medium and form, and of approaches to agnostic biosignature detection. DOI: [10.1089/ast.2021.0103](https://doi.org/10.1089/ast.2021.0103).
 - **Sara Imari Walker — *Life as No One Knows It: The Physics of Life's Emergence* (2024).** Develops a physics-centred perspective on the emergence and organisation of life. The framework is an active research proposition, not a settled universal definition.
+- **Kuhan Chandru, Christian Potiszil and Tony Z. Jia — “Alternative Pathways in Astrobiology: Reviewing and Synthesizing Contingency and Non-Biomolecular Origins of Terrestrial and Extraterrestrial Life” (2024), *Life*, 14(9), 1069.** Reviews the possibility that non-biomolecular chemistry could play roles in prebiotic evolution and unfamiliar life, while emphasising contingency and the limits of inference from Earth's single known biosphere. DOI: [10.3390/life14091069](https://doi.org/10.3390/life14091069). Treat proposed alternative pathways as hypotheses requiring chemical plausibility and environmental constraints.
 
 ## 9. Organismic, planetary and cosmological hypotheses
 
@@ -114,7 +116,7 @@ These sources are included because they enlarge the range of hypotheses that can
 - **Alfred North Whitehead — *Process and Reality* (1929).** Process philosophy and organismic metaphysics offer a contrasting philosophical framework for thinking about nature and organisation.
 - **Rupert Sheldrake — “Is the Sun Conscious?” (2021), *Journal of Consciousness Studies*, 28(3–4), 8–28.** Discusses panpsychism, organismic philosophy, electromagnetic field theories of consciousness and the hypothesis of solar consciousness. DOI: [10.53765/20512201.28.3.008](https://doi.org/10.53765/20512201.28.3.008). This is a speculative and contested argument, not an established account of solar physics or evidence of stellar consciousness.
 - **Gregory L. Matloff — “Can Panpsychism Become an Observational Science?” (2016), *Journal of Consciousness Exploration & Research*, 7(7), 524–543.** Proposes observationally assessable questions related to panpsychism and stellar motion. Its proposed interpretation is highly speculative and has not become an accepted explanation of stellar dynamics.
-- **Johnjoe McFadden — “The CEMI Field Theory: Seven Clues to the Nature of Consciousness” (2020).** A proposed electromagnetic field account of consciousness. Its applicability beyond nervous systems is not established.
+- **Johnjoe McFadden — “Integrating information in the brain's EM field: the cemi field theory of consciousness” (2020), *Neuroscience of Consciousness*, 6(1), niaa016. DOI: [10.1093/nc/niaa016](https://doi.org/10.1093/nc/niaa016).** A proposed electromagnetic field account of consciousness. The author proposes that the theory accounts for features of consciousness and discusses experimental support and untested predictions; its applicability beyond nervous systems is not established.
 - **Giulio Tononi — “An Information Integration Theory of Consciousness” (2004).** A formal theory of consciousness that has generated substantial debate. Do not treat its mathematical formalism as proof that arbitrary complex systems are conscious.
 
 ### A necessary boundary
