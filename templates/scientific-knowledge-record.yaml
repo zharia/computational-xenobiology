@@ -1,0 +1,44 @@
+# Copy this file into the appropriate knowledge collection and replace all placeholders.
+# The YAML structure is governed by data/schemas/cx-knowledge-record.schema.json.
+
+schema_version: "0.1"
+id: "CXK-CONCEPT-0001"
+title: "Replace with a concise title"
+type: "concept"
+definition: "Define the subject precisely, including its scope and distinguishing characteristics."
+
+epistemic_status: "proposed"
+research_status: "under-investigation"
+model_status: "not-applicable"
+
+scales:
+  - "molecular"
+  - "informational"
+
+scope:
+  includes: []
+  excludes: []
+  assumptions: []
+
+substrate:
+  category: "unspecified"
+  description: "State the physical or computational substrate, or explain why it is not yet specified."
+
+evidence_class: "theoretical-possibility"
+claims: []
+
+relationships: []
+
+references: []
+
+limitations: []
+open_questions: []
+
+provenance:
+  created: "YYYY-MM-DD"
+  updated: "YYYY-MM-DD"
+  authors: []
+  derived_from: []
+  revision_note: "Initial record."
+
+extensions: {}
