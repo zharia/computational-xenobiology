@@ -91,6 +91,18 @@ This extends the [Computational Model Specification](../../methods/computational
 | Microscale swimming | Classical two-mode squirmer relation | Boundary-element or regularised-Stokeslet solver | Swimming speed, flow field and stresslet under identical slip |
 | Granular undulation | Anisotropic resistive-force approximation | DEM coupled to body dynamics | Net thrust, speed and sensitivity to grain/contact parameters |
 
+## Experiment specifications
+
+The following records turn the prototype panels into bounded research experiments. They state the physical abstraction, governing formulation, comparison strategy, observables, verification and acceptance gates.
+
+- [Programme design and implementation sequence](../../laboratory/index.md) — why these three experiments were selected and how the comparative programme is staged.
+- [Shared locomotion experiment contract](../../laboratory/experimental-contract.md) — the full scientific disclosure standard.
+- [L01 — Controlled SLIP runner](../../laboratory/l01-slip-runner.md) — compare CPG-inspired and feedback control on one common mechanical plant. SLIP is the plant, not a controller.
+- [L02 — Spherical squirmer](../../laboratory/l02-squirmer.md) — compare the analytical low-Reynolds-number solution with an independently verified Stokes solver.
+- [L03 — Granular burrower](../../laboratory/l03-granular-burrower.md) — compare calibrated granular resistive-force theory with a particle-resolved DEM model.
+
+The current interactive panels remain conceptual prototypes. These specifications define the next fidelity increments; they do not imply that the corresponding dynamic solvers have already been implemented.
+
 ## Research questions
 
 - At what combinations of gravity, viscosity, density and body scale do terrestrial gait templates cease to be useful?
