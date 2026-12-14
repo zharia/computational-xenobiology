@@ -17,7 +17,7 @@
     const W=720,H=280;
     const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
     let time=0, raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null;
-    function resetSwarm(){swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+(Math.random()-.5)*18,y:72+Math.floor(i/9)*62+(Math.random()-.5)*20,a:(i%9)*.12+Math.PI/5}));}
+    function resetSwarm(){swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+(Math.random()-.5)*18,y:72+Math.floor(i/9)*62+(Math.random()-.5)*20,a:(i%9)*.12+Math.PI/5,speed:26+(i%5)*2,agility:.78+(i%4)*.14,spacing:29+(i%3)*4,scale:.88+(i%4)*.08}));}
     resetSwarm();
     function ctx(id){return canvases[id].ctx;}
     function base(id, top, bottom, dark=false){
@@ -182,9 +182,9 @@
       base("swarm","#132b39","#244b59",true);
       // Snapshot positions and headings so every creature responds to the same frame.
       const neighbours=swarm.map(p=>({x:p.x,y:p.y,a:p.a}));
-      const viewRadius=118,separationRadius=34,speed=30;
-      const turnRate=(.25+follow*1.05);
+      const viewRadius=118;
       swarm.forEach((p,i)=>{
+        const separationRadius=p.spacing,speed=p.speed,turnRate=(.25+follow*1.05)*p.agility;
         let alignX=0,alignY=0,cohereX=0,cohereY=0,sepX=0,sepY=0,count=0,close=0;
         for(let j=0;j<neighbours.length;j++){
           if(i===j)continue;
@@ -222,7 +222,7 @@
         p.x=Math.max(14,Math.min(W-14,p.x));
         p.y=Math.max(14,Math.min(H-14,p.y));
       });
-      swarm.forEach((p,i)=>{c.save();c.translate(p.x,p.y);c.rotate(p.a);c.shadowColor="#77b7d2";c.shadowBlur=9;c.fillStyle=i%4===0?"#e0c09e":i%4===1?"#9bcbd3":i%4===2?"#a8c99d":"#c0b4df";c.strokeStyle="rgba(225,245,245,.65)";c.lineWidth=1;c.beginPath();if(i%4===0){c.ellipse(0,0,8,4,0,0,Math.PI*2);c.moveTo(-7,0);c.lineTo(-14,-5);c.lineTo(-12,0);c.lineTo(-14,5);c.closePath();}else if(i%4===1){c.moveTo(11,0);c.lineTo(-7,-5);c.lineTo(-4,0);c.lineTo(-7,5);c.closePath();}else if(i%4===2){c.ellipse(0,0,7,5,0,0,Math.PI*2);c.moveTo(-5,0);c.lineTo(-12,-4);c.lineTo(-10,0);c.lineTo(-12,4);c.closePath();}else{c.moveTo(9,0);c.quadraticCurveTo(1,-8,-8,-4);c.quadraticCurveTo(-5,0,-8,4);c.quadraticCurveTo(2,8,9,0);c.closePath();}c.fill();c.stroke();c.restore();});
+      swarm.forEach((p,i)=>{c.save();c.translate(p.x,p.y);c.rotate(p.a);c.scale(p.scale,p.scale);c.shadowColor="#77b7d2";c.shadowBlur=9;c.fillStyle=i%4===0?"#e0c09e":i%4===1?"#9bcbd3":i%4===2?"#a8c99d":"#c0b4df";c.strokeStyle="rgba(225,245,245,.65)";c.lineWidth=1;c.beginPath();if(i%4===0){c.ellipse(0,0,8,4,0,0,Math.PI*2);c.moveTo(-7,0);c.lineTo(-14,-5);c.lineTo(-12,0);c.lineTo(-14,5);c.closePath();}else if(i%4===1){c.moveTo(11,0);c.lineTo(-7,-5);c.lineTo(-4,0);c.lineTo(-7,5);c.closePath();}else if(i%4===2){c.ellipse(0,0,7,5,0,0,Math.PI*2);c.moveTo(-5,0);c.lineTo(-12,-4);c.lineTo(-10,0);c.lineTo(-12,4);c.closePath();}else{c.moveTo(9,0);c.quadraticCurveTo(1,-8,-8,-4);c.quadraticCurveTo(-5,0,-8,4);c.quadraticCurveTo(2,8,9,0);c.closePath();}c.fill();c.stroke();c.restore();});
       text("swarm","DIFFERENT CREATURES · SHARED MOTION",20,25,"#dcebf0");
       out("cx-swarm-readout",follow>1.5?"The group turns as one flowing shape.":follow<.5?"The companions wander more independently.":"Nearby companions keep together while giving one another room.");
     }
