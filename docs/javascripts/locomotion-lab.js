@@ -1,274 +1,110 @@
 (() => {
   "use strict";
-
-  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  function initLab() {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function init() {
     const root = document.getElementById("cx-locomotion-lab");
     if (!root || root.dataset.initialised) return;
+    const ids = ["walk","squirmer","granular","glide","jet","swarm"];
+    const canvases = Object.fromEntries(ids.map(id => {
+      const el = root.querySelector("#cx-lab-" + id);
+      return [id, el ? {el,ctx:el.getContext("2d")} : null];
+    }));
+    if (ids.some(id => !canvases[id]?.ctx)) return;
     root.dataset.initialised = "true";
-
-    const $ = (id) => root.querySelector("#" + id);
-    const read = (id) => Number($(id).value);
-    const output = (id, value) => { const node = $(id); if (node) node.textContent = value; };
-    const canvas = (id) => {
-      const element = $(id);
-      return element ? { element, ctx: element.getContext("2d") } : null;
-    };
-    const colors = {
-      ink: "#182a35",
-      blue: "#4d829d",
-      copper: "#c28b70",
-      pale: "#dce8ed",
-      muted: "#718087"
-    };
-    const walk = canvas("cx-lab-walk");
-    const squirmer = canvas("cx-lab-squirmer");
-    const granular = canvas("cx-lab-granular");
-    if (!walk?.ctx || !squirmer?.ctx || !granular?.ctx) return;
-
-    let running = !motionPreference.matches;
-    let phase = 0;
-    let last = 0;
-    let raf = 0;
-
-    function line(ctx, points, color = colors.ink, width = 2) {
-      ctx.beginPath();
-      points.forEach((point, index) => {
-        if (index) ctx.lineTo(point[0], point[1]);
-        else ctx.moveTo(point[0], point[1]);
-      });
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.stroke();
+    const $ = id => root.querySelector("#" + id);
+    const val = id => Number($(id).value);
+    const out = (id, value) => { const el=$(id); if(el) el.textContent=value; };
+    const W=720,H=280;
+    const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
+    let time=0, raf=0, last=0, running=!reduced.matches, kick=0, swarm=[];
+    function resetSwarm(){swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+(Math.random()-.5)*18,y:72+Math.floor(i/9)*62+(Math.random()-.5)*20,a:(i%9)*.12+Math.PI/5}));}
+    resetSwarm();
+    function ctx(id){return canvases[id].ctx;}
+    function base(id, top, bottom, dark=false){
+      const c=ctx(id),g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bottom);
+      c.clearRect(0,0,W,H);c.fillStyle=g;c.fillRect(0,0,W,H);
+      c.globalAlpha=.16;c.strokeStyle=dark?"#c9e3e8":"#668b98";c.lineWidth=1;
+      for(let x=24;x<W;x+=48){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
+      c.globalAlpha=1;
     }
-
-    function clear(ctx) {
-      ctx.clearRect(0, 0, 720, 260);
-      ctx.fillStyle = "#f8f6ef";
-      ctx.fillRect(0, 0, 720, 260);
-    }
-
-    function makeRunner() {
-      return {x:0,y:0.91,vx:3.4,vy:0.15,footX:0.2,stance:true,cleared:false,time:0,steps:0,failed:false,trail:[],touchdownAngle:18*Math.PI/180};
-    }
-    let runner=makeRunner();
-    const slipDt=1/600;
-    function resetSlip(){runner=makeRunner();}
-    function stepSlip(state,dt){
-      const gravity=9.8, stiffness=read("cx-slip-stiffness");
-      if(state.stance){
-        const dx=state.x-state.footX,dy=state.y,len=Math.max(1e-6,Math.hypot(dx,dy));
-        const radialSpeed=(dx*state.vx+dy*state.vy)/len;
-        const springForce=Math.max(0,stiffness*(1-len)-1.4*radialSpeed);
-        state.vx+=springForce*dx/len*dt; state.vy+=(springForce*dy/len-gravity)*dt;
-        state.x+=state.vx*dt; state.y+=state.vy*dt;
-        const newLength=Math.hypot(state.x-state.footX,state.y);
-        const newRadialSpeed=((state.x-state.footX)*state.vx+state.y*state.vy)/Math.max(newLength,1e-6);
-        if(newLength>=1&&newRadialSpeed>0){state.stance=false;state.cleared=false;state.steps++;}
-      }else{
-        state.vy-=gravity*dt; state.x+=state.vx*dt; state.y+=state.vy*dt;
-        if(state.y>Math.cos(state.touchdownAngle))state.cleared=true;
-        if(state.cleared&&state.vy<0&&state.y<=Math.cos(state.touchdownAngle)&&state.x>state.footX+0.2){
-          state.y=Math.cos(state.touchdownAngle); state.footX=state.x+Math.sin(state.touchdownAngle); state.stance=true;
-        }
-      }
-      state.time+=dt;
-      if(state.y<0.22||!Number.isFinite(state.y)||Math.abs(state.vx)>20)state.failed=true;
-      if(!state.trail.length||state.time-state.trail[state.trail.length-1].t>0.025){state.trail.push({x:state.x,y:state.y,t:state.time});if(state.trail.length>90)state.trail.shift();}
-    }
+    function path(id,pts,color,width=2){const c=ctx(id);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=color;c.lineWidth=width;c.lineCap="round";c.lineJoin="round";c.stroke();}
+    function text(id,s,x=22,y=25,color=C.ink){const c=ctx(id);c.fillStyle=color;c.font="600 11px system-ui";c.fillText(s,x,y);}
     function drawWalk(){
-      const ctx=walk.ctx; clear(ctx);
-      const ground=214,scale=112,px=x=>360+(x-runner.x)*scale,py=y=>ground-y*scale;
-      line(ctx,[[0,ground],[720,ground]],"#899a9c",2);
-      for(let i=-8;i<=8;i++){ctx.fillStyle="#c9c5b9";ctx.fillRect(360+i*56,ground+7,18,2);}
-      if(runner.trail.length>1)line(ctx,runner.trail.map(p=>[px(p.x),py(p.y)]),"rgba(77,130,157,.35)",2);
-      const bx=px(runner.x),by=py(runner.y),fx=px(runner.footX);
-      if(runner.stance){line(ctx,[[fx,ground],[bx,by]],colors.copper,7);ctx.beginPath();ctx.arc(fx,ground,7,0,Math.PI*2);ctx.fillStyle=colors.copper;ctx.fill();}
-      else line(ctx,[[bx-7,by+8],[bx-27,by+27],[bx-11,by+40]],colors.copper,6);
-      ctx.beginPath();ctx.ellipse(bx,by,17,23,-0.18,0,Math.PI*2);ctx.fillStyle=colors.blue;ctx.fill();ctx.strokeStyle=colors.ink;ctx.lineWidth=2;ctx.stroke();
-      ctx.beginPath();ctx.arc(bx+4,by-24,10,0,Math.PI*2);ctx.fillStyle="#d8b49b";ctx.fill();
-      ctx.fillStyle=colors.ink;ctx.font="12px system-ui";
-      ctx.fillText(runner.failed?"TAKE ANOTHER RUN":runner.stance?"SPRING · PUSH!":"FLIGHT · SOAR!",18,23);
-      ctx.fillText("A simple spring-legged creature",18,246);
-      output("cx-walk-readout",runner.failed?"It lost its rhythm. Give it another run!":runner.steps+" little leaps · "+(runner.stance?"pushing off the ground":"sailing through the air"));
+      const c=ctx("walk"), stiffness=val("cx-slip-stiffness"), p=time*2.4+kick;
+      base("walk","#e5eff0","#f4eee2");c.fillStyle="#d2dfd6";c.beginPath();c.moveTo(0,220);c.quadraticCurveTo(170,190,340,218);c.quadraticCurveTo(520,240,720,205);c.lineTo(720,280);c.lineTo(0,280);c.fill();
+      path("walk",[[0,224],[720,224]],"#8b9c91",2);
+      const bounce=Math.abs(Math.sin(p))*(0.42+stiffness/900), x=350+Math.sin(time*.45)*100, y=204-bounce*112;
+      for(let i=0;i<7;i++){c.fillStyle="#b6c7c0";c.beginPath();c.ellipse(80+i*100,218,24,5,0,0,Math.PI*2);c.fill();}
+      path("walk",[[x-3,y+22],[x-18,222]],C.copper,7);path("walk",[[x+3,y+22],[x+18,222]],C.copper,7);
+      c.beginPath();c.ellipse(x,y,25,29,Math.sin(p)*.12,0,Math.PI*2);c.fillStyle=C.blue;c.fill();c.strokeStyle=C.ink;c.lineWidth=2;c.stroke();
+      c.beginPath();c.arc(x+4,y-34,13,0,Math.PI*2);c.fillStyle="#e1b99f";c.fill();c.stroke();
+      c.beginPath();c.arc(x+9,y-36,2.3,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      c.beginPath();c.arc(x,y+32,9,0,Math.PI*2);c.strokeStyle=C.copper;c.lineWidth=2;c.stroke();
+      text("walk","BOUNCE · PUSH · FLY");
+      out("cx-walk-readout",bounce>.55?"Look at that leap!":bounce>.25?"A springy little stride.":"Gathering energy for the next hop.");
     }
-    function drawSquirmer(time = 0) {
-      const ctx = squirmer.ctx;
-      const b1 = read("cx-squirmer-b1");
-      const beta = 0;
-      const b2 = b1 * beta;
-      clear(ctx);
-      const cx = 360, cy = 132, radius = 43;
-      const speed = 2 * b1 / 3;
-      const direction = Math.sign(speed) || 1;
-      // Animated tracer paths are explicitly illustrative: the exact analytical
-      // swimming speed is shown, but no Stokes PDE is solved by this panel.
-      for (let row = 0; row < 9; row++) {
-        const y0 = 48 + row * 21;
-        ctx.beginPath();
-        for (let j = 0; j <= 90; j++) {
-          const x = 18 + j * 7.6;
-          const phaseShift = ((x / 105 + time * 0.32) % 1);
-          const dx = x - cx;
-          const r2 = dx * dx + (y0 - cy) * (y0 - cy) + 850;
-          const wake = beta * Math.exp(-Math.abs(dx) / 135) * (y0 - cy) / 110;
-          const yy = y0 + direction * 17 * (dx / Math.sqrt(r2)) * Math.sin(phaseShift * Math.PI * 2) + wake * 12;
-          if (j === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
-        }
-        ctx.strokeStyle = row % 2 ? "rgba(77,130,157,.32)" : "rgba(194,139,112,.34)";
-        ctx.lineWidth = 1.4; ctx.stroke();
-      }
-      ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.fillStyle = colors.pale; ctx.fill(); ctx.strokeStyle = colors.ink; ctx.lineWidth = 2; ctx.stroke();
-      for (let index = 0; index < 32; index++) {
-        const theta = 2 * Math.PI * index / 32;
-        const x = cx + radius * Math.cos(theta), y = cy + radius * Math.sin(theta);
-        const tx = -Math.sin(theta), ty = Math.cos(theta);
-        const slip = b1 * Math.sin(theta) + b2 * Math.sin(theta) * Math.cos(theta);
-        const magnitude = Math.min(28, Math.abs(slip) * 10);
-        const sign = Math.sign(slip);
-        line(ctx, [[x, y], [x + tx * magnitude * sign, y + ty * magnitude * sign]], colors.copper, 2);
-      }
-      line(ctx, [[cx - direction * 105, 204], [cx + direction * 105, 204]], colors.muted, 1);
-      line(ctx, [[cx, cy], [cx + direction * Math.min(80, Math.abs(speed) * 65), cy]], colors.blue, 4);
-      ctx.fillStyle = colors.ink; ctx.font = "12px system-ui";
-      ctx.fillText("QUALITATIVE TRACERS · NOT A NUMERICAL FLOW SOLUTION", 22, 25);
-      ctx.fillText("Swimming axis", 22, 246);
-      const kind = Math.abs(beta) < 0.05 ? "neutral stresslet" : beta < 0 ? "pusher-like" : "puller-like";
-      output("cx-squirmer-readout", "U = 2B₁/3 = " + speed.toFixed(3) + " (normalised) · " + kind + " · B₂ = " + b2.toFixed(2));
+    function drawSquirmer(){
+      const c=ctx("squirmer"),b=val("cx-squirmer-b1");base("squirmer","#d8edf1","#a8cbd4");
+      for(let i=0;i<12;i++){const y=22+i*21,pts=[];for(let x=0;x<=720;x+=8)pts.push([x,y+Math.sin(x*.025-time*2.1+i*.25)*b*5]);path("squirmer",pts,i%2?"rgba(255,255,255,.65)":"rgba(77,130,157,.5)",1.5);}
+      const x=360+Math.sin(time*.3)*22,y=137;
+      for(let i=0;i<36;i++){const a=i*Math.PI*2/36,slip=Math.sin(a*2-time*2)*b;path("squirmer",[[x+40*Math.cos(a),y+40*Math.sin(a)],[x+(40+slip*10)*Math.cos(a),y+(40+slip*10)*Math.sin(a)]],C.copper,2);}
+      c.beginPath();c.arc(x,y,40,0,Math.PI*2);const g=c.createRadialGradient(x-12,y-15,4,x,y,45);g.addColorStop(0,"#fff");g.addColorStop(1,"#78aabd");c.fillStyle=g;c.fill();c.strokeStyle="#416c80";c.lineWidth=2;c.stroke();
+      c.beginPath();c.arc(x+12,y-8,4,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      text("squirmer","RIPPLES CARRY THE SWIMMER",20,25,"#244c5d");
+      out("cx-squirmer-readout",b>1.45?"A lively ripple travels across its surface.":b<.55?"A gentle shimmer, a gentle journey.":"Tiny waves help this swimmer travel.");
     }
-
-    function granularVelocity(amplitude, ratio) {
-      const samples = 400;
-      const waveNumber = 2 * Math.PI;
-      const ds = 1 / samples;
-      let forceAtZero = 0;
-      let dragCoefficient = 0;
-      for (let index = 0; index < samples; index++) {
-        const s = (index + 0.5) * ds;
-        const slope = amplitude * waveNumber * Math.cos(waveNumber * s);
-        const transverseVelocity = -amplitude * waveNumber * Math.cos(waveNumber * s);
-        const norm = Math.hypot(1, slope);
-        const tangentX = 1 / norm;
-        const tangentY = slope / norm;
-        const normalX = -tangentY;
-        const normalY = tangentX;
-        const tangentVelocity = transverseVelocity * tangentY;
-        const normalVelocity = transverseVelocity * normalY;
-        const forceX = -tangentVelocity * tangentX - ratio * normalVelocity * normalX;
-        forceAtZero += forceX * ds;
-        dragCoefficient += (tangentX * tangentX + ratio * normalX * normalX) * ds;
-      }
-      return -forceAtZero / Math.max(dragCoefficient, 1e-9);
+    function drawGranular(){
+      const c=ctx("granular"),a=val("cx-granular-amplitude");base("granular","#e8dfd0","#c8b89f");
+      for(let row=0;row<9;row++)for(let col=0;col<25;col++){const x=12+col*30+(row%2)*14,y=12+row*30,near=Math.exp(-((y-140)/78)**2)*Math.exp(-((x-360)/250)**4),shift=near*Math.sin(x/76-time*2)*a*48;c.beginPath();c.arc(x+shift,y+Math.cos(x/76-time*2)*near*a*14,2+(col*7+row*3)%4,0,Math.PI*2);c.fillStyle=near>.2?"#987d64":"#b9a78d";c.fill();}
+      const pts=[];for(let i=0;i<=160;i++){const x=75+i*3.55;pts.push([x,140+Math.sin((x-75)/645*Math.PI*3-time*2)*a*230]);}path("granular",pts,C.copper,12);
+      path("granular",pts.map(([x,y])=>[x,y-2]),"#e6b89d",2);
+      text("granular","A WAVE MOVES ALONG THE BODY");
+      out("cx-granular-readout",a>.34?"A bold wave pushes through the shifting grains.":a<.12?"A small ripple slips between the grains.":"The body wave travels from head to tail.");
     }
-
-    function drawGranular(time) {
-      const ctx = granular.ctx;
-      const amplitude = read("cx-granular-amplitude");
-      const ratio = 2;
-      clear(ctx);
-      const bodyY = 130, bodyX = 360;
-      // Grain displacement is exaggerated for legibility and is not DEM.
-      const wave = (x) => Math.sin((x - bodyX) / 86 - time * 2.2);
-      for (let row = 0; row < 9; row++) {
-        for (let column = 0; column < 24; column++) {
-          const baseX = 14 + column * 30 + (row % 2) * 14;
-          const baseY = 25 + row * 27;
-          const near = Math.exp(-Math.pow((baseY - bodyY) / 75, 2)) * Math.exp(-Math.pow((baseX - bodyX) / 250, 4));
-          const dx = near * wave(baseX) * amplitude * 25;
-          const dy = near * Math.cos((baseX - bodyX) / 86 - time * 2.2) * amplitude * 15;
-          ctx.beginPath(); ctx.arc(baseX + dx, baseY + dy, 2 + ((column * 3 + row) % 3), 0, Math.PI * 2);
-          ctx.fillStyle = near > 0.2 ? "#a88c76" : "#c8c2b5"; ctx.fill();
-        }
-      }
-      const points = [];
-      for (let index = 0; index <= 180; index++) {
-        const s = index / 180;
-        points.push([95 + s * 530, bodyY + Math.sin(2 * Math.PI * s * 1.45 - time * 2.2) * amplitude * 175]);
-      }
-      line(ctx, points, colors.copper, 10);
-      // Directional markers make the travelling wave and medium interaction legible.
-      for (let i = 0; i < 8; i++) {
-        const x = 120 + i * 68;
-        const y = bodyY + Math.sin((x - 95) / 530 * 2 * Math.PI * 1.45 - time * 2.2) * amplitude * 175;
-        line(ctx, [[x, y - 18], [x + 13, y - 18]], colors.blue, 2);
-        line(ctx, [[x + 13, y - 18], [x + 8, y - 22]], colors.blue, 2);
-        line(ctx, [[x + 13, y - 18], [x + 8, y - 14]], colors.blue, 2);
-      }
-      ctx.fillStyle = colors.ink; ctx.font = "12px system-ui";
-      ctx.fillText("TRAVELLING DEFORMATION · EXAGGERATED GRAIN RESPONSE", 22, 20);
-      const velocity = granularVelocity(amplitude, ratio);
-      output("cx-granular-readout", "Force-balance proxy = " + velocity.toFixed(3) + " · anisotropy " + ratio.toFixed(1) + " · illustrative, not DEM");
+    function drawGlide(){
+      const c=ctx("glide"),b=val("cx-glide-breeze");base("glide","#dcebf0","#e9e5d6");
+      c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
+      for(let i=0;i<5;i++){const y=50+i*35,pts=[];for(let x=0;x<=720;x+=10)pts.push([x,y+Math.sin(x*.012-time*.65+i)*13*b]);path("glide",pts,"rgba(77,130,157,.45)",2);}
+      const x=355+Math.sin(time*.38)*120,y=126-Math.sin(time*.7)*24*b;
+      path("glide",[[x-12,y],[x-82,y-26*b],[x-155,y-8*b],[x-82,y+4]],C.blue,5);
+      path("glide",[[x+12,y],[x+82,y-26*b],[x+155,y-8*b],[x+82,y+4]],C.blue,5);
+      c.beginPath();c.ellipse(x,y,21,10,-.08,0,Math.PI*2);c.fillStyle=C.copper;c.fill();c.strokeStyle=C.ink;c.lineWidth=1.5;c.stroke();
+      c.beginPath();c.arc(x+20,y-4,7,0,Math.PI*2);c.fillStyle="#d9b39b";c.fill();
+      path("glide",[[x-155,y-8*b],[x-171,y-17*b]],C.blue,3);path("glide",[[x+155,y-8*b],[x+171,y-17*b]],C.blue,3);
+      text("glide","FOLLOW THE FLOW OF AIR");
+      out("cx-glide-readout",b>1.5?"The stronger breeze carries it higher.":b<.5?"The air is still; the glide grows shorter.":"It spreads its wings and rides the moving air.");
     }
-
-    function updateLabels() {
-      output("cx-slip-stiffness-value", read("cx-slip-stiffness").toFixed(0));
-
-      output("cx-squirmer-b1-value", read("cx-squirmer-b1").toFixed(1));
-      output("cx-granular-amplitude-value", read("cx-granular-amplitude").toFixed(2));
-      drawWalk();
-      drawSquirmer(phase);
-      drawGranular(phase);
+    function drawJet(){
+      const c=ctx("jet"),power=val("cx-jet-pulse");base("jet","#cfe7eb","#8bb8c5");
+      for(let i=0;i<8;i++){const x=(i*110+time*25)%820-50;path("jet",[[x,30],[x+12,45],[x,60]],"rgba(255,255,255,.55)",2);}
+      const pulse=(Math.sin(time*2.2)+1)/2, squeeze=pulse*power*.22, x=380+Math.sin(time*.35)*35,y=135;
+      c.beginPath();c.moveTo(x-38,y-40);c.quadraticCurveTo(x-55-squeeze*45,y+10,x-28,y+52);c.quadraticCurveTo(x,y+70,x+28,y+52);c.quadraticCurveTo(x+55+squeeze*45,y+10,x+38,y-40);c.closePath();
+      const g=c.createRadialGradient(x-12,y-18,4,x,y,85);g.addColorStop(0,"#fff");g.addColorStop(1,"#6fa8b6");c.fillStyle=g;c.fill();c.strokeStyle="#426f7e";c.lineWidth=2;c.stroke();
+      for(let i=0;i<7;i++){const yy=y+12+i*8,spread=(1-pulse)*power*24;path("jet",[[x-8,yy],[x-30-spread-i*8,yy+4],[x-70-spread-i*15,yy+Math.sin(time*3+i)*8]],"rgba(255,255,255,.8)",2);}
+      c.beginPath();c.arc(x+13,y-18,4,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      text("jet","WATER OUT · SWIMMER FORWARD",20,25,"#244c5d");
+      out("cx-jet-readout",pulse>.72?"A strong pulse sends a stream behind it.":pulse<.2?"Drawing water in for the next pulse…":"The bell contracts and sends water streaming back.");
     }
-
-    function frame(timestamp) {
-      if (!running) {
-        raf = 0;
-        return;
-      }
-      const delta = Math.min(0.05, (timestamp - last) / 1000 || 0);
-      last = timestamp;
-      phase += delta;
-      let rem=delta; while(rem>1e-9){const h=Math.min(slipDt,rem);if(!runner.failed)stepSlip(runner,h);rem-=h;}
-      drawWalk();
-      drawSquirmer(phase);
-      drawGranular(phase);
-      raf = window.requestAnimationFrame(frame);
+    function drawSwarm(dt){
+      const c=ctx("swarm"),follow=val("cx-swarm-follow");base("swarm","#132b39","#244b59",true);
+      const copy=swarm.map(p=>({...p}));
+      swarm.forEach((p,i)=>{let sx=0,sy=0,n=0;copy.forEach((q,j)=>{if(i!==j&&Math.hypot(q.x-p.x,q.y-p.y)<130){sx+=Math.cos(q.a);sy+=Math.sin(q.a);n++;}});if(n){const target=Math.atan2(sy,sx);let d=Math.atan2(Math.sin(target-p.a),Math.cos(target-p.a));p.a+=d*Math.min(1,dt*follow*1.7);}p.x+=Math.cos(p.a)*dt*30;p.y+=Math.sin(p.a)*dt*30;if(p.x<20||p.x>700)p.a=Math.PI-p.a;if(p.y<20||p.y>260)p.a=-p.a;p.x=Math.max(20,Math.min(700,p.x));p.y=Math.max(20,Math.min(260,p.y));});
+      swarm.forEach(p=>{c.save();c.translate(p.x,p.y);c.rotate(p.a);c.beginPath();c.moveTo(11,0);c.lineTo(-7,-5);c.lineTo(-4,0);c.lineTo(-7,5);c.closePath();c.fillStyle="#9bcbd3";c.shadowColor="#77b7d2";c.shadowBlur=9;c.fill();c.restore();});
+      text("swarm","NO LEADER · JUST NEIGHBOURS",20,25,"#dcebf0");
+      out("cx-swarm-readout",follow>1.5?"The group turns as one flowing shape.":follow<.5?"The companions wander more independently.":"Each follows nearby companions. Together, they flow.");
     }
-
-    function startAnimation() {
-      if (running && !raf) raf = window.requestAnimationFrame(frame);
-    }
-
-    root.querySelectorAll('input[type="range"]').forEach((element) => {
-      element.addEventListener("input", updateLabels);
-    });
-
-    const walkToggle = root.querySelector('[data-cx-action="walk-toggle"]');
-    if (walkToggle) {
-      walkToggle.addEventListener("click", (event) => {
-        running = !running;
-        event.currentTarget.textContent = running ? "Pause" : "Resume";
-        startAnimation();
-      });
-    }
-
-    root.querySelector('[data-cx-action="walk-reset"]')?.addEventListener("click", () => {
-      resetSlip(); phase=0; updateLabels();
-    });
-    root.querySelector('[data-cx-action="slip-kick"]')?.addEventListener("click", () => { runner.vy+=1.6;runner.vx*=0.88; });
-    root.querySelector('[data-cx-action="squirmer-reset"]')?.addEventListener("click", () => {
-      $("cx-squirmer-b1").value = 1;
-      updateLabels();
-    });
-    root.querySelector('[data-cx-action="granular-reset"]')?.addEventListener("click", () => {
-      $("cx-granular-amplitude").value = 0.2;
-      updateLabels();
-    });
-
-    resetSlip();
-    updateLabels();
-    if (walkToggle) walkToggle.textContent = running ? "Pause" : "Resume";
-    startAnimation();
+    function render(dt=0){drawWalk();drawSquirmer();drawGranular();drawGlide();drawJet();drawSwarm(dt);}
+    function labels(){out("cx-slip-stiffness-value",val("cx-slip-stiffness").toFixed(0));out("cx-squirmer-b1-value",val("cx-squirmer-b1").toFixed(1));out("cx-granular-amplitude-value",val("cx-granular-amplitude").toFixed(2));out("cx-glide-breeze-value",val("cx-glide-breeze").toFixed(1));out("cx-jet-pulse-value",val("cx-jet-pulse").toFixed(1));out("cx-swarm-follow-value",val("cx-swarm-follow").toFixed(1));render();}
+    function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;time+=dt;render(dt);raf=requestAnimationFrame(frame);}
+    function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
+    root.querySelectorAll('input[type="range"]').forEach(el=>el.addEventListener("input",labels));
+    root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause":"Resume";start();});
+    const resets={"walk-reset":()=>{time=0;kick=0;},"squirmer-reset":()=>{$("cx-squirmer-b1").value=1;},"granular-reset":()=>{$("cx-granular-amplitude").value=.2;},"glide-reset":()=>{$("cx-glide-breeze").value=1;},"jet-reset":()=>{$("cx-jet-pulse").value=1;time=0;},"swarm-reset":()=>resetSwarm()};
+    Object.entries(resets).forEach(([action,fn])=>root.querySelector('[data-cx-action="'+action+'"]')?.addEventListener("click",()=>{fn();labels();}));
+    root.querySelector('[data-cx-action="slip-kick"]').addEventListener("click",()=>{kick+=Math.PI*.65;time+=.12;render();});
+    labels();root.querySelector('[data-cx-action="walk-toggle"]').textContent=running?"Pause":"Resume";start();
+    if(reduced.addEventListener)reduced.addEventListener("change",e=>{running=!e.matches;const button=root.querySelector('[data-cx-action="walk-toggle"]');button.textContent=running?"Pause":"Resume";start();});
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initLab, { once: true });
-  } else {
-    initLab();
-  }
-  if (typeof document$ !== "undefined" && document$ && typeof document$.subscribe === "function") {
-    document$.subscribe(initLab);
-  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+  if(typeof document$!=="undefined"&&document$&&typeof document$.subscribe==="function")document$.subscribe(init);
 })();
