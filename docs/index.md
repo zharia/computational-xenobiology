@@ -64,6 +64,10 @@ keywords: computational xenobiology, xenomorphic environments, computational wor
 <section class="cx-section cx-method">
  <div class="cx-kicker">A WORKING EXAMPLE <span>— 02A</span></div>
  <div class="cx-method-grid"><h2>Explore a<br><em>living world.</em></h2><div><p class="cx-lede-dark">Chronos Aquarium is an interactive computational ecosystem combining procedural marine life, environmental dynamics, evolving geology and a four-dimensional simulation model. It offers a concrete example of the kinds of interconnected systems computational exploration can make inspectable.</p><p>It is presented as a computational demonstration and constrained speculative sandbox—not as a validated physical model of an actual ocean.</p><a class="cx-arrow-link" href="research/demonstrations/">Explore the Chronos Aquarium demonstration <span>↗</span></a></div></div>
+ <a class="cx-method-preview" href="https://zharia.github.io/UEWS_experiments_hyperdimensional_boids/" target="_blank" rel="noopener" aria-label="Open the live Chronos Aquarium demonstration">
+  <img src="https://raw.githubusercontent.com/zharia/UEWS_experiments_hyperdimensional_boids/main/public/assets/images/chronos-aquarium-2026-12-11T23-35-07.png" alt="Chronos Aquarium: procedurally generated underwater reef ecosystem with marine organisms, coral, seaweed and benthic terrain" loading="lazy">
+  <span class="cx-method-preview-caption"><span>CHRONOS AQUARIUM</span><span>OPEN LIVE SIMULATION ↗</span></span>
+ </a>
 </section>
 
 <section class="cx-question-section">
