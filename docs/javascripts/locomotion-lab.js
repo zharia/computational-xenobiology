@@ -48,15 +48,18 @@
       for(let i=0;i<12;i++){const y=22+i*21,pts=[];for(let x=0;x<=720;x+=8)pts.push([x,y+Math.sin(x*.025-time*2.1+i*.25)*b*5]);path("squirmer",pts,i%2?"rgba(255,255,255,.65)":"rgba(77,130,157,.5)",1.5);}
       const x=360+Math.sin(time*.3)*22,y=137;
       for(let i=0;i<36;i++){const a=i*Math.PI*2/36,slip=Math.sin(a*2-time*2)*b;path("squirmer",[[x+40*Math.cos(a),y+40*Math.sin(a)],[x+(40+slip*10)*Math.cos(a),y+(40+slip*10)*Math.sin(a)]],C.copper,2);}
-      c.beginPath();c.arc(x,y,40,0,Math.PI*2);const g=c.createRadialGradient(x-12,y-15,4,x,y,45);g.addColorStop(0,"#fff");g.addColorStop(1,"#78aabd");c.fillStyle=g;c.fill();c.strokeStyle="#416c80";c.lineWidth=2;c.stroke();
+      const g=c.createRadialGradient(x-12,y-15,4,x,y,48);g.addColorStop(0,"#fff");g.addColorStop(1,"#78aabd");
+      window.CXMorphology.radialBody(c,x,y,40,40,time*2,.13*b,g,"#416c80");
       c.beginPath();c.arc(x+12,y-8,4,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      for(let i=0;i<9;i++){const a=i*Math.PI*2/9+time*.18;c.beginPath();c.arc(x+Math.cos(a)*48,y+Math.sin(a)*48,1.5,0,Math.PI*2);c.fillStyle="rgba(255,255,255,.75)";c.fill();}
       text("squirmer","RIPPLES CARRY THE SWIMMER",20,25,"#244c5d");
       out("cx-squirmer-readout",b>1.45?"A lively ripple travels across its surface.":b<.55?"A gentle shimmer, a gentle journey.":"Tiny waves help this swimmer travel.");
     }
     function drawGranular(){
       const c=ctx("granular"),a=val("cx-granular-amplitude");base("granular","#e8dfd0","#c8b89f");
       for(let row=0;row<9;row++)for(let col=0;col<25;col++){const x=12+col*30+(row%2)*14,y=12+row*30,near=Math.exp(-(((y-140)/78)**2))*Math.exp(-(((x-360)/250)**4)),shift=near*Math.sin(x/76-time*2)*a*48;c.beginPath();c.arc(x+shift,y+Math.cos(x/76-time*2)*near*a*14,2+(col*7+row*3)%4,0,Math.PI*2);c.fillStyle=near>.2?"#987d64":"#b9a78d";c.fill();}
-      const pts=[];for(let i=0;i<=160;i++){const x=75+i*3.55;pts.push([x,140+Math.sin((x-75)/645*Math.PI*3-time*2)*a*230]);}path("granular",pts,C.copper,12);
+      const pts=[];for(let i=0;i<=48;i++){const x=75+i*13.4;pts.push([x,140+Math.sin((x-75)/645*Math.PI*3-time*2)*a*230]);}
+      window.CXMorphology.segmentedBody(c,pts,15,C.copper,"#f0c7a9");
       path("granular",pts.map(([x,y])=>[x,y-2]),"#e6b89d",2);
       text("granular","A WAVE MOVES ALONG THE BODY");
       out("cx-granular-readout",a>.34?"A bold wave pushes through the shifting grains.":a<.12?"A small ripple slips between the grains.":"The body wave travels from head to tail.");
@@ -66,8 +69,10 @@
       c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
       for(let i=0;i<5;i++){const y=50+i*35,pts=[];for(let x=0;x<=720;x+=10)pts.push([x,y+Math.sin(x*.012-time*.65+i)*13*b]);path("glide",pts,"rgba(77,130,157,.45)",2);}
       const x=355+Math.sin(time*.38)*120,y=126-Math.sin(time*.7)*24*b;
-      path("glide",[[x-12,y],[x-82,y-26*b],[x-155,y-8*b],[x-82,y+4]],C.blue,5);
-      path("glide",[[x+12,y],[x+82,y-26*b],[x+155,y-8*b],[x+82,y+4]],C.blue,5);
+      window.CXMorphology.membrane(c,x-12,y,x-155,y-8*b,time,28*b,"#78aabd",.72);
+      window.CXMorphology.membrane(c,x+12,y,x+155,y-8*b,time+1.1,28*b,"#78aabd",.72);
+      path("glide",[[x-12,y],[x-82,y-26*b],[x-155,y-8*b]],C.blue,4);
+      path("glide",[[x+12,y],[x+82,y-26*b],[x+155,y-8*b]],C.blue,4);
       c.beginPath();c.ellipse(x,y,21,10,-.08,0,Math.PI*2);c.fillStyle=C.copper;c.fill();c.strokeStyle=C.ink;c.lineWidth=1.5;c.stroke();
       c.beginPath();c.arc(x+20,y-4,7,0,Math.PI*2);c.fillStyle="#d9b39b";c.fill();
       path("glide",[[x-155,y-8*b],[x-171,y-17*b]],C.blue,3);path("glide",[[x+155,y-8*b],[x+171,y-17*b]],C.blue,3);
@@ -78,8 +83,9 @@
       const c=ctx("jet"),power=val("cx-jet-pulse");base("jet","#cfe7eb","#8bb8c5");
       for(let i=0;i<8;i++){const x=(i*110+time*25)%820-50;path("jet",[[x,30],[x+12,45],[x,60]],"rgba(255,255,255,.55)",2);}
       const pulse=(Math.sin(time*2.2)+1)/2, squeeze=pulse*power*.22, x=380+Math.sin(time*.35)*35,y=135;
-      c.beginPath();c.moveTo(x-38,y-40);c.quadraticCurveTo(x-55-squeeze*45,y+10,x-28,y+52);c.quadraticCurveTo(x,y+70,x+28,y+52);c.quadraticCurveTo(x+55+squeeze*45,y+10,x+38,y-40);c.closePath();
-      const g=c.createRadialGradient(x-12,y-18,4,x,y,85);g.addColorStop(0,"#fff");g.addColorStop(1,"#6fa8b6");c.fillStyle=g;c.fill();c.strokeStyle="#426f7e";c.lineWidth=2;c.stroke();
+      const g=c.createRadialGradient(x-12,y-18,4,x,y,85);g.addColorStop(0,"#fff");g.addColorStop(1,"#6fa8b6");
+      window.CXMorphology.radialBody(c,x,y,39,57,time*2.2,.18*power*(.35+pulse),g,"#426f7e");
+      c.beginPath();c.ellipse(x,y+48,22+squeeze*30,5,0,0,Math.PI*2);c.fillStyle="rgba(255,255,255,.55)";c.fill();
       for(let i=0;i<7;i++){const yy=y+12+i*8,spread=(1-pulse)*power*24;path("jet",[[x-8,yy],[x-30-spread-i*8,yy+4],[x-70-spread-i*15,yy+Math.sin(time*3+i)*8]],"rgba(255,255,255,.8)",2);}
       c.beginPath();c.arc(x+13,y-18,4,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
       text("jet","WATER OUT · SWIMMER FORWARD",20,25,"#244c5d");
