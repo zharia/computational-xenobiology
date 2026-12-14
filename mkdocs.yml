@@ -47,6 +47,8 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
+  - pymdownx.arithmatex:
+      generic: true
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
@@ -61,6 +63,8 @@ markdown_extensions:
 extra_css:
   - stylesheets/cx.css
 extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js
   - javascripts/cx.js
 
 plugins:
@@ -91,6 +95,7 @@ nav:
   - Methods:
       - methods/index.md
       - Units and quantities: methods/units-and-quantities.md
+      - Mathematical notation: methods/mathematical-notation.md
       - Computational methods: methods/computational-methods.md
       - Scientific knowledge model: methods/knowledge-model.md
       - Computational model specification: methods/computational-model-specification.md
