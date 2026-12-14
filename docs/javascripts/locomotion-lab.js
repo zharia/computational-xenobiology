@@ -113,18 +113,13 @@
         const offsetX=grain.baseX-bestX,offsetY=grain.baseY-bestY;
         const signed= tangentX*offsetY-tangentY*offsetX;
         const side=signed<0?-1:1,distance=Math.sqrt(bestDistance);
-        const along=(bestIndex+bestT)/48;
-        const phase=along*Math.PI*2*1.35-time*2.6;
-        const envelope=.22+.78*Math.pow(Math.sin(Math.PI*along),.7);
-        const waveStrength=.35+a*1.45;
-        const pressure=Math.exp(-distance/58)*Math.max(0,25-distance*.22)*waveStrength;
-        // The passing bend also shears nearby grains along the body, coupling
-        // their movement to the local wave velocity rather than only its shape.
-        const lateralVelocity=-Math.cos(phase)*a*112*2.6*envelope;
-        const shear=Math.max(-10,Math.min(10,-lateralVelocity*.025));
-        const normalX=-tangentY,normalY=tangentX;
-        const targetX=grain.baseX+normalX*side*pressure+tangentX*shear;
-        const targetY=grain.baseY+normalY*side*pressure+tangentY*shear;
+        // The shared response model couples normal pressure and tangential
+        // grain shear to the local travelling-wave phase.
+        const displacement=window.CXMorphology.granularGrainResponse({
+          distance,side,tangentX,tangentY,along:(bestIndex+bestT)/48,amplitude:a,time
+        });
+        const targetX=grain.baseX+displacement.x;
+        const targetY=grain.baseY+displacement.y;
         grain.x+=(targetX-grain.x)*response;
         grain.y+=(targetY-grain.y)*response;
         c.beginPath();c.arc(grain.x,grain.y,grain.radius,0,Math.PI*2);
