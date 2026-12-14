@@ -35,4 +35,3 @@ assert.throws(() => chain.step([[0, 0]], 1 / 60), TypeError);
 assert.throws(() => chain.step(targets, -1), RangeError);
 assert.throws(() => chain.step([[0, 0], [NaN, 1], [20, 0]], 1 / 60), TypeError);
 console.log("Morphology solver checks passed.");
-}
