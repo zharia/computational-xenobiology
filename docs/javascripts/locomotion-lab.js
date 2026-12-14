@@ -57,12 +57,13 @@
     function resetSlip(){runners=[makeRunner(),makeRunner()];}
     function controllerAngle(state,controller){
       const nominal=read("cx-slip-angle")*Math.PI/180, amplitude=read("cx-slip-control-amplitude")*Math.PI/180;
-      if(controller==="CPG"){state.phase+=slipDt*read("cx-slip-cpg-frequency")*2*Math.PI;return nominal+amplitude*Math.sin(state.phase);}
+      if(controller==="CPG"){return nominal+amplitude*Math.sin(state.phase);}
       const error=read("cx-slip-target-height")-state.y;
       return Math.max(0.08,Math.min(0.62,nominal+read("cx-slip-feedback-gain")*error-0.035*state.vy));
     }
     function stepSlip(state,dt,controller){
       const g=read("cx-slip-gravity"),k=read("cx-slip-stiffness");
+      if(controller==="CPG") state.phase+=dt*read("cx-slip-cpg-frequency")*2*Math.PI;
       if(state.stance){
         const dx=state.x-state.footX,dy=state.y,len=Math.max(1e-6,Math.hypot(dx,dy));
         const vr=(dx*state.vx+dy*state.vy)/len,f=Math.max(0,k*(1-len)-1.4*vr);
