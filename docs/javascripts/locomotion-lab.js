@@ -30,20 +30,32 @@
     function path(id,pts,color,width=2){const c=ctx(id);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=color;c.lineWidth=width;c.lineCap="round";c.lineJoin="round";c.stroke();}
     function text(id,s,x=22,y=25,color=C.ink){const c=ctx(id);c.fillStyle=color;c.font="600 11px system-ui";c.fillText(s,x,y);}
     function drawWalk(){
-      const c=ctx("walk"), stiffness=val("cx-slip-stiffness"), p=time*2.4+kick;
-      base("walk","#e5eff0","#f4eee2");c.fillStyle="#d2dfd6";c.beginPath();c.moveTo(0,220);c.quadraticCurveTo(170,190,340,218);c.quadraticCurveTo(520,240,720,205);c.lineTo(720,280);c.lineTo(0,280);c.fill();
+      const c=ctx("walk"),stiffness=val("cx-slip-stiffness"),p=time*2.4+kick;
+      base("walk","#e5eff0","#f4eee2");
+      c.fillStyle="#d2dfd6";c.beginPath();c.moveTo(0,220);c.quadraticCurveTo(170,190,340,218);c.quadraticCurveTo(520,240,720,205);c.lineTo(720,280);c.lineTo(0,280);c.fill();
       path("walk",[[0,224],[720,224]],"#8b9c91",2);
-      const bounce=Math.abs(Math.sin(p))*(0.42+stiffness/900), x=350+Math.sin(time*.45)*100, y=204-bounce*112;
+      const bounce=Math.abs(Math.sin(p))*(.42+stiffness/900),flight=Math.max(0,Math.sin(p)),x=350+Math.sin(time*.45)*100,y=204-bounce*112;
+      const compression=1-flight*.22,stretch=1+flight*.18;
+      c.fillStyle="rgba(70,90,83,.13)";c.beginPath();c.ellipse(x,224,38-bounce*20,6,0,0,Math.PI*2);c.fill();
       for(let i=0;i<7;i++){c.fillStyle="#b6c7c0";c.beginPath();c.ellipse(80+i*100,218,24,5,0,0,Math.PI*2);c.fill();}
-      path("walk",[[x-3,y+22],[x-18,222]],C.copper,7);path("walk",[[x+3,y+22],[x+18,222]],C.copper,7);
-      c.beginPath();c.ellipse(x,y,25,29,Math.sin(p)*.12,0,Math.PI*2);c.fillStyle=C.blue;c.fill();c.strokeStyle=C.ink;c.lineWidth=2;c.stroke();
-      c.beginPath();c.arc(x+4,y-34,13,0,Math.PI*2);c.fillStyle="#e1b99f";c.fill();c.stroke();
+      // Articulated limbs: hip, knee and ankle joints flex through the stride.
+      const swing=Math.sin(p)*17, kneeLift=flight*12;
+      const limbs=[{hip:[x-12,y+15],knee:[x-24+swing*.4,y+39-kneeLift],foot:[x-30+swing,222]},{hip:[x+12,y+15],knee:[x+25-swing*.4,y+39-kneeLift],foot:[x+30-swing,222]}];
+      limbs.forEach((l,i)=>{
+        path("walk",[l.hip,l.knee,l.foot],C.copper,7);
+        c.beginPath();c.arc(l.knee[0],l.knee[1],5,0,Math.PI*2);c.fillStyle="#e4b89e";c.fill();c.strokeStyle="#8b5f50";c.lineWidth=1;c.stroke();
+        path("walk",[[l.foot[0]-3,l.foot[1]],[l.foot[0]+10,l.foot[1]]],C.ink,3);
+      });
+      c.save();c.translate(x,y);c.scale(1/compression,compression*stretch);
+      c.beginPath();c.ellipse(0,0,25,29,Math.sin(p)*.12,0,Math.PI*2);c.fillStyle=C.blue;c.fill();c.strokeStyle=C.ink;c.lineWidth=2;c.stroke();
+      c.restore();
+      c.beginPath();c.arc(x+4,y-34,13,0,Math.PI*2);c.fillStyle="#e1b99f";c.fill();c.strokeStyle=C.ink;c.lineWidth=1.5;c.stroke();
       c.beginPath();c.arc(x+9,y-36,2.3,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
       c.beginPath();c.arc(x,y+32,9,0,Math.PI*2);c.strokeStyle=C.copper;c.lineWidth=2;c.stroke();
-      text("walk","BOUNCE · PUSH · FLY");
-      out("cx-walk-readout",bounce>.55?"Look at that leap!":bounce>.25?"A springy little stride.":"Gathering energy for the next hop.");
+      text("walk","BEND · PUSH · SPRING");
+      out("cx-walk-readout",bounce>.55?"Look at that leap!":bounce>.25?"Its knees bend and the legs spring back.":"Gathering energy for the next hop.");
     }
-    function drawSquirmer(){
+        function drawSquirmer(){
       const c=ctx("squirmer"),b=val("cx-squirmer-b1");base("squirmer","#d8edf1","#a8cbd4");
       for(let i=0;i<12;i++){const y=22+i*21,pts=[];for(let x=0;x<=720;x+=8)pts.push([x,y+Math.sin(x*.025-time*2.1+i*.25)*b*5]);path("squirmer",pts,i%2?"rgba(255,255,255,.65)":"rgba(77,130,157,.5)",1.5);}
       const x=360+Math.sin(time*.3)*22,y=137;
