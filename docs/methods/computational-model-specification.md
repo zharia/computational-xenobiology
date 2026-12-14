@@ -2,7 +2,7 @@
 
 **Status: Proposed specification v0.1.**
 
-A computational model is a scientific representation with declared semantics, assumptions, boundaries, scales, transformations and validation criteria. It is not merely a software package or a collection of equations.
+A computational model is a scientific representation with declared semantics, assumptions, boundaries, scales, transformations and validation criteria. It is not merely a software package or a collection of equations. In CX, computational models ultimately serve the construction and exploration of realistic xenomorphic environments, as defined by the [CX mandate](../foundations/mandate.md).
 
 The Computational Model Specification (CMS) defines the minimum information required to understand, compare, reproduce and criticise a CX model independently of the implementation that executes it.
 
@@ -105,6 +105,10 @@ For stochastic or evolutionary simulations, preserve enough information to disti
 ### 11. Limitations and failure conditions
 
 State known failure modes, excluded phenomena, parameter regimes outside the domain of validity, untested assumptions, numerical limitations and interpretations the model does not support.
+
+## Environment-level models in CX
+
+An environment model is a model whose target is an integrated xenomorphic world or a bounded environmental subsystem. Its specification must make the environment class, governing physical assumptions, composition, boundary conditions, external context, coupled processes, spatial and temporal scales, evidence grounding and intended scientific question explicit. The general model contract in this document applies to each component and to the integrated environment. CX is developing a dedicated [Xenomorphic Environment Specification](../foundations/scope.md) work item (CX-0008) to formalise these environment-level requirements. Not every environment model must include life, and not every model must represent an entire planet; completeness is judged against the declared research question.
 
 ## Model chain and composability
 
