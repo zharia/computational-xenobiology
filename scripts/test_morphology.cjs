@@ -30,8 +30,8 @@ for (let i = 0; i < chain.particles.length - 1; i++) {
   assert.ok(Math.abs(Math.hypot(b.x - a.x, b.y - a.y) - 10) < 0.2,
     "distance constraints should preserve segment lengths");
 }
-assert.throws(() => createSoftChain([[0, 0]]), TypeError);
-assert.throws(() => chain.step([[0, 0]], 1 / 60), TypeError);
-assert.throws(() => chain.step(targets, -1), RangeError);
-assert.throws(() => chain.step([[0, 0], [NaN, 1], [20, 0]], 1 / 60), TypeError);
+assert.throws(() => createSoftChain([[0, 0]]), error => error.name === "TypeError");
+assert.throws(() => chain.step([[0, 0]], 1 / 60), error => error.name === "TypeError");
+assert.throws(() => chain.step(targets, -1), error => error.name === "RangeError");
+assert.throws(() => chain.step([[0, 0], [NaN, 1], [20, 0]], 1 / 60), error => error.name === "TypeError");
 console.log("Morphology solver checks passed.");
