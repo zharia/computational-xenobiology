@@ -18,7 +18,7 @@ The xenomorphic environment is the primary research object. Its constituent scie
 
 ## What is meant by a xenomorphic environment?
 
-A xenomorphic environment is a computationally represented world or environment that differs materially from familiar terrestrial conditions in one or more consequential respects, such as:
+A xenomorphic environment is a computationally represented world or environment that is unfamiliar, inaccessible or materially different from the environments available to ordinary terrestrial experience. It may be an Earth-analogue world whose significance lies in its inaccessibility, or a world with unfamiliar conditions, structures or processes. Its xenomorphic character does not require exotic physics, exotic chemistry or the presence of life. Relevant differences may include:
 
 - planetary, stellar, geological, atmospheric, climatic or oceanic conditions;
 - material composition, solvent systems, phase behaviour or geochemical cycles;
