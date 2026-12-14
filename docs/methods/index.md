@@ -4,12 +4,13 @@ Methods must be selected to answer the research question, not because a tool is 
 
 ## Scientific representation
 
-The methods layer now defines two complementary contracts:
+The methods layer now defines three complementary contracts:
 
 - [Scientific Knowledge Model](knowledge-model.md) — how CX represents concepts, claims, architectures, substrates, models, evidence and their relationships.
 - [Computational Model Specification](computational-model-specification.md) — how a computational model declares its semantics, assumptions, scales, boundaries, transformations and validation requirements.
+- [Units, Quantities and Dimensional Consistency](units-and-quantities.md) — how quantities are defined, dimensioned, expressed, converted and checked across models and data.
 
-The first describes the knowledge records; the second describes the scientific models those records may reference. Neither mandates a particular database, simulator or programming language.
+The knowledge model describes scientific records; the computational model specification describes the models those records may reference; the units standard governs the meaning and interoperability of numerical quantities. None mandates a particular database, simulator or programming language.
 
 ## Computational methods
 
@@ -17,4 +18,4 @@ The first describes the knowledge records; the second describes the scientific m
 - [Model validation](validation.md)
 - [Reproducibility](reproducibility.md)
 
-These v0.1 contracts are provisional and will be revised against real research records and model examples. Their schemas check structure, not scientific correctness.
+These contracts are provisional and will be revised against real research records and model examples. Their schemas check structure, not scientific correctness.
