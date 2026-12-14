@@ -1,0 +1,23 @@
+# Foundational literature
+
+This collection maps the intellectual traditions that inform Computational Xenobiology: cybernetics, systems theory, thermodynamics, information and computation, complexity, ecology, morphogenesis, origins of life, alternative forms of life and the philosophy of scientific modelling.
+
+It is deliberately broader than a conventional astrobiology reading list. CX is interested in the possible organisation of matter, energy, information and living systems across unfamiliar environments and scales. That includes unconventional and speculative hypotheses where they illuminate a question within the mandate.
+
+**Inclusion is not endorsement.** Each source must be distinguished by what it claims, what evidence supports it, what remains contested, and what CX can responsibly use. Philosophical frameworks and speculative proposals may expand the hypothesis space; they do not establish empirical facts.
+
+## Browse the collection
+
+- [Foundational literature: annotated guide](foundational-literature.md) — authors, works, intellectual contributions, CX relevance and evidential cautions.
+- [Structured bibliography](../../publications/bibliography/foundational.bib) — BibTeX records for citation managers and future literature tooling.
+
+## Editorial principles
+
+1. Prefer primary publications, peer-reviewed reviews, authoritative scientific reports and stable scholarly records.
+2. Preserve original publication details and persistent identifiers where verified.
+3. Distinguish empirical results, established theory, active research, contested interpretation, speculative hypothesis and philosophical framework.
+4. Include serious criticism and competing explanations, not only sources that support an attractive idea.
+5. Map each work to the CX mandate and research domains; do not collect literature merely because it is unusual.
+6. Treat bibliographic inclusion as a starting point for critical review, not proof that the work has been fully assessed.
+
+The collection is a curated starting point and will grow through source verification, annotation and critical synthesis.
