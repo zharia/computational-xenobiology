@@ -202,4 +202,18 @@ Key sources include:
 - **Robert Rosen — *Anticipatory Systems* (1985).** Internal models, anticipation and the relation between formal and natural systems.
 - **Terence McKenna and Dennis McKenna — *The Invisible Landscape* (1975); Terence McKenna's later Novelty Theory and Timewave Zero.** A speculative temporal cosmology. Its 2012 prediction failed; the mathematical construction has also been challenged. Its inclusion supports critical study of novelty and temporal hypotheses, not endorsement.
 
+
+
+### Lenia and continuous cellular automata
+
+**Bert Wang-Chak Chan — “Lenia: Biology of Artificial Life” (2019), *Complex Systems*, 28(3), 251–286. DOI: 10.25088/ComplexSystems.28.3.251.** A continuous-state and continuous-time generalisation of cellular automata. Its kernel-based neighbourhood interactions and nonlinear growth mapping generate a diverse catalogue of autonomous, life-like morphologies. Important as an artificial-life laboratory; the patterns are not thereby biological organisms.
+
+**Bert Wang-Chak Chan — “Lenia and Expanded Universe” (2020), ALIFE. DOI: 10.1162/isal_a_00297.** Extends Lenia to higher dimensions, multiple kernels and channels, reporting more elaborate morphologies and organisational behaviours.
+
+**T. Kawaguchi, R. Suzuki, T. Arita and B. W.-C. Chan — “Introducing Asymptotics to the State-Updating Rule in Lenia” (2021), ALIFE. DOI: 10.1162/isal_a_00425.** Studies smoother/asymptotic state-update dynamics.
+
+**E. Plantec et al. — “Flow-Lenia: Towards Open-Ended Evolution in Cellular Automata through Mass Conservation and Parameter Localization” (2023), ALIFE.** A mass-conservative extension with localised rule parameters, enabling multiple interacting artificial species and a route towards intrinsic evolution. Treat open-ended evolution as a research objective, not an established achievement.
+
+Lenia belongs centrally in CX because it provides a tractable experimental bridge from discrete cellular automata to continuous fields, unfamiliar morphology and artificial-life organisation. Its formal state variables and kernels must not be mistaken for physical concentrations, forces or biochemical mechanisms without an explicit mapping.
+
 See [Computational cosmologies and generative ontologies](computational-cosmologies-and-generative-ontologies.md) for the full research map, distinctions, questions, methodology and critical cautions.
