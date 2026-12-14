@@ -1,6 +1,6 @@
 # L02 — Aquatic and microscale locomotion: spherical squirmer
 
-**Experiment ID:** CX-LOCO-0002  
+**Experiment ID:** CXL-0002  
 **Status:** Model specification; implementation pending  
 **Evidence class:** Established idealised hydrodynamic model  
 **Primary modality:** Aquatic / microscale
