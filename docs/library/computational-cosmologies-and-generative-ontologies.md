@@ -102,6 +102,49 @@ CX can investigate those themes through independently defined measures of novelt
 
 McKenna's inclusion is therefore neither endorsement nor dismissal. It is a case study in how to preserve an intellectually provocative hypothesis while making its assumptions, mathematical construction, failed predictions and possible reformulations inspectable.
 
+
+
+## Lenia: continuous cellular automata and artificial morphologies
+
+**Lenia**, introduced by **Bert Wang-Chak Chan**, is an especially important bridge between classical cellular automata and the study of unfamiliar life-like organisation. It generalises the Game of Life into a family of continuous-state, continuous-time and spatially extended cellular-automaton models. In practical computation, the continuous formulation is represented numerically on a finite grid.
+
+In its characteristic form, a spatial field is convolved with one or more radially structured kernels to calculate local potential fields. A growth function maps those potentials to local increases or decreases in state, and the field is iteratively updated. The choice of kernel, growth mapping, parameters, initial conditions and numerical discretisation determines the resulting dynamics.
+
+Chan's 2019 study catalogued more than 400 patterns in 18 families, including coherent moving forms with complex morphology and resilient dynamics. The paper is explicit that these are artificial-life patterns and that some biological capabilities—most notably self-replication in the original system—were not demonstrated. This makes Lenia valuable precisely because it lets CX study the boundary between lifelike appearance, autonomous dynamics and stronger organisational properties without collapsing them into one category.
+
+### Why Lenia matters to CX
+
+- It relaxes the binary, sharply bounded states of elementary cellular automata into graded fields.
+- Its convolution kernels provide a tunable interaction geometry and spatial scale.
+- Its growth functions produce nonlinear local responses to distributed neighbourhood conditions.
+- It supports systematic exploration of morphology, locomotion, stability, perturbation response and parameter-space structure.
+- It offers an experimentally tractable environment for testing whether unfamiliar forms can arise from generic local rules rather than hand-authored organism designs.
+
+### Extensions worth following
+
+**Lenia and Expanded Universe** (Chan, 2020) extends the framework to multiple dimensions, kernels and channels. It reports more varied structures, including self-replication and internally differentiated, cooperative forms. These are results within the specified artificial system, not demonstrations of biological life.
+
+**Asymptotic Lenia** (Kawaguchi, Suzuki, Arita and Chan, 2021) investigates asymptotic formulations of the state-update rule and smoother dynamics.
+
+**Flow-Lenia** (Plantec et al., 2023; subsequent journal work) introduces mass-conservative dynamics and localises rule parameters within the evolving field. This is especially pertinent to CX because it begins to address a limitation of conventional Lenia: in standard Lenia, creatures in a shared simulation generally depend on a shared global rule set. Localised parameters and mass-conservative transport create a route towards multispecies interaction, ecological coupling and intrinsic evolutionary change. The 2023 work should be read as a research direction towards open-ended evolution, not proof that open-ended evolution has been achieved.
+
+### Scientific limits and questions
+
+Lenia is a mathematical and computational artificial-life system. Its continuous variables are not automatically concentrations, densities or physical fields. Its kernel is a formal interaction rule, not a physical force or transport mechanism unless a specific physical interpretation is independently justified. The usual simulation does not automatically account for energy budgets, material conservation, thermodynamic irreversibility, chemical kinetics or a physically instantiated substrate.
+
+CX should therefore ask:
+
+1. Which Lenia behaviours persist under changes in grid resolution, timestep, kernel truncation and numerical method?
+2. Which morphologies are stable attractors, metastable structures, propagating waves or transient configurations?
+3. How do kernel geometry, interaction range, growth mapping and dimensionality constrain morphology?
+4. Can conservation laws be imposed without destroying the behaviours of interest?
+5. Can localised rules, multiple channels and coupled fields support genuine ecological interactions rather than merely visual co-occurrence?
+6. What operational tests distinguish self-maintenance, self-repair, reproduction, adaptation and evolution in these systems?
+7. Can the formal dynamics be mapped onto plausible material, energetic and environmental mechanisms?
+8. Which properties are robust across model families, and which are artefacts of one parameterisation?
+
+Lenia should be treated as a major experimental platform within computational cosmologies and generative ontologies, and as a bridge to CX-LIF and CX-ENV. It is not itself a model of a physically realised alien biosphere. Its strongest contribution is methodological: it supplies a rich, inspectable laboratory in which to investigate the emergence and organisation of unfamiliar life-like forms.
+
 ## Research questions for CX
 
 1. What minimal rule systems produce persistent, interacting and evolving environmental structures?
