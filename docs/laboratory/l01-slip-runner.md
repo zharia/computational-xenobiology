@@ -1,6 +1,6 @@
 # L01 — Substrate locomotion: controlled SLIP runner
 
-**Experiment ID:** CX-LOCO-0001  
+**Experiment ID:** CXL-0001  
 **Status:** Model specification; implementation pending  
 **Evidence class:** Physically plausible reduced-order model  
 **Primary modality:** Terrestrial / substrate-supported
