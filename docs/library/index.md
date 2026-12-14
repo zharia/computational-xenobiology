@@ -9,7 +9,7 @@ It is deliberately broader than a conventional astrobiology reading list. CX is 
 ## Browse the collection
 
 - [Foundational literature: annotated guide](foundational-literature.md) — authors, works, intellectual contributions, CX relevance and evidential cautions.
-- [Structured bibliography](../../publications/bibliography/foundational.bib) — BibTeX records for citation managers and future literature tooling.
+- [Structured bibliography](https://github.com/zharia/computational-xenobiology/blob/main/publications/bibliography/foundational.bib) — BibTeX records for citation managers and future literature tooling.
 
 ## Editorial principles
 
