@@ -5,6 +5,7 @@ schema_version: "0.1"
 id: "CXK-CONCEPT-0001"
 title: "Replace with a concise title"
 type: "concept"
+domains: []
 definition: "Define the subject precisely, including its scope and distinguishing characteristics."
 
 epistemic_status: "proposed"
