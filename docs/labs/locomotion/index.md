@@ -1,4 +1,4 @@
-# CX Locomotion Laboratory
+# Locomotion model workbench: interactive prototypes
 
 **Status:** Experimental research interface, v0.1. These demonstrations are deliberately small, inspectable models. They are not validated organism simulators.
 
@@ -72,7 +72,7 @@ Every laboratory experiment must disclose the following. The record is independe
 | Provenance | Source revision, parameters, data, configuration, seed and run manifest |
 | Limitations | Omitted mechanisms, validity domain and known failure conditions |
 
-This extends the [Computational Model Specification](../../methods/computational-model-specification.md); it does not replace it. A reusable [locomotion experiment record](../../../templates/locomotion-experiment.yaml) is provided for formalising individual models and recording their provenance.
+This extends the [Computational Model Specification](../../methods/computational-model-specification.md) and the [Locomotion experiment contract](../../laboratory/experimental-contract.md); it does not replace either. A reusable [locomotion experiment record](../../laboratory/locomotion-experiment.yaml) is provided for formalising individual models and recording their provenance.
 
 ## Comparison protocol
 
