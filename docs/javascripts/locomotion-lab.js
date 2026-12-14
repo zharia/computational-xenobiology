@@ -49,12 +49,12 @@
       ctx.fillRect(0, 0, 720, 260);
     }
 
-    const slip = { x:0, y:0.91, vx:2.2, vy:0.15, footX:-0.28, stance:true, time:0, steps:0, failed:false, trail:[] };
+    const slip = { x:0, y:0.91, vx:2.2, vy:0.15, footX:-0.28, stance:true, cleared:false, time:0, steps:0, failed:false, trail:[] };
     const slipDt = 1 / 600;
     function resetSlip() {
       slip.x=0; slip.y=0.91; slip.vx=2.2; slip.vy=0.15;
-      slip.footX=-Math.sin(read("cx-slip-angle")*Math.PI/180);
-      slip.stance=true; slip.time=0; slip.steps=0; slip.failed=false; slip.trail=[];
+      slip.footX=Math.sin(read("cx-slip-angle")*Math.PI/180);
+      slip.stance=true; slip.cleared=false; slip.time=0; slip.steps=0; slip.failed=false; slip.trail=[];
     }
     function stepSlip(dt) {
       const g=read("cx-slip-gravity"), k=read("cx-slip-stiffness"), theta=read("cx-slip-angle")*Math.PI/180;
@@ -66,10 +66,11 @@
         slip.x += slip.vx*dt; slip.y += slip.vy*dt;
         const nl=Math.hypot(slip.x-slip.footX,slip.y);
         const nvr=((slip.x-slip.footX)*slip.vx+slip.y*slip.vy)/Math.max(nl,1e-6);
-        if(nl>=1 && nvr>0) { slip.stance=false; slip.steps++; }
+        if(nl>=1 && nvr>0) { slip.stance=false; slip.cleared=false; slip.steps++; }
       } else {
         slip.vy -= g*dt; slip.x += slip.vx*dt; slip.y += slip.vy*dt;
-        if(slip.vy<0 && slip.y<=Math.cos(theta) && slip.x>slip.footX+0.2) {
+        if(slip.y>Math.cos(theta)) slip.cleared=true;
+        if(slip.cleared && slip.vy<0 && slip.y<=Math.cos(theta) && slip.x>slip.footX+0.2) {
           slip.y=Math.cos(theta); slip.footX=slip.x+Math.sin(theta); slip.stance=true;
         }
       }
