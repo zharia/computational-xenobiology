@@ -106,6 +106,8 @@ McKenna's inclusion is therefore neither endorsement nor dismissal. It is a case
 
 ## Lenia: continuous cellular automata and artificial morphologies
 
+For the dedicated introduction, interactive demonstrations, variant comparison and curated references, see [Lenia and its variants](lenia-and-its-variants.md).
+
 **Lenia**, introduced by **Bert Wang-Chak Chan**, is an especially important bridge between classical cellular automata and the study of unfamiliar life-like organisation. It generalises the Game of Life into a family of continuous-state, continuous-time and spatially extended cellular-automaton models. In practical computation, the continuous formulation is represented numerically on a finite grid.
 
 In its characteristic form, a spatial field is convolved with one or more radially structured kernels to calculate local potential fields. A growth function maps those potentials to local increases or decreases in state, and the field is iteratively updated. The choice of kernel, growth mapping, parameters, initial conditions and numerical discretisation determines the resulting dynamics.
