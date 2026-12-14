@@ -4,7 +4,7 @@ The CX Locomotion Laboratory is a comparative computational research programme f
 
 It is not a single simulator and does not prescribe one universal physics engine. Each experiment owns the physical model, numerical method and control architecture appropriate to its question. A shared experimental contract makes assumptions, outputs and evidential status inspectable across the collection.
 
-**Current phase:** experimental design and model specification. The first three reference experiments are defined below; interactive implementations will be admitted only when their equations, controls and numerical limitations are documented alongside the visualisation.
+**Current phase:** experimental design, model specification and exploratory prototypes. The first three reference experiments are defined below. An [interactive prototype workbench](../labs/locomotion/index.md) is available for examining deliberately reduced models; these prototypes do not yet satisfy the acceptance gates for validated reference experiments.
 
 ## Research sequence
 
@@ -57,7 +57,7 @@ It is not a single simulator and does not prescribe one universal physics engine
 
 ## Shared experimental description
 
-See the [Locomotion experiment contract](experimental-contract.md) for the required scientific record and [the locomotion research map](../library/simulated-locomotion.md) for the modality taxonomy and algorithm guide.
+See the [Locomotion experiment contract](experimental-contract.md) and [reusable experiment record](locomotion-experiment.yaml) for the required scientific description, and [the locomotion research map](../library/simulated-locomotion.md) for the modality taxonomy and algorithm guide.
 
 ## Evidential status
 
