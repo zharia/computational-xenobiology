@@ -4,6 +4,10 @@
 
 This repository coordinates the development of Computational Xenobiology as a rigorous research field. It is a foundational research initiative, not evidence that the discipline is already institutionally established.
 
+## Disciplinary mandate and scope
+
+The [CX mandate](docs/foundations/mandate.md) and [scope standard](docs/foundations/scope.md) are the governing documents for determining what constitutes central CX research. New research domains, programmes and workstreams must demonstrate a direct contribution to the construction, characterisation or scientific exploration of realistic xenomorphic environments. They must not be admitted merely because they use AI, computation, biological knowledge or another supporting discipline. Scope changes require a recorded scientific decision and corresponding revision of the mandate or scope standard.
+
 ## Principles
 
 1. Scientific claims remain open to criticism and revision.
