@@ -133,7 +133,7 @@ The JSON Schema is [`cx-computational-model.schema.json`](https://github.com/zha
 
 ## Relationship to UEWS
 
-The specification adapts UEWS's useful emphasis on semantic/implementation separation, explicit scales, declared conservation contracts and traceable transitions. It does not adopt UEWS's temporal manifold, tensor framework, morphogenetic engine, LUCID architecture or theoretical claims. CX constraints must be derived from the particular modelled chemistry and system boundary.
+The specification adapts UEWS's useful emphasis on semantic/implementation separation, explicit scales, declared conservation contracts and traceable transitions. The relevant design precedents are UEWS's [Thermodynamic Field Invariants](https://github.com/zharia/UEWS/blob/main/docs/specs/101_definitions/001_core_definitions/101_definitions/101_definitions/204_field-thermodynamic-invariants.md) and [Universal Causal Transition and Authoritative State Contract](https://github.com/zharia/UEWS/blob/main/hugo/specs/LUCID/Universal_Causal_Transition_and_Authoritative_State_Contract/spec.md). They are precedents to examine, not specifications to adopt. CX does not adopt UEWS's temporal manifold, tensor framework, morphogenetic engine, LUCID architecture or theoretical claims. CX constraints must be derived from the particular modelled chemistry and system boundary.
 
 ## Open design questions
 
