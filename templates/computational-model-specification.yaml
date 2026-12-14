@@ -1,0 +1,76 @@
+# Copy and complete this file for each formal or computational model.
+# The YAML structure is governed by data/schemas/cx-computational-model.schema.json.
+
+schema_version: "0.1"
+model_id: "CXM-0001"
+title: "Replace with model title"
+version: "0.1.0"
+status: "conceptual"
+purpose: "exploratory"
+domain: "computational-xenobiology"
+authors: []
+
+research_question: "State the question the model is intended to address."
+intended_use: "Describe the intended scientific use and users."
+
+target_system:
+  description: "Describe the target system or explicitly state that this is an abstract system."
+  physical_status: "hypothetical"
+  substrate_assumptions: []
+  representation: "Describe the formal representation independently of its implementation."
+
+system_boundary:
+  included_components: []
+  excluded_components: []
+  environment: "Describe the modelled environment."
+  exchange_quantities: []
+
+scales:
+  - name: "molecular"
+    meaning: "Define what this scale means in this model."
+    spatial_resolution: null
+    temporal_resolution: null
+    horizon: null
+    coupling: []
+
+state_variables: []
+parameters: []
+processes: []
+initial_conditions: []
+inputs: []
+outputs: []
+
+constraints:
+  applicable: []
+  not_applicable: []
+  tolerances: {}
+
+numerical_method:
+  formulation: "Describe the mathematical formulation."
+  solver: null
+  discretisation: null
+  stochasticity: "none"
+  random_seed_policy: null
+  convergence_criteria: []
+  known_numerical_errors: []
+
+verification_plan: []
+validation_plan: []
+reproducibility:
+  implementation: null
+  source_revision: null
+  dependencies: []
+  configuration: null
+  data_sources: []
+  execution_environment: null
+  run_manifest: null
+
+limitations: []
+failure_conditions: []
+references: []
+
+provenance:
+  created: "YYYY-MM-DD"
+  updated: "YYYY-MM-DD"
+  derived_from: []
+  revision_note: "Initial specification."
