@@ -97,6 +97,9 @@ nav:
       - Reproducibility: methods/reproducibility.md
       - Protocols: protocols/index.md
   - Library:
+      - Foundational literature:
+          - library/index.md
+          - Annotated literature guide: library/foundational-literature.md
       - Publications: publications/index.md
       - Software: software/index.md
       - Data: data/index.md
