@@ -1,0 +1,88 @@
+# The mandate of Computational Xenobiology
+
+**Status: Proposed founding mandate v0.1 — authoritative working statement for the CX research initiative.**
+
+## Mandate
+
+Computational Xenobiology (CX) is the scientific discipline concerned with the construction, representation and systematic exploration of realistic **xenomorphic environments**: computationally modelled worlds whose conditions, structures and interacting processes differ materially from familiar terrestrial environments and which can be investigated as coherent systems.
+
+CX exists to create scientifically disciplined access to worlds that are inaccessible, impractical, too distant, too dangerous, too transient, too ancient, too future or otherwise beyond direct human investigation. These may be environments that exist elsewhere, environments that existed or may exist under different conditions, or carefully bounded hypothetical environments whose possibility is investigated under declared assumptions.
+
+The purpose is not merely to depict unfamiliar worlds. It is to construct models sufficiently explicit, coherent and scientifically constrained that their behaviour can be explored to generate, test and refine hypotheses; identify possible phenomena and configurations; investigate environmental and evolutionary dynamics; and discover consequences that are not obvious from terrestrial experience alone.
+
+## Governing principle
+
+**Construct realistic worlds; explore them as scientific systems; use what they reveal to extend the boundaries of knowledge.**
+
+The xenomorphic environment is the primary research object. Its constituent sciences and technologies are supporting disciplines and instruments.
+
+## What is meant by a xenomorphic environment?
+
+A xenomorphic environment is a computationally represented world or environment that differs materially from familiar terrestrial conditions in one or more consequential respects, such as:
+
+- planetary, stellar, geological, atmospheric, climatic or oceanic conditions;
+- material composition, solvent systems, phase behaviour or geochemical cycles;
+- energy sources, gradients, transport processes and environmental dynamics;
+- chemical reaction networks and possible routes to organised complexity;
+- biological or non-biological systems, their ecologies and interactions;
+- spatial, temporal or boundary conditions that produce unfamiliar regimes.
+
+The term does not mean arbitrary, fantastical or unconstrained. A world is xenomorphic because its form and conditions are unfamiliar or materially different, not because it is exempt from scientific accountability.
+
+A model may represent a real but inaccessible environment, a reconstructed past environment, a plausible environment not yet observed, or a hypothetical environment used to test a defined scientific question. Its category and evidential status must always be declared.
+
+## What makes an environment realistic?
+
+Realism is not a visual style or a claim that a simulation is a duplicate of reality. It is a documented property of a model. A CX environment must make its assumptions and constraints explicit and demonstrate appropriate coherence for its intended research purpose.
+
+At minimum, a model must specify:
+
+1. **World definition:** what environment or class of possible environments is represented, and what question the model is intended to investigate.
+2. **Governing constraints:** the physical laws, parameter ranges, boundary conditions and approximations being assumed.
+3. **Environmental composition:** relevant materials, phases, reservoirs, fields, gradients and external influences.
+4. **Dynamics and coupling:** how relevant processes interact and change through time, including exchanges across system boundaries.
+5. **Scale and resolution:** spatial, temporal and organisational scales, discretisation and known omissions.
+6. **Evidence and provenance:** empirical sources, theoretical derivations, assumptions, generated parameters, uncertainty and version history.
+7. **Validation and limitations:** tests of internal consistency and comparison with analytical results, observations, experiments or other appropriate benchmarks.
+
+Not every environment requires a complete planetary model or every possible physical process. The model must be complete enough for its declared question, and omissions must not invalidate the conclusions drawn.
+
+## Relationship to life and biology
+
+Biology is indispensable to CX where living systems, prebiotic chemistry, ecological organisation or the possibility of life are relevant to the environment being investigated. Biological knowledge provides constraints, comparative evidence and a rich set of known mechanisms.
+
+But CX is not defined as the study of biology, nor is life the mandatory subject of every environment. The field investigates worlds first as integrated environments. It may examine whether life could arise, what forms it might take, how it could persist, or how it might interact with its surroundings. It may equally investigate abiotic chemistry, planetary processes, environmental stability, unfamiliar materials or other phenomena that condition those possibilities.
+
+Terrestrial biology is a known reference case, not a universal template. Equally, the field must not label any complex simulation or self-organising pattern as life without explicit criteria and evidence.
+
+## Relationship to computation and AI
+
+Computation is the principal medium through which CX constructs and explores environments. It enables the coupling of models, simulation across inaccessible scales, virtual experimentation, parameter exploration, sensitivity analysis, uncertainty analysis and the preservation of reproducible experiments.
+
+Artificial intelligence is one family of instruments within this computational toolkit. AI may assist with model construction, surrogate modelling, hypothesis generation, search, optimisation, anomaly detection, analysis and navigation of large parameter spaces. It is neither the defining subject nor the intellectual centre of CX. Conventional numerical methods, physical simulation, mechanistic models, statistical inference and human scientific reasoning remain equally legitimate.
+
+A result is not scientifically meaningful merely because an AI system generated it. The assumptions, model, search procedure, evidence and validation must be inspectable.
+
+## Intended scientific outcomes
+
+CX seeks to:
+
+- construct coherent computational representations of unfamiliar and inaccessible environments;
+- explore environmental regimes and combinations of conditions beyond direct observation;
+- discover emergent behaviours, stable configurations, transitions, constraints and unexpected interactions;
+- investigate the conditions under which chemical complexity, organisation, life or ecosystems may emerge and persist;
+- generate hypotheses and predictions that can inform observation, experiment and future exploration;
+- identify which conclusions are robust, which depend on assumptions, and where current knowledge is insufficient;
+- develop reusable methods, models, datasets and instruments for scientific exploration of possible worlds.
+
+## Disciplinary test
+
+A project belongs centrally to CX when its principal research contribution is to construct, characterise, explore or derive scientific insight from a realistic xenomorphic environment, or when it develops a method indispensable to doing so.
+
+A project does not become CX merely because it uses AI, simulation, biological data, exotic chemistry, a planetary dataset or the word *xeno*. The connection to the construction or scientific exploration of a xenomorphic environment must be substantive and explicit.
+
+## Governing distinction
+
+CX investigates possible worlds through models. It does not claim that a computationally realised world exists physically, that a simulated organism is alive, or that a model's internal consistency establishes the physical possibility of its assumptions.
+
+The field's authority comes from the quality of its models, the discipline of its constraints, the transparency of its assumptions and the discoveries its investigations support—not from the novelty of its terminology or the sophistication of its software.
