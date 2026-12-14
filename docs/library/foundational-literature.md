@@ -217,3 +217,7 @@ Key sources include:
 Lenia belongs centrally in CX because it provides a tractable experimental bridge from discrete cellular automata to continuous fields, unfamiliar morphology and artificial-life organisation. Its formal state variables and kernels must not be mistaken for physical concentrations, forces or biochemical mechanisms without an explicit mapping.
 
 See [Computational cosmologies and generative ontologies](computational-cosmologies-and-generative-ontologies.md) for the full research map, distinctions, questions, methodology and critical cautions.
+
+## 14. Biological atlases and integrative scientific infrastructure
+
+**Virtual Fly Brain** — Court et al., “Virtual Fly Brain—An interactive atlas of the *Drosophila* nervous system” (2023), *Frontiers in Physiology*, 14, 1076533. [DOI: 10.3389/fphys.2023.1076533](https://doi.org/10.3389/fphys.2023.1076533). VFB integrates registered 3D neuroanatomical imagery, connectomics, transcriptomics, expression data and curated anatomical knowledge through shared templates, the Drosophila Anatomy Ontology, persistent identifiers and programmatic interfaces. It is a valuable exemplar of FAIR, provenance-aware, ontology-backed scientific data integration. It is not a generative model or a xenomorphic-environment simulator; its relevance is the architecture required to make complex empirical systems queryable and comparable. See the dedicated [biological atlases and integrative data infrastructure](biological-atlases-and-integrative-data-infrastructure.md) strand.
