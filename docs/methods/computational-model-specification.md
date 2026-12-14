@@ -1,6 +1,6 @@
 # Computational Model Specification
 
-**Status: Proposed specification v0.1.**
+**Status: Proposed specification v0.2.**
 
 A computational model is a scientific representation with declared semantics, assumptions, boundaries, scales, transformations and validation criteria. It is not merely a software package or a collection of equations. In CX, computational models ultimately serve the construction and exploration of realistic xenomorphic environments, as defined by the [CX mandate](../foundations/mandate.md).
 
@@ -27,7 +27,7 @@ Describe the system being represented and distinguish:
 - the physical substrate assumed or deliberately left open;
 - the computational representation used by the implementation.
 
-A virtual organism is not thereby a physical organism. A graph node named `molecule` is not evidence that a chemically real molecule with the represented properties exists.
+A virtual organism is not thereby a physical organism. A graph node named molecule is not evidence that a chemically real molecule with the represented properties exists.
 
 ### 3. System boundary and environment
 
@@ -51,6 +51,8 @@ Do not imply that a model spans multiple scales merely because it contains varia
 ### 5. State, parameters and transformations
 
 Define state variables, parameters, units, domains, initial conditions and admissible states. Specify each process or transition with its inputs, outputs, mathematical rule, applicable substrate assumptions and conditions of applicability.
+
+Every physically meaningful state variable, parameter, observable, input, output and process flux must declare its quantity kind, dimension and unit in accordance with the [CX Units, Quantities and Dimensional Consistency standard](units-and-quantities.md). Model-native quantities must be explicitly identified as such and must not be presented as physical measurements without a justified mapping.
 
 Distinguish state variables from parameters, observables, derived quantities and control inputs. Identify whether parameters are measured, inferred, fitted, assumed or selected for exploration.
 
@@ -80,13 +82,13 @@ Formal verification, software testing and empirical validation are different act
 
 ### 8. Inputs, outputs and observables
 
-Specify input data, environmental conditions, parameter sources and expected output structures. Define observables and derived metrics sufficiently to permit independent calculation. Identify outputs that are latent model states rather than directly measurable quantities.
+Specify input data, environmental conditions, parameter sources and expected output structures. Define observables and derived metrics sufficiently to permit independent calculation. Identify outputs that are latent model states rather than directly measurable quantities. Declare units and quantity kinds for all physical inputs and outputs, including array axes and coordinate frames.
 
 ### 9. Verification and validation plan
 
 State how the model will be evaluated:
 
-- mathematical consistency and proof obligations;
+- mathematical and dimensional consistency, including process-interface checks;
 - implementation tests and numerical convergence;
 - conservation or admissibility residuals;
 - sensitivity and uncertainty analysis;
@@ -114,9 +116,9 @@ An environment model is a model whose target is an integrated xenomorphic world 
 
 CX models may be composed into multi-stage research workflows, for example:
 
-`substrate representation → reaction dynamics → information processing → inheritance → population dynamics`
+substrate representation → reaction dynamics → information processing → inheritance → population dynamics
 
-Each stage must declare the semantics of its inputs and outputs. A downstream model must not silently reinterpret an upstream quantity. Coupling requires an explicit interface contract: units, types, scale, timing, conservation assumptions and uncertainty transfer.
+Each stage must declare the semantics of its inputs and outputs. A downstream model must not silently reinterpret an upstream quantity. Coupling requires an explicit interface contract: quantity kinds, units, dimensions, types, scale, timing, conservation assumptions and uncertainty transfer.
 
 A chain of individually implemented components is not automatically a scientifically coherent integrated model. The composed system needs its own boundary, coupling assumptions and validation plan.
 
@@ -133,7 +135,7 @@ A model can move backwards when defects or invalid assumptions are discovered. S
 
 ## Machine-readable contract and template
 
-The JSON Schema is [`cx-computational-model.schema.json`](https://github.com/zharia/computational-xenobiology/blob/main/data/schemas/cx-computational-model.schema.json). The starting specification is [`computational-model-specification.yaml`](https://github.com/zharia/computational-xenobiology/blob/main/templates/computational-model-specification.yaml).
+The JSON Schema is [cx-computational-model.schema.json](https://github.com/zharia/computational-xenobiology/blob/main/data/schemas/cx-computational-model.schema.json). The starting specification is [computational-model-specification.yaml](https://github.com/zharia/computational-xenobiology/blob/main/templates/computational-model-specification.yaml).
 
 ## Relationship to UEWS
 
