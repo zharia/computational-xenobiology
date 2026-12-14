@@ -53,7 +53,7 @@
     const slipDt = 1 / 600;
     function resetSlip() {
       slip.x=0; slip.y=0.91; slip.vx=2.2; slip.vy=0.15;
-      slip.footX=Math.sin(read("cx-slip-angle")*Math.PI/180);
+      slip.footX=0.2;
       slip.stance=true; slip.cleared=false; slip.time=0; slip.steps=0; slip.failed=false; slip.trail=[];
     }
     function stepSlip(dt) {
