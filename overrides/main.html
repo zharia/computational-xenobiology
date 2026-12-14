@@ -14,10 +14,14 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="{{ config.site_name }}">
   <meta property="og:type" content="{{ (page.meta.og_type if page else none) or 'website' }}">
+  {% if page and page.meta.image %}
+  <meta property="og:image" content="{{ page.meta.image | e }}">
+  <meta name="twitter:image" content="{{ page.meta.image | e }}">
+  {% endif %}
   <meta property="og:title" content="{{ seo_title | e }} | {{ config.site_name }}">
   <meta property="og:description" content="{{ seo_description | e }}">
   <meta property="og:url" content="{{ canonical }}">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="{{ 'summary_large_image' if page and page.meta.image else 'summary' }}">
   <meta name="twitter:title" content="{{ seo_title | e }} | {{ config.site_name }}">
   <meta name="twitter:description" content="{{ seo_description | e }}">
   <script type="application/ld+json">
