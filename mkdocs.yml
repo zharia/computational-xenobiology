@@ -107,6 +107,7 @@ nav:
           - library/index.md
           - Annotated literature guide: library/foundational-literature.md
           - Critical literature review protocol: library/literature-review-protocol.md
+          - Simulated locomotion: library/simulated-locomotion.md
           - Lenia and its variants: library/lenia-and-its-variants.md
           - Computational cosmologies: library/computational-cosmologies-and-generative-ontologies.md
           - Biological atlases and data infrastructure: library/biological-atlases-and-integrative-data-infrastructure.md
