@@ -10,6 +10,7 @@ strict: true
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   features:
     - navigation.tabs
@@ -55,6 +56,11 @@ markdown_extensions:
       alternate_style: true
   - pymdownx.tasklist:
       custom_checkbox: true
+
+extra_css:
+  - stylesheets/cx.css
+extra_javascript:
+  - javascripts/cx.js
 
 plugins:
   - search
