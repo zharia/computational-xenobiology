@@ -66,6 +66,7 @@ extra_javascript:
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js
   - javascripts/cx.js
+  - javascripts/cx-morphology.js
   - javascripts/locomotion-lab.js
 
 plugins:
