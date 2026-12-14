@@ -17,19 +17,21 @@ tags: [foundations, definition, charter]
 
 # Objective
 
-Produce a rigorous founding charter defining CX, its scope, research objects, principles and disciplinary boundaries.
+Produce and maintain a rigorous founding mandate defining CX around realistic xenomorphic environments, with explicit inclusion criteria, exclusions, scientific realism requirements and scope-change controls.
 
 ## Rationale
 
 A field cannot accumulate coherent research without a defensible account of what it studies and how it differs from adjacent disciplines.
 
 ## Acceptance criteria
-- [ ] Definition and scope revised against relevant scholarly literature.
-- [ ] Inclusion and exclusion criteria are explicit.
-- [ ] Distinction between computational models and physical life is explicit.
-- [ ] Charter circulated for independent scholarly criticism.
+- [x] Proposed mandate and governing principle documented.
+- [x] Core research object defined as realistic xenomorphic environments.
+- [x] Inclusion criteria, supporting disciplines and explicit exclusions documented.
+- [x] AI and biology positioned as instruments/knowledge sources rather than disciplinary definitions.
+- [x] Environment classes and evidence distinctions documented.
+- [ ] Mandate and scope circulated for independent scholarly criticism.
 - [ ] Revisions and unresolved objections are recorded.
 
 ## Outputs
 
-Foundational charter and linked decision records.
+`docs/foundations/mandate.md`, `docs/foundations/scope.md`, revised definition, boundaries, principles and linked decision records.
