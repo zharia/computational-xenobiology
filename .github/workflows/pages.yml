@@ -46,6 +46,8 @@ jobs:
           cache-dependency-path: requirements-docs.txt
       - name: Install documentation dependencies
         run: python -m pip install -r requirements-docs.txt
+      - name: Check interactive laboratory JavaScript syntax
+        run: node --check docs/javascripts/locomotion-lab.js
       - name: Validate repository-native work records
         run: python scripts/validate_project.py
       - name: Validate scientific schemas and templates
