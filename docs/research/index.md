@@ -1,3 +1,5 @@
 # Research
 
-CX research is organised around falsifiable questions, explicit models and evidence appropriate to the claim. Each project should identify its domain, methods, assumptions, expected contribution and limitations.
+CX research is organised around the construction and scientific exploration of realistic xenomorphic environments. Every research project must identify the environment being modelled, the scientific question it enables, its governing constraints, the methods used, its evidential basis and its limitations.
+
+Research programmes are organised by contribution to world construction, environmental dynamics, possible life and ecological systems, computational exploration and scientific infrastructure. The [mandate](../foundations/mandate.md) and [scope standard](../foundations/scope.md) govern whether work belongs centrally to CX.
