@@ -10,6 +10,7 @@ It is deliberately broader than a conventional astrobiology reading list. CX is 
 
 - [Foundational literature: annotated guide](foundational-literature.md) — authors, works, intellectual contributions, CX relevance and evidential cautions.
 - [Computational cosmologies and generative ontologies](computational-cosmologies-and-generative-ontologies.md) — cellular automata, generative rules, computational irreducibility, artificial life, digital-physics hypotheses, temporal novelty and world-generating systems.
+- [Biological atlases and integrative data infrastructure](biological-atlases-and-integrative-data-infrastructure.md) — Virtual Fly Brain and design principles for spatially registered, ontology-backed, provenance-preserving scientific knowledge systems.
 - [Critical literature review protocol](literature-review-protocol.md) — review method, evidence classification, source assessment and initial priority matrix.
 - [Review 01: Cybernetics and environmental organisation](reviews/cybernetics-environmental-organisation.md) — feedback, regulation, requisite variety, autopoiesis, ecological circuits and observer effects.
 - [Review 02: Non-equilibrium thermodynamics and the emergence of organisation](reviews/non-equilibrium-thermodynamics-and-organisation.md) — dissipative structures, environmental gradients, autocatalysis, chemical organisation, compartments and the limits of dissipation-based explanations.
