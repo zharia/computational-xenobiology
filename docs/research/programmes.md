@@ -10,7 +10,6 @@ CX programmes are organised around the scientific construction and exploration o
 | CX-EXP | Computational exploration | Simulation, virtual experimentation, parameter-space exploration, inference, sensitivity, uncertainty and discovery workflows. |
 | CX-MOD | Models and methods | Model contracts, multi-physics coupling, numerical methods, validation and scientific realism. |
 | CX-DAT | Data and provenance | Environmental data, reference conditions, metadata, provenance, reproducibility and comparative datasets. |
-| CX-AI | AI-assisted exploration | AI methods that materially improve environment construction, search, hypothesis generation or analysis. This is an enabling programme, not the disciplinary centre. |
 | CX-GOV | Research integrity and governance | Evidence standards, scope control, responsible research and methodological scrutiny. |
 
-A proposed programme must demonstrate how it advances the mandate. Supporting disciplines and technologies may be used across programmes without becoming standalone CX domains. See the [scope standard](../foundations/scope.md).
+AI-assisted model construction, search, hypothesis generation and analysis are cross-cutting methods used where appropriate; they are not a standalone disciplinary programme. A proposed programme must demonstrate how it advances the mandate. Supporting disciplines and technologies may be used across programmes without becoming standalone CX domains. See the [scope standard](../foundations/scope.md).
