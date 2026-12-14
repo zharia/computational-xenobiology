@@ -6,7 +6,7 @@
   "type": "object",
   "required": ["schema_version", "model_id", "title", "version", "status", "purpose", "research_question", "target_system", "system_boundary", "scales", "state_variables", "parameters", "processes", "limitations", "provenance"],
   "properties": {
-    "schema_version": { "const": "0.1" },
+    "schema_version": { "const": "0.2" },
     "model_id": { "type": "string", "pattern": "^CXM-[A-Z0-9-]+$" },
     "title": { "type": "string", "minLength": 3 },
     "version": { "type": "string" },
@@ -130,17 +130,39 @@
     }
   },
   "$defs": {
+    "dimension": {
+      "description": "Seven integer exponents in the ordered SI basis L, M, T, I, Theta, N, J; use model-native only where no physical dimension is claimed.",
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            { "type": "integer" }, { "type": "integer" }, { "type": "integer" },
+            { "type": "integer" }, { "type": "integer" }, { "type": "integer" },
+            { "type": "integer" }
+          ],
+          "items": false,
+          "minItems": 7,
+          "maxItems": 7
+        },
+        { "const": "model-native" }
+      ]
+    },
     "quantity": {
       "type": "object",
-      "required": ["name", "description"],
+      "required": ["name", "description", "quantity_kind", "dimension", "unit"],
       "properties": {
         "name": { "type": "string" },
         "description": { "type": "string" },
+        "quantity_kind": { "type": "string", "minLength": 1 },
+        "dimension": { "$ref": "#/$defs/dimension" },
         "symbol": { "type": ["string", "null"] },
-        "unit": { "type": ["string", "null"] },
+        "unit": { "type": "string", "minLength": 1 },
+        "value_domain": { "type": ["string", "null"] },
+        "reference_frame": { "type": ["string", "null"] },
         "domain": { "type": ["string", "null"] },
         "source": { "type": ["string", "null"] },
-        "uncertainty": { "type": ["string", "null"] }
+        "uncertainty": { "type": ["string", "null"] },
+        "provenance": { "type": ["string", "null"] }
       },
       "additionalProperties": false
     }
