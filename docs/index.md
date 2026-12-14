@@ -65,6 +65,6 @@
 </section>
 
 <section class="cx-join">
- <div class="cx-kicker">AN INVITATION <span>— 06</span></div><h2>The architecture<br>of life is an <em>open question.</em></h2><p>Computational Xenobiology is at the beginning of its formation. Its definitions, methods and research agenda are open to rigorous critique and contribution.</p><div class="cx-actions"><a class="cx-button cx-button-primary" href="contributing/">Contribute to the field <span>↗</span></a><a class="cx-text-link" href="https://github.com/zharia/computational-xenobiology">Explore the research repository ↗</a></div><small>AN EMERGING FIELD · A SHARED INVESTIGATION · EVIDENCE BEFORE ASSERTION</small>
+ <div class="cx-kicker">AN INVITATION <span>— 06</span></div><h2>The architecture<br>of life is an <em>open question.</em></h2><p>Computational Xenobiology is at the beginning of its formation. Its definitions, methods and research agenda are open to rigorous critique and contribution.</p><div class="cx-actions"><a class="cx-button cx-button-primary" href="https://github.com/zharia/computational-xenobiology/blob/main/CONTRIBUTING.md">Contribute to the field <span>↗</span></a><a class="cx-text-link" href="https://github.com/zharia/computational-xenobiology">Explore the research repository ↗</a></div><small>AN EMERGING FIELD · A SHARED INVESTIGATION · EVIDENCE BEFORE ASSERTION</small>
 </section>
 </div>
