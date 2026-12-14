@@ -16,7 +16,7 @@
     const out = (id, value) => { const el=$(id); if(el) el.textContent=value; };
     const W=720,H=280;
     const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
-    let time=0, raf=0, last=0, running=!reduced.matches, kick=0, swarm=[];
+    let time=0, raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null;
     function resetSwarm(){swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+(Math.random()-.5)*18,y:72+Math.floor(i/9)*62+(Math.random()-.5)*20,a:(i%9)*.12+Math.PI/5}));}
     resetSwarm();
     function ctx(id){return canvases[id].ctx;}
@@ -55,16 +55,24 @@
       text("squirmer","RIPPLES CARRY THE SWIMMER",20,25,"#244c5d");
       out("cx-squirmer-readout",b>1.45?"A lively ripple travels across its surface.":b<.55?"A gentle shimmer, a gentle journey.":"Tiny waves help this swimmer travel.");
     }
-    function drawGranular(){
+    function drawGranular(dt=0){
       const c=ctx("granular"),a=val("cx-granular-amplitude");base("granular","#e8dfd0","#c8b89f");
-      for(let row=0;row<9;row++)for(let col=0;col<25;col++){const x=12+col*30+(row%2)*14,y=12+row*30,near=Math.exp(-(((y-140)/78)**2))*Math.exp(-(((x-360)/250)**4)),shift=near*Math.sin(x/76-time*2)*a*48;c.beginPath();c.arc(x+shift,y+Math.cos(x/76-time*2)*near*a*14,2+(col*7+row*3)%4,0,Math.PI*2);c.fillStyle=near>.2?"#987d64":"#b9a78d";c.fill();}
-      const pts=[];for(let i=0;i<=48;i++){const x=75+i*13.4;pts.push([x,140+Math.sin((x-75)/645*Math.PI*3-time*2)*a*230]);}
+      const targets=[];for(let i=0;i<=48;i++){const x=75+i*13.4;targets.push([x,140+Math.sin((x-75)/645*Math.PI*3-time*2)*a*230]);}
+      if(!granularChain)granularChain=window.CXMorphology.createSoftChain(targets,{spring:34,iterations:5});
+      const particles=granularChain.step(targets,dt);
+      for(let row=0;row<9;row++)for(let col=0;col<25;col++){
+        const x=12+col*30+(row%2)*14,y=12+row*30;
+        const wave=Math.sin((x-75)/645*Math.PI*3-time*2),influence=Math.exp(-Math.abs(y-140)/55)*Math.exp(-Math.abs(x-390)/390);
+        const dx=wave*a*influence*10,dy=Math.cos((x-75)/645*Math.PI*3-time*2)*a*influence*5;
+        c.beginPath();c.arc(x+dx,y+dy,2+(col*7+row*3)%4,0,Math.PI*2);c.fillStyle=influence>.18?"#8f765f":"#b9a78d";c.fill();
+      }
+      const pts=particles.map(p=>[p.x,p.y]);
       window.CXMorphology.segmentedBody(c,pts,15,C.copper,"#f0c7a9");
       path("granular",pts.map(([x,y])=>[x,y-2]),"#e6b89d",2);
-      text("granular","A WAVE MOVES ALONG THE BODY");
-      out("cx-granular-readout",a>.34?"A bold wave pushes through the shifting grains.":a<.12?"A small ripple slips between the grains.":"The body wave travels from head to tail.");
+      text("granular","A FLEXIBLE BODY PUSHES THROUGH GRAINS");
+      out("cx-granular-readout",a>.34?"A bold, flexible wave pushes through the shifting grains.":a<.12?"A small ripple slips between the grains.":"The body flexes as its wave travels forward.");
     }
-    function drawGlide(){
+        function drawGlide(){
       const c=ctx("glide"),b=val("cx-glide-breeze");base("glide","#dcebf0","#e9e5d6");
       c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
       for(let i=0;i<5;i++){const y=50+i*35,pts=[];for(let x=0;x<=720;x+=10)pts.push([x,y+Math.sin(x*.012-time*.65+i)*13*b]);path("glide",pts,"rgba(77,130,157,.45)",2);}
@@ -99,7 +107,7 @@
       text("swarm","NO LEADER · JUST NEIGHBOURS",20,25,"#dcebf0");
       out("cx-swarm-readout",follow>1.5?"The group turns as one flowing shape.":follow<.5?"The companions wander more independently.":"Each follows nearby companions. Together, they flow.");
     }
-    function render(dt=0){drawWalk();drawSquirmer();drawGranular();drawGlide();drawJet();drawSwarm(dt);}
+    function render(dt=0){drawWalk();drawSquirmer();drawGranular(dt);drawGlide();drawJet();drawSwarm(dt);}
     function labels(){out("cx-slip-stiffness-value",val("cx-slip-stiffness").toFixed(0));out("cx-squirmer-b1-value",val("cx-squirmer-b1").toFixed(1));out("cx-granular-amplitude-value",val("cx-granular-amplitude").toFixed(2));out("cx-glide-breeze-value",val("cx-glide-breeze").toFixed(1));out("cx-jet-pulse-value",val("cx-jet-pulse").toFixed(1));out("cx-swarm-follow-value",val("cx-swarm-follow").toFixed(1));render();}
     function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;time+=dt;render(dt);raf=requestAnimationFrame(frame);}
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
