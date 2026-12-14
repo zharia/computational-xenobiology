@@ -100,6 +100,7 @@ nav:
       - Foundational literature:
           - library/index.md
           - Annotated literature guide: library/foundational-literature.md
+          - Critical literature review protocol: library/literature-review-protocol.md
       - Publications: publications/index.md
       - Software: software/index.md
       - Data: data/index.md
