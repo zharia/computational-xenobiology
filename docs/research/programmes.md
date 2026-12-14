@@ -1,15 +1,114 @@
 # Research programmes
 
-CX programmes are organised around the scientific construction and exploration of xenomorphic environments. They are not independent disciplinary empires: each must contribute to the mandate.
+CX programmes coordinate work across the six core research domains. They are organised around the scientific construction and exploration of realistic xenomorphic environments, not around independent disciplinary empires.
 
-| Code | Programme | Scope |
+A programme describes a coherent area of inquiry; its existence does not imply that a staffed project, active experiment or validated result already exists. Programme definitions below establish intended scope and representative questions, not claims of current research activity.
+
+## Programme overview
+
+| Code | Programme | Primary contribution |
 |---|---|---|
-| CX-WLD | Xenomorphic worlds | Integrated world and environment construction; planetary, atmospheric, oceanic, subsurface and other environmental architectures. |
-| CX-ENV | Environmental dynamics | Physical, chemical, geological, climatic, geochemical and energy/matter-flow processes within modelled worlds. |
-| CX-LIF | Possible life systems | Origins, alternative biochemistries, metabolisms, heredity, evolution and ecological organisation situated in xenomorphic environments. |
-| CX-EXP | Computational exploration | Simulation, virtual experimentation, parameter-space exploration, inference, sensitivity, uncertainty and discovery workflows. |
-| CX-MOD | Models and methods | Model contracts, multi-physics coupling, numerical methods, validation and scientific realism. |
-| CX-DAT | Data and provenance | Environmental data, reference conditions, metadata, provenance, reproducibility and comparative datasets. |
-| CX-GOV | Research integrity and governance | Evidence standards, scope control, responsible research and methodological scrutiny. |
+| CX-WLD | Xenomorphic worlds | Construct integrated worlds and environmental architectures. |
+| CX-ENV | Environmental dynamics | Explain the coupled physical, chemical and geological behaviour of environments. |
+| CX-LIF | Possible life systems | Investigate life and ecological organisation under unfamiliar environmental conditions. |
+| CX-EXP | Computational exploration | Explore model behaviour systematically and derive testable hypotheses. |
+| CX-MOD | Models and methods | Establish trustworthy mathematical, numerical and validation methods. |
+| CX-DAT | Data and provenance | Make environmental knowledge traceable, comparable and reusable. |
+| CX-GOV | Research integrity and governance | Maintain scope discipline, evidential standards and accountable research practice. |
 
-AI-assisted model construction, search, hypothesis generation and analysis are cross-cutting methods used where appropriate; they are not a standalone disciplinary programme. A proposed programme must demonstrate how it advances the mandate. Supporting disciplines and technologies may be used across programmes without becoming standalone CX domains. See the [scope standard](../foundations/scope.md).
+## CX-WLD — Xenomorphic worlds
+
+**Objective:** Specify and construct coherent computational representations of unfamiliar or inaccessible environments.
+
+**Representative questions:**
+- What environmental components, reservoirs, spatial structures and boundary conditions define a particular world?
+- Which observations or reference environments constrain its initial conditions?
+- How should uncertainty and unresolved environmental properties be represented?
+
+**Methods and outputs:** Environmental specifications, planetary and non-planetary architectures, spatial models, reference conditions and integrated world descriptions.
+
+**Status:** Programme defined; this designation does not imply a completed reference world.
+
+## CX-ENV — Environmental dynamics
+
+**Objective:** Model the processes that determine how an environment behaves and changes over time.
+
+**Representative questions:**
+- How do energy and matter move through the environment?
+- Which chemical, geological, atmospheric or oceanic processes dominate under specified conditions?
+- Where do feedback, instability, phase transitions or persistent gradients arise?
+
+**Methods and outputs:** Physical and chemical process models, reaction networks, transport models, coupled dynamics, sensitivity studies and environmental state histories.
+
+**Status:** Programme defined; no particular process model is implied to be validated by this entry.
+
+## CX-LIF — Possible life systems
+
+**Objective:** Investigate possible biological and ecological organisation as a phenomenon situated within particular environmental constraints.
+
+**Representative questions:**
+- Which environmental conditions permit or preclude candidate metabolic and organisational systems?
+- How might alternative substrates, chemistries or energy sources change biological possibilities?
+- How do organisms and ecosystems interact with the environmental systems that sustain or constrain them?
+
+**Methods and outputs:** Constrained biochemical and metabolic models, evolutionary and ecological models, viability analysis and environment-dependent hypotheses.
+
+**Status:** Programme defined. Life is a research subject within CX, not a prerequisite for an environment to qualify as a CX study.
+
+## CX-EXP — Computational exploration
+
+**Objective:** Make systematic investigation of modelled environments possible beyond a small number of manually selected scenarios.
+
+**Representative questions:**
+- Which parameter combinations produce qualitatively different environmental regimes?
+- Which behaviours are robust, sensitive or emergent under uncertainty?
+- Which simulated outcomes suggest discriminating experiments or new observations?
+
+**Methods and outputs:** Simulation ensembles, virtual experiments, parameter-space exploration, sensitivity analysis, uncertainty quantification, inference and hypothesis generation. AI-assisted methods may be used where they materially help; they remain instruments rather than the definition of the programme.
+
+**Status:** Programme defined; computational demonstrations must be distinguished from evidence that a represented world exists.
+
+## CX-MOD — Models and methods
+
+**Objective:** Establish the formal and computational conditions under which environmental models can be interpreted, compared and trusted.
+
+**Representative questions:**
+- Are model semantics, assumptions, scales and boundary conditions explicit?
+- Are numerical implementations verified and empirical claims appropriately validated?
+- How do uncertainty and error propagate through coupled models?
+
+**Methods and outputs:** Model contracts, mathematical and numerical methods, multi-physics coupling, verification, validation, benchmarking and reproducibility protocols.
+
+**Status:** Programme defined. Method specifications and schemas support discipline; structural conformance alone does not establish scientific correctness.
+
+## CX-DAT — Data and provenance
+
+**Objective:** Preserve the context, quality and traceability of data used to construct, constrain and compare xenomorphic environments.
+
+**Representative questions:**
+- What is the origin, resolution, uncertainty and domain of validity of each dataset?
+- How can observations, reconstructions and derived quantities be distinguished?
+- How can environmental records and model outputs be compared without losing provenance?
+
+**Methods and outputs:** Data schemas, metadata, provenance records, reference datasets, ontologies, interoperability conventions and reproducible data pipelines.
+
+**Status:** Programme defined; inclusion in the programme does not imply that a comprehensive reference dataset already exists.
+
+## CX-GOV — Research integrity and governance
+
+**Objective:** Ensure that CX research makes claims proportionate to its evidence and remains within the field's defined mandate.
+
+**Representative questions:**
+- Is a project genuinely constructing or scientifically exploring a realistic xenomorphic environment?
+- Are observations, reconstructions, plausible extrapolations and speculative hypotheses clearly distinguished?
+- Are limitations, uncertainty, provenance and reproducibility disclosed?
+
+**Methods and outputs:** Scope review, evidence classifications, research-integrity standards, model disclosure requirements and governance procedures.
+
+**Status:** Cross-cutting governance programme. It supports all research domains and is not a seventh scientific domain.
+
+## Cross-cutting methods
+
+Physics, chemistry, planetary science, biology, mathematics, computational science, experimental methods and artificial intelligence contribute where they advance the mandate. They are not automatically independent CX programmes. AI-assisted model construction, search, hypothesis generation and analysis are cross-cutting methods, not a standalone disciplinary programme.
+
+A proposed project or programme must identify its target environment, scientific question, governing constraints, methods, evidential basis and limitations. The [scope standard](../foundations/scope.md) determines whether work belongs centrally to CX; the [research taxonomy](../foundations/taxonomy.md) defines the six core domains.
