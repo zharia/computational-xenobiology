@@ -54,74 +54,96 @@
       const frequency = read("cx-walk-frequency");
       const offset = read("cx-walk-phase") * Math.PI / 180;
       clear(ctx);
-      line(ctx, [[40, 220], [680, 220]], "#aeb9b5", 2);
+      const travel = (time * frequency * 72) % 640;
+      // Moving ground texture gives the gait a spatial reference rather than
+      // leaving the organism suspended over a static line.
+      for (let i = 0; i < 34; i++) {
+        const x = ((i * 23 - travel) % 720 + 720) % 720;
+        ctx.fillStyle = "#c9c5b9";
+        ctx.fillRect(x, 224, 9, 2);
+      }
+      line(ctx, [[0, 220], [720, 220]], "#aeb9b5", 2);
       const cx = 360;
-      const hipY = 92;
-      ctx.beginPath();
-      ctx.arc(cx, hipY, 22, 0, Math.PI * 2);
-      ctx.fillStyle = colors.blue;
-      ctx.fill();
-      line(ctx, [[cx, hipY + 20], [cx, hipY + 76]], colors.ink, 8);
-
+      const gait = 2 * Math.PI * frequency * time;
+      const bodyBob = 5 + Math.abs(Math.sin(gait * 2)) * 5;
+      const hipY = 88 + bodyBob;
+      // Torso, head, pelvis and a small forward-facing marker.
+      ctx.beginPath(); ctx.ellipse(cx, hipY + 2, 25, 17, -0.12, 0, Math.PI * 2);
+      ctx.fillStyle = colors.blue; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 3, hipY - 27, 13, 0, Math.PI * 2);
+      ctx.fillStyle = "#d8b49b"; ctx.fill();
+      line(ctx, [[cx - 8, hipY + 10], [cx + 10, hipY + 10]], colors.ink, 5);
       for (let index = 0; index < 2; index++) {
-        const angle = 2 * Math.PI * frequency * time + index * offset;
+        const angle = gait + index * offset;
         const swing = Math.sin(angle);
-        const lift = Math.max(0, Math.cos(angle)) * 27;
+        const lift = Math.max(0, Math.cos(angle)) * 37;
         const hipX = cx + (index ? 10 : -10);
-        const kneeX = hipX + swing * 31;
-        const kneeY = 158 - lift * 0.25;
-        const footX = hipX + swing * 54;
+        const kneeX = hipX + swing * 30 + (index ? 4 : -4);
+        const kneeY = 151 + bodyBob * 0.4 - lift * 0.25;
+        const footX = hipX + swing * 57;
         const footY = 218 - lift;
         const color = index ? colors.copper : colors.blue;
-        line(ctx, [[hipX, hipY + 76], [kneeX, kneeY], [footX, footY]], color, 8);
-        ctx.beginPath();
-        ctx.arc(footX, footY, 6, 0, Math.PI * 2);
-        ctx.fillStyle = color;
-        ctx.fill();
+        line(ctx, [[hipX, hipY + 14], [kneeX, kneeY], [footX, footY]], color, 9);
+        ctx.beginPath(); ctx.arc(kneeX, kneeY, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#f8f6ef"; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.stroke();
+        line(ctx, [[footX - 5, footY], [footX + 13, footY]], color, 5);
+        if (lift < 2) {
+          ctx.beginPath(); ctx.ellipse(footX + 3, 221, 13, 3, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(77,130,157,.22)"; ctx.fill();
+        }
       }
-      ctx.fillStyle = colors.muted;
-      ctx.font = "12px system-ui";
-      ctx.fillText("Schematic · no contact dynamics", 22, 28);
-      output("cx-walk-readout", "Phase offset " + read("cx-walk-phase") + "° · " + frequency.toFixed(1) + " Hz · kinematic only");
+      // Cadence trace and stance/swing indicator.
+      const stance = Math.sin(gait) < 0;
+      ctx.fillStyle = colors.muted; ctx.font = "12px system-ui";
+      ctx.fillText("COORDINATION MODEL · " + (stance ? "LEFT STANCE / RIGHT SWING" : "RIGHT STANCE / LEFT SWING"), 22, 25);
+      ctx.fillText("Body oscillation", 22, 249);
+      ctx.fillStyle = colors.pale; ctx.fillRect(135, 240, 150, 7);
+      ctx.fillStyle = colors.blue; ctx.fillRect(135, 240, 150 * (0.5 + 0.5 * Math.sin(gait * 2)), 7);
+      output("cx-walk-readout", "Alternating gait · " + frequency.toFixed(1) + " Hz · " + (stance ? "left support" : "right support") + " · kinematic, not force-balanced");
     }
 
-    function drawSquirmer() {
+    function drawSquirmer(time = 0) {
       const ctx = squirmer.ctx;
       const b1 = read("cx-squirmer-b1");
       const beta = read("cx-squirmer-beta");
       const b2 = b1 * beta;
       clear(ctx);
-      const cx = 360;
-      const cy = 132;
-      const radius = 48;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.fillStyle = colors.pale;
-      ctx.fill();
-      ctx.strokeStyle = colors.ink;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
+      const cx = 360, cy = 132, radius = 43;
       const speed = 2 * b1 / 3;
       const direction = Math.sign(speed) || 1;
-      line(ctx, [[cx - direction * 100, cy - 83], [cx + direction * 100, cy - 83]], colors.muted, 1);
-      for (let index = 0; index < 24; index++) {
-        const theta = 2 * Math.PI * index / 24;
-        const x = cx + radius * Math.cos(theta);
-        const y = cy + radius * Math.sin(theta);
-        const tangentX = -Math.sin(theta);
-        const tangentY = Math.cos(theta);
-        const slip = b1 * Math.sin(theta) + b2 * Math.sin(theta) * Math.cos(theta);
-        const magnitude = Math.min(34, Math.abs(slip) * 13);
-        const sign = Math.sign(slip);
-        line(ctx, [[x, y], [x + tangentX * magnitude * sign, y + tangentY * magnitude * sign]], colors.copper, 2);
+      // Animated tracer paths are explicitly illustrative: the exact analytical
+      // swimming speed is shown, but no Stokes PDE is solved by this panel.
+      for (let row = 0; row < 9; row++) {
+        const y0 = 48 + row * 21;
+        ctx.beginPath();
+        for (let j = 0; j <= 90; j++) {
+          const x = 18 + j * 7.6;
+          const phaseShift = ((x / 105 + time * 0.32) % 1);
+          const dx = x - cx;
+          const r2 = dx * dx + (y0 - cy) * (y0 - cy) + 850;
+          const wake = beta * Math.exp(-Math.abs(dx) / 135) * (y0 - cy) / 110;
+          const yy = y0 + direction * 17 * (dx / Math.sqrt(r2)) * Math.sin(phaseShift * Math.PI * 2) + wake * 12;
+          if (j === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+        }
+        ctx.strokeStyle = row % 2 ? "rgba(77,130,157,.32)" : "rgba(194,139,112,.34)";
+        ctx.lineWidth = 1.4; ctx.stroke();
       }
-      line(ctx, [[cx, cy], [cx + direction * speed * 65, cy]], colors.blue, 4);
-      ctx.fillStyle = colors.ink;
-      ctx.font = "13px system-ui";
-      ctx.fillText("Prescribed tangential surface slip", 22, 28);
-      ctx.fillStyle = colors.blue;
-      ctx.fillText("Swimming direction", 520, 28);
+      ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = colors.pale; ctx.fill(); ctx.strokeStyle = colors.ink; ctx.lineWidth = 2; ctx.stroke();
+      for (let index = 0; index < 32; index++) {
+        const theta = 2 * Math.PI * index / 32;
+        const x = cx + radius * Math.cos(theta), y = cy + radius * Math.sin(theta);
+        const tx = -Math.sin(theta), ty = Math.cos(theta);
+        const slip = b1 * Math.sin(theta) + b2 * Math.sin(theta) * Math.cos(theta);
+        const magnitude = Math.min(28, Math.abs(slip) * 10);
+        const sign = Math.sign(slip);
+        line(ctx, [[x, y], [x + tx * magnitude * sign, y + ty * magnitude * sign]], colors.copper, 2);
+      }
+      line(ctx, [[cx - direction * 105, 204], [cx + direction * 105, 204]], colors.muted, 1);
+      line(ctx, [[cx, cy], [cx + direction * Math.min(80, Math.abs(speed) * 65), cy]], colors.blue, 4);
+      ctx.fillStyle = colors.ink; ctx.font = "12px system-ui";
+      ctx.fillText("QUALITATIVE TRACERS · NOT A NUMERICAL FLOW SOLUTION", 22, 25);
+      ctx.fillText("Swimming axis", 22, 246);
       const kind = Math.abs(beta) < 0.05 ? "neutral stresslet" : beta < 0 ? "pusher-like" : "puller-like";
       output("cx-squirmer-readout", "U = 2B₁/3 = " + speed.toFixed(3) + " (normalised) · " + kind + " · B₂ = " + b2.toFixed(2));
     }
@@ -155,27 +177,38 @@
       const amplitude = read("cx-granular-amplitude");
       const ratio = read("cx-granular-ratio");
       clear(ctx);
-      for (let row = 0; row < 8; row++) {
-        for (let column = 0; column < 22; column++) {
-          const x = 28 + column * 31 + (row % 2) * 14;
-          const y = 34 + row * 27;
-          ctx.beginPath();
-          ctx.arc(x, y, 2 + ((column * row) % 3), 0, Math.PI * 2);
-          ctx.fillStyle = "#b8b4a8";
-          ctx.fill();
+      const bodyY = 130, bodyX = 360;
+      // Grain displacement is exaggerated for legibility and is not DEM.
+      const wave = (x) => Math.sin((x - bodyX) / 86 - time * 2.2);
+      for (let row = 0; row < 9; row++) {
+        for (let column = 0; column < 24; column++) {
+          const baseX = 14 + column * 30 + (row % 2) * 14;
+          const baseY = 25 + row * 27;
+          const near = Math.exp(-Math.pow((baseY - bodyY) / 75, 2)) * Math.exp(-Math.pow((baseX - bodyX) / 250, 4));
+          const dx = near * wave(baseX) * amplitude * 25;
+          const dy = near * Math.cos((baseX - bodyX) / 86 - time * 2.2) * amplitude * 15;
+          ctx.beginPath(); ctx.arc(baseX + dx, baseY + dy, 2 + ((column * 3 + row) % 3), 0, Math.PI * 2);
+          ctx.fillStyle = near > 0.2 ? "#a88c76" : "#c8c2b5"; ctx.fill();
         }
       }
       const points = [];
-      for (let index = 0; index <= 160; index++) {
-        const s = index / 160;
-        points.push([90 + s * 540, 130 + Math.sin(2 * Math.PI * s - time * 2) * amplitude * 220]);
+      for (let index = 0; index <= 180; index++) {
+        const s = index / 180;
+        points.push([95 + s * 530, bodyY + Math.sin(2 * Math.PI * s * 1.45 - time * 2.2) * amplitude * 175]);
       }
-      line(ctx, points, colors.copper, 5);
-      ctx.fillStyle = colors.ink;
-      ctx.font = "13px system-ui";
-      ctx.fillText("Travelling body wave · schematic granular bed", 22, 20);
+      line(ctx, points, colors.copper, 10);
+      // Directional markers make the travelling wave and medium interaction legible.
+      for (let i = 0; i < 8; i++) {
+        const x = 120 + i * 68;
+        const y = bodyY + Math.sin((x - 95) / 530 * 2 * Math.PI * 1.45 - time * 2.2) * amplitude * 175;
+        line(ctx, [[x, y - 18], [x + 13, y - 18]], colors.blue, 2);
+        line(ctx, [[x + 13, y - 18], [x + 8, y - 22]], colors.blue, 2);
+        line(ctx, [[x + 13, y - 18], [x + 8, y - 14]], colors.blue, 2);
+      }
+      ctx.fillStyle = colors.ink; ctx.font = "12px system-ui";
+      ctx.fillText("TRAVELLING DEFORMATION · EXAGGERATED GRAIN RESPONSE", 22, 20);
       const velocity = granularVelocity(amplitude, ratio);
-      output("cx-granular-readout", "Reduced-order force-balance proxy = " + velocity.toFixed(3) + " (dimensionless; illustrative only).");
+      output("cx-granular-readout", "Force-balance proxy = " + velocity.toFixed(3) + " · anisotropy " + ratio.toFixed(1) + " · illustrative, not DEM");
     }
 
     function updateLabels() {
@@ -186,7 +219,7 @@
       output("cx-granular-amplitude-value", read("cx-granular-amplitude").toFixed(2));
       output("cx-granular-ratio-value", read("cx-granular-ratio").toFixed(1));
       drawWalk(phase);
-      drawSquirmer();
+      drawSquirmer(phase);
       drawGranular(phase);
     }
 
@@ -199,6 +232,7 @@
       last = timestamp;
       phase += delta;
       drawWalk(phase);
+      drawSquirmer(phase);
       drawGranular(phase);
       raf = window.requestAnimationFrame(frame);
     }
