@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "overrides/**"
       - "project/**"
       - "scripts/**"
       - "mkdocs.yml"
@@ -13,6 +14,7 @@ on:
   pull_request:
     paths:
       - "docs/**"
+      - "overrides/**"
       - "project/**"
       - "mkdocs.yml"
       - "requirements-docs.txt"
