@@ -1,7 +1,9 @@
 # Copy and complete this file for each formal or computational model.
 # The YAML structure is governed by data/schemas/cx-computational-model.schema.json.
+# Quantity records require a semantic quantity_kind, a seven-exponent SI dimension
+# vector (or "model-native"), and a declared unit. See docs/methods/units-and-quantities.md.
 
-schema_version: "0.1"
+schema_version: "0.2"
 model_id: "CXM-0001"
 title: "Replace with model title"
 version: "0.1.0"
