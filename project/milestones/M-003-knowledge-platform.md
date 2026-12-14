@@ -17,6 +17,7 @@ A maintainable documentation site and reproducible base for computational resear
 - Repository-native project records and validation are operational.
 - Scientific knowledge records have documented semantics, provenance and a machine-readable schema.
 - Computational models have a portable specification for boundaries, scales, state, processes, constraints and validation.
+- Xenomorphic environments have an environment-level contract for world composition, physical assumptions, coupled dynamics, realism and evidence.
 - Data, protocol and software metadata conventions are documented.
 - A first reference model and reproducible execution path are specified.
 
@@ -26,3 +27,4 @@ A maintainable documentation site and reproducible base for computational resear
 - CX-0005 — Substrate-independent computational ontology.
 - CX-0006 — Scientific Knowledge Model.
 - CX-0007 — Computational Model Specification.
+- CX-0008 — Xenomorphic Environment Specification.
