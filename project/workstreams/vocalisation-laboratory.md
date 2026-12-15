@@ -285,6 +285,21 @@ This workstream contributes primarily to:
 
 It is an integrated research demonstration, not a claim that all hypothetical organisms or environments can already be modelled with validated physical fidelity.
 
+## Milestone 2 — impulse-response instrument
+
+Implemented and deployed as an instrument for the existing propagation network. The laboratory now computes and displays the discrete impulse response implied by the exact same path delays, gains and one-pole filters used to transform the source call. The plot uses a decibel scale relative to its strongest sample and updates with environment, distance, reflectivity and absorption. Automated smoke tests verify a non-zero direct arrival and that changing the environment changes the impulse response.
+
+**Interpretation boundary:** this is an impulse response of the current simplified digital path network. It is not yet derived from explicit reflecting-surface geometry, nor validated against measured room responses. It makes the current model inspectable; it does not upgrade the physical fidelity of its heuristic path definitions.
+
+## Next milestone — geometry-derived early reflections
+
+- Replace fixed reflection-delay/gain lists with explicit source, receiver and boundary geometry for the cavern case.
+- Derive direct and first-order specular reflection path lengths using the image-source construction for a bounded rectangular chamber.
+- Calculate arrival delays from path length and the configured sound speed; derive reflection gains from path spreading and per-surface reflection coefficients.
+- Keep material absorption frequency-dependent and separate from geometric path length and boundary reflection.
+- Add analytical tests for direct and image-source path lengths, arrival times and limiting cases (zero reflectivity and receiver/source symmetry).
+- Retain forest scattering as a separately labelled approximation until a defensible foliage-scattering model is selected.
+
 ## Status
 
 In progress. **Milestone 1 — the controlled three-world experiment — is implemented and deployed.** A deterministic procedural harmonic call is held constant while the same source is propagated through a reflective cavern, absorptive forest and open expanse. The page couples an animated schematic scene with computed source/received spectrograms, travel-time and signal-duration measurements, integrated-energy comparison and a high-frequency energy ratio. The propagation model sums a direct path and discrete reflected paths; each path has its own delay, reflection gain, path-length spreading and one-pole low-pass filter. Its cutoff decays with path length according to an environment-specific heuristic. Free-field amplitude spreading follows 1/r relative to a one-metre reference, and travel time uses 343 m/s for air near 20 °C. Visitors can independently vary boundary reflectivity and medium absorption. The page exposes these assumptions and disclaims calibrated absorption coefficients, sound-pressure levels and full wave simulation. A Node-based browser-DOM smoke test covers environment changes, received-buffer differences, travel-time updates, reflected-tail removal, absorption scaling and the high-frequency energy comparison. The strict Pages workflow passed build, scientific validation, the smoke test and deployment (run 49456670696). Subsequent work should improve the physical model and expand the organism/source and receiver systems.
