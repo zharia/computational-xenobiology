@@ -10,7 +10,7 @@ These are related but distinct tasks. A gene regulatory network (GRN) is not a g
 |---|---|---|
 | How can a regulatory network behave over time? | [GINsim](https://github.com/GINsim/GINsim), [BoolNet](https://github.com/cran/BoolNet), [MaBoSS](https://github.com/maboss-bkmc/MaBoSS) | Logical, Boolean and stochastic network dynamics |
 | Can GRNs be inferred from expression data? | [SCENIC](https://github.com/aertslab/SCENIC), [pySCENIC](https://github.com/aertslab/pySCENIC), [GRNBoost2](https://github.com/aertslab/arboreto) | Candidate transcription-factor/regulon inference from single-cell expression data |
-| How do cells and tissues acquire shape? | [Morpheus](https://github.com/morpheus-project/morpheus), [VirtualLeaf](https://github.com/VirtualLeaf/VirtualLeaf), [Artistoo](https://github.com/ingewortel/artistoo), [tyssue](https://github.com/DamCB/tyssue) | Multiscale, cellular-Potts and vertex-based morphogenesis |
+| How do cells and tissues acquire shape? | [Morpheus](https://github.com/morpheus-project/morpheus), [VirtualLeaf](https://github.com/rmerks/VirtualLeaf2021), [Artistoo](https://github.com/ingewortel/artistoo), [tyssue](https://github.com/DamCB/tyssue) | Multiscale, cellular-Potts and vertex-based morphogenesis |
 | How can cell ancestry be represented? | [Morpheus](https://morpheus.gitlab.io/), [tskit](https://github.com/tskit-dev/tskit) | Cell-division histories in tissue models; compact genealogical tree sequences |
 | How do populations evolve and generate genealogies? | [msprime](https://github.com/tskit-dev/msprime), [SLiM](https://github.com/MesserLab/SLiM) | Coalescent and forward-time population-genetic simulation |
 | How can quantitative traits be simulated on genealogies? | [tstrait](https://github.com/tskit-dev/tstrait) | Quantitative-trait simulation over tree sequences |
@@ -83,7 +83,7 @@ Morpheus integrates cell-based models with ODEs, PDEs and reaction–diffusion s
 
 ### VirtualLeaf — plant tissue growth and morphogenesis
 
-Repository: [VirtualLeaf/VirtualLeaf](https://github.com/VirtualLeaf/VirtualLeaf).
+Repository: [VirtualLeaf/VirtualLeaf](https://github.com/rmerks/VirtualLeaf2021).
 
 VirtualLeaf is a cell-based modelling framework for plant tissue growth and pattern formation. Its vertex-style tissue representation can be coupled to intracellular reaction networks and regulatory rules.
 
