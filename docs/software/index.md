@@ -9,9 +9,13 @@ Catalogue each project's purpose, research questions supported, maturity, mainta
 CX draws on a wider scientific software ecosystem rather than presuming that one simulator can represent every scale or process. The projects below are independently maintained and are included as research references: their methods, architecture and limitations can inform CX investigations.
 
 <div class="cx-software-index-feature">
-  <div><span>ILLUSTRATED COLLECTION / 001</span><h2>Research software atlas</h2><p>Explore twenty projects spanning planetary climate, multicellular organisation, agent-based systems, vocal biomechanics, animal hearing, bioacoustics, communication analysis, molecular simulation and numerical methods. Each entry introduces the scientific problem, the project's distinctive contribution and its relevance to CX.</p><a href="related-research-software/">Enter the research software gallery ↗</a></div>
+  <div><span>ILLUSTRATED COLLECTION / 001</span><h2>Research software atlas</h2><p>Explore the research software atlas spanning planetary climate, multicellular organisation, agent-based systems, vocal biomechanics, animal hearing, bioacoustics, communication analysis, molecular simulation and numerical methods. Each entry introduces the scientific problem, the project's distinctive contribution and its relevance to CX.</p><a href="related-research-software/">Enter the research software gallery ↗</a></div>
   <div class="cx-software-index-mark" aria-hidden="true"><i></i><b></b><em></em></div>
 </div>
+
+### Life history, mortality and death
+
+- [Research software for life history, mortality and death](life-history-mortality.md) — comparative guide to cell-population simulators, intracellular signalling frameworks, organism-scale exemplars and survival-analysis libraries.
 
 ### Existing CX-related project
 

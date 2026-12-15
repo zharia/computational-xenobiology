@@ -63,7 +63,6 @@ markdown_extensions:
 
 extra_css:
   - stylesheets/cx.css
-  - stylesheets/life-history.css
 extra_javascript:
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js
@@ -71,7 +70,6 @@ extra_javascript:
   - javascripts/cx-morphology.js
   - javascripts/locomotion-lab.js?v=20261215-2
   - javascripts/vocalisation-lab.js?v=20261215-1
-  - javascripts/life-history-lab.js?v=20261215-1
 
 plugins:
   - search
@@ -99,7 +97,6 @@ nav:
       - Computational demonstrations: research/demonstrations.md
       - CX Locomotion Laboratory: labs/locomotion/index.md
       - CX Vocalisation Laboratory: labs/vocalisation/index.md
-      - CX Life-history Laboratory: labs/life-history/index.md
       - Grand challenges: research/grand-challenges.md
       - Research roadmap: roadmap/index.md
   - Methods:
@@ -118,6 +115,7 @@ nav:
           - library/index.md
           - Annotated literature guide: library/foundational-literature.md
           - Interactive science and model-based learning: library/interactive-science-and-model-based-learning.md
+          - Life, ageing, death and persistence: library/life-history-mortality.md
           - Critical literature review protocol: library/literature-review-protocol.md
           - Simulated locomotion: library/simulated-locomotion.md
           - Vocalisation simulation: library/vocalisation-simulation.md
@@ -130,6 +128,7 @@ nav:
       - Publications: publications/index.md
       - Software:
           - software/index.md
+          - Life history, mortality and death: software/life-history-mortality.md
           - CerebRL: software/cerebrl.md
       - Data: data/index.md
       - Reference:

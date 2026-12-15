@@ -15,3 +15,14 @@
 - **Unit:** A defined reference magnitude used to express a quantity, such as metre, second or kelvin.
 - **Dimensional consistency:** The requirement that equations and operations combine quantities with compatible dimensions and semantic kinds.
 - **Model-native quantity:** A quantity defined within an abstract or computational model without an established physical unit; it must not be represented as a physical measurement without a justified mapping.
+- **Cellular senescence:** A durable cell state, commonly involving stable cell-cycle arrest and altered signalling; it is not synonymous with cell death.
+- **Regulated cell death (RCD):** Cell death executed through molecularly regulated mechanisms, including apoptosis, necroptosis, pyroptosis and ferroptosis.
+- **Cellular lifespan:** Elapsed time between explicitly defined cell-birth and cell-death events.
+- **Organismal senescence:** Age-associated change or decline in survival, reproduction or physiological performance at the organism level.
+- **Mortality hazard:** Instantaneous conditional event rate among entities that have survived to a specified time and state; it has units of inverse time.
+- **Survival function:** Probability that an entity remains free of a specified event beyond a given time.
+- **Right-censoring:** Incomplete event-time observation in which an entity has not experienced the event by the end of observation.
+- **Competing risks:** Distinct event types that preclude one another, such as mutually exclusive recorded causes of death.
+- **Necromass:** Dead biological material available for scavenging, decomposition, transformation or long-term storage.
+- **Necrobiome:** The interacting microbial community associated with decomposition of dead biological material.
+- **Organismality:** The status of a biological unit as an organism, commonly assessed through physiological integration, self-maintenance and functional autonomy; boundaries can be difficult in colonial, modular and symbiotic systems.

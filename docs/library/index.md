@@ -10,6 +10,7 @@ It is deliberately broader than a conventional astrobiology reading list. CX is 
 
 - [Foundational literature: annotated guide](foundational-literature.md) — authors, works, intellectual contributions, CX relevance and evidential cautions.
 - [Interactive science and model-based learning](interactive-science-and-model-based-learning.md) — design principles from PEEBEDU and primary literature on model-based instruction, interactivity, accessibility and critical model evaluation.
+- [Life, ageing, death and the ecology of persistence](life-history-mortality.md) — critical synthesis of cell-death mechanisms, senescence, organismal ageing, survival statistics, competing risks and decomposition ecology.
 - [Simulating animal vocalisation: mechanisms, algorithms and research frontiers](vocalisation-simulation.md) — critical synthesis of biomechanical sound production, source–filter and dynamical models, nonlinear phenomena, neural generation, bioacoustic recognition, receiver perception, validation and future CX research.
 - [Simulated locomotion across modalities](simulated-locomotion.md) — mechanics, body plans, propulsion, control, energetics, computational methods and validation across terrestrial, aquatic, aerial, granular, interfacial, microbial and collective movement.
 - [CX Locomotion Laboratory](../laboratory/index.md) — comparative computational experiments across substrate, viscous-fluid and granular locomotion, with a shared scientific description.
