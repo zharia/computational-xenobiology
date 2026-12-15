@@ -69,7 +69,7 @@ assert.match(elements["cx-vocal-notation"].textContent,/F0:420Hz/,"the source sc
 assert.match(elements["cx-vocal-notation"].textContent,/VIB:\d+\.\dHz/,"the source score must encode the generated vibrato");
 assert.match(elements["cx-vocal-notation"].textContent,/GLIDE:/,"the source score must encode its pitch contour");
 assert.ok(root._cxSource instanceof Float32Array || Object.prototype.toString.call(root._cxSource) === "[object Float32Array]");
-assert.match(elements["cx-vocal-identity-summary"].textContent,/does not identify a word/,"the score must distinguish signal structure from semantic interpretation");
+assert.match(elements["cx-vocal-identity-summary"].textContent,/not decoded language/,"the score must distinguish signal structure from semantic interpretation");
 assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.call(root._cxReceived) === "[object Float32Array]");
 assert.ok(root._cxImpulseResponse instanceof Float32Array || Object.prototype.toString.call(root._cxImpulseResponse) === "[object Float32Array]");
 assert.match(elements["cx-vocal-arrival"].textContent, /^102 ms$/);
