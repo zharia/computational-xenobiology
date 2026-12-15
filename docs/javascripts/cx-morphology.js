@@ -54,6 +54,29 @@
     const v=-strength*(k*Math.cos(p1)*Math.sin(p2)+.32*.55*k*Math.cos(p3)*Math.sin(p4));
     return Object.freeze({x:u,y:v});
   }
+  // Trace a spatial streamline through the instantaneous analytic flow field.
+  // Midpoint integration follows local direction rather than independently
+  // displacing decorative samples. This is a frozen-time streamline, not a pathline.
+  function traceStreamline(seedX,seedY,time,options={},stepLength=7,steps=64,bounds={width:720,height:280}){
+    if(![seedX,seedY,time,stepLength,bounds?.width,bounds?.height].every(Number.isFinite)||
+      stepLength<=0||!Number.isInteger(steps)||steps<1||bounds.width<=0||bounds.height<=0)
+      throw new TypeError("Invalid streamline inputs.");
+    const points=[[seedX,seedY]];
+    let x=seedX,y=seedY;
+    function direction(px,py){
+      const v=sampleFlowField(px,py,time,options),speed=Math.hypot(v.x,v.y);
+      return speed>1e-9?{x:v.x/speed,y:v.y/speed}:null;
+    }
+    for(let i=0;i<steps;i++){
+      const first=direction(x,y);if(!first)break;
+      const midX=x+first.x*stepLength*.5,midY=y+first.y*stepLength*.5;
+      const middle=direction(midX,midY);if(!middle)break;
+      const nx=x+middle.x*stepLength,ny=y+middle.y*stepLength;
+      if(nx<0||ny<0||nx>bounds.width||ny>bounds.height)break;
+      x=nx;y=ny;points.push([x,y]);
+    }
+    return Object.freeze(points.map(point=>Object.freeze(point)));
+  }
   // Local grain response driven by the burrower's travelling body wave.
   // Returns displacement components in the supplied tangent/normal frame.
   function granularGrainResponse({distance,side,tangentX,tangentY,along,amplitude,time}){
@@ -71,5 +94,5 @@
       pressure,shear
     });
   }
-  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain,sampleFlowField,granularGrainResponse});
+  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain,sampleFlowField,traceStreamline,granularGrainResponse});
 })();
