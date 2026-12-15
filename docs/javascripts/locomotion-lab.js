@@ -17,7 +17,7 @@
     const W=720,H=280;
     const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
     const clocks={walk:0,squirmer:0,granular:0,glide:0,jet:0};
-    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0, squirmerWake=window.CXMorphology.createWakeField(), jetWake=window.CXMorphology.createWakeField(), airWake=window.CXMorphology.createWakeField(), wakeEmit={water:0,air:0}, waterParticles=[], waterSpawnAccumulator=0, glidePosition={x:355,y:126}, squirmerPosition={x:360,y:137}, jetPosition={x:380,y:137}, jetParticles=[], jetSpawnAccumulator=0, jetSpawnIndex=0, jetPreviousContraction=0;
+    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0, squirmerWake=window.CXMorphology.createWakeField(), jetWake=window.CXMorphology.createWakeField(), airWake=window.CXMorphology.createWakeField(), wakeEmit={squirmer:0,jet:0,air:0}, waterParticles=[], waterSpawnAccumulator=0, glidePosition={x:355,y:126}, squirmerPosition={x:360,y:137}, jetPosition={x:380,y:137}, jetParticles=[], jetSpawnAccumulator=0, jetSpawnIndex=0, jetPreviousContraction=0;
     function resetSwarm(){swarmAccumulator=0;swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+Math.sin(i*12.9898)*9,y:72+Math.floor(i/9)*62+Math.cos(i*7.233)*10,a:(i%9)*.12+Math.PI/5+Math.sin(i*3.17)*.12,speed:26+(i%5)*2,agility:.78+(i%4)*.14,spacing:29+(i%3)*4,scale:.88+(i%4)*.08}));}
     resetSwarm();
     function ctx(id){return canvases[id].ctx;}
@@ -64,7 +64,7 @@
       squirmerPosition.y+=(current.y*7+Math.sin(phase*.5)*b*.8)*step;
       squirmerPosition.x=Math.max(205,Math.min(515,squirmerPosition.x));
       squirmerPosition.y=Math.max(75,Math.min(205,squirmerPosition.y));
-      if(step>0){wakeEmit.water+=step;while(wakeEmit.water>=.11){wakeEmit.water-=.11;squirmerWake.deposit(squirmerPosition.x-38,squirmerPosition.y, b*18,Math.sin(phase)*b*12,15);}}
+      if(step>0){wakeEmit.squirmer+=step;while(wakeEmit.squirmer>=.11){wakeEmit.squirmer-=.11;squirmerWake.deposit(squirmerPosition.x-38,squirmerPosition.y, b*18,Math.sin(phase)*b*12,15);}}
       const x=squirmerPosition.x,y=squirmerPosition.y;
       base("squirmer","#d8edf1","#a8cbd4");
       // Connected curves follow the local water-flow direction through the field.
@@ -367,7 +367,7 @@
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
     root.querySelectorAll('input[type="range"]').forEach(el=>el.addEventListener("input",labels));
     root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause all":"Resume all";start();});
-    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;squirmerPosition={x:360,y:137};squirmerWake.clear();wakeEmit.water=0;waterParticles=[];waterSpawnAccumulator=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;glidePosition={x:355,y:126};airWake.clear();wakeEmit.air=0;$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;jetPosition={x:380,y:137};jetWake.clear();wakeEmit.water=0;jetParticles=[];jetSpawnAccumulator=0;jetSpawnIndex=0;jetPreviousContraction=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
+    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;squirmerPosition={x:360,y:137};squirmerWake.clear();wakeEmit.squirmer=0;waterParticles=[];waterSpawnAccumulator=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;glidePosition={x:355,y:126};airWake.clear();wakeEmit.air=0;$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;jetPosition={x:380,y:137};jetWake.clear();wakeEmit.jet=0;jetParticles=[];jetSpawnAccumulator=0;jetSpawnIndex=0;jetPreviousContraction=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
     Object.entries(resets).forEach(([action,fn])=>root.querySelector('[data-cx-action="'+action+'"]')?.addEventListener("click",()=>{fn();labels();}));
     root.querySelector('[data-cx-action="slip-kick"]').addEventListener("click",()=>{kick+=Math.PI*.65;clocks.walk+=.12;render();});
     labels();root.querySelector('[data-cx-action="walk-toggle"]').textContent=running?"Pause all":"Resume all";start();
