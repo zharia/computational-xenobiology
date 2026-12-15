@@ -103,3 +103,11 @@ assert.equal(wake.snapshot().length,0,"wake reset should clear all disturbances"
 assert.throws(()=>wake.deposit(0,0,1,1,0),error=>error.name==="TypeError");
 console.log("Two-way wake interaction checks passed.");
 
+
+const transportedWake=createWakeField({diffusion:0,decay:0});
+transportedWake.deposit(100,100,30,50,14);
+transportedWake.step(.04,0,()=>({x:10,y:-5}));
+assert.ok(Math.abs(transportedWake.snapshot()[0].x-100.4)<1e-9,"ambient flow should transport wake centres");
+assert.ok(Math.abs(transportedWake.snapshot()[0].y-99.8)<1e-9,"ambient flow should transport wake centres in both axes");
+assert.throws(()=>transportedWake.step(.01,0,()=>({x:NaN,y:0})),error=>error.name==="TypeError");
+console.log("Wake transport and validation checks passed.");
