@@ -69,6 +69,7 @@ extra_javascript:
   - javascripts/cx.js
   - javascripts/cx-morphology.js
   - javascripts/locomotion-lab.js?v=20261215-2
+  - javascripts/vocalisation-lab.js?v=20261215-1
 
 plugins:
   - search
@@ -94,6 +95,7 @@ nav:
       - Research programmes: research/programmes.md
       - Computational demonstrations: research/demonstrations.md
       - CX Locomotion Laboratory: labs/locomotion/index.md
+      - CX Vocalisation Laboratory: labs/vocalisation/index.md
       - Grand challenges: research/grand-challenges.md
       - Research roadmap: roadmap/index.md
   - Methods:
