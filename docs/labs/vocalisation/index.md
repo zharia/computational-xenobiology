@@ -84,7 +84,7 @@
       <p class="cx-vocal-interpretation" id="cx-vocal-interpretation">Select an environment to inspect its effect on the call.</p>
       <details class="cx-vocal-model-notes">
         <summary>How this propagation model works</summary>
-        <p>The received signal is the sum of a direct path and a small set of delayed reflected paths. Each path has its own gain and one-pole low-pass filter. Its cutoff decreases with path length according to an environment-specific heuristic, making frequency loss depend on both distance and the selected world.</p>
+        <p>The received signal is the sum of a direct path and a small set of delayed reflected paths. Each path has its own gain and one-pole low-pass filter. Its cutoff decreases with path length according to an environment-specific heuristic, making frequency loss depend on both distance and the selected world. The boundary-reflectivity control scales reflected-path gains independently of the medium-absorption control, which scales the frequency-loss heuristic.</p>
         <p>Amplitude spreading follows a free-field 1/r relationship relative to a one-metre reference. The cavern and forest use discrete reflection paths; the open expanse has no added reflections. Travel time assumes air at approximately 20 °C (343 m/s).</p>
         <p><strong>Model boundary:</strong> these are deliberately simple, illustrative parameters—not measured absorption coefficients, calibrated sound-pressure levels, a geometrically solved room impulse response or a full acoustic wave simulation. The high-frequency figure is the received-to-emitted energy ratio above a 1.5 kHz high-pass boundary.</p>
       </details>
