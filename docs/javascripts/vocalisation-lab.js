@@ -453,9 +453,9 @@
       $("cx-lenia-"+key+"-value").textContent=key==="kernel"?value:
         key==="radius"?Number(value).toFixed(1):Number(value).toFixed(3);
     });
-    control.addEventListener("change",regenerate);
+    control.addEventListener("change",()=>regenerate());
   });
-  $("cx-lenia-seed").addEventListener("change",regenerate);
+  $("cx-lenia-seed").addEventListener("change",()=>regenerate());
   $("cx-lenia-new-seed").addEventListener("click",()=>{
     $("cx-lenia-seed").value=String(Math.floor(Math.random()*2147483646)+1);
     regenerate();
