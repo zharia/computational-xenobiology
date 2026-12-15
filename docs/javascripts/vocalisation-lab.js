@@ -40,7 +40,7 @@
     const worlds = {
       cavern: {
         speed:343, baseCutoff:19000, absorptionPerMetre:0.0012,
-        reflections:[[0.115,0.48],[0.238,0.31],[0.405,0.19],[0.63,0.105],[0.89,0.055]]
+        room:{width:120,height:30,source:{x:10,y:15},reflectionCoefficient:0.78}
       },
       forest: {
         speed:343, baseCutoff:7000, absorptionPerMetre:0.018,
@@ -54,12 +54,37 @@
     const world=worlds[env]||worlds.plain;
     const directDelay=Math.round((metres/world.speed)*sampleRate);
     const distanceGain=1/Math.max(1,metres);
-    const paths=[{delay:0,gain:1,extraMetres:0}].concat(
-      (reflectivityPercent>0?world.reflections:[]).map(([seconds,gain])=>({
-        delay:Math.floor(seconds*sampleRate),
-        gain,
-        extraMetres:seconds*world.speed
-      }))
+    let reflectedPaths=[];
+    if(env==="cavern"&&world.room){
+      // First-order image-source construction in a 2-D rectangular chamber.
+      // The receiver moves along the chamber centreline; all four wall images
+      // therefore have analytically determined path lengths.
+      const room=world.room, sx=room.source.x, sy=room.source.y;
+      const rx=sx+metres, ry=sy, W=room.width, H=room.height;
+      const images=[
+        {label:"West wall",surface:"west",x:-sx,y:sy},
+        {label:"East wall",surface:"east",x:2*W-sx,y:sy},
+        {label:"South wall",surface:"south",x:sx,y:-sy},
+        {label:"North wall",surface:"north",x:sx,y:2*H-sy}
+      ];
+      reflectedPaths=images.map(image=>{
+        const pathLength=Math.hypot(rx-image.x,ry-image.y);
+        return {
+          label:image.label,surface:image.surface,pathLength,
+          extraMetres:pathLength-metres,
+          delay:Math.round((pathLength-metres)/world.speed*sampleRate),
+          gain:room.reflectionCoefficient
+        };
+      });
+    } else if(reflectivityPercent>0&&world.reflections){
+      // Forest delays remain a clearly disclosed scattering approximation.
+      reflectedPaths=world.reflections.map(([seconds,gain],index)=>({
+        label:"Foliage scatter "+(index+1),delay:Math.floor(seconds*sampleRate),
+        gain,extraMetres:seconds*world.speed
+      }));
+    }
+    const paths=[{label:"Direct",delay:0,gain:1,extraMetres:0,pathLength:metres}].concat(
+      reflectivityPercent>0?reflectedPaths:[]
     );
     const tail=paths.reduce((maximum,path)=>Math.max(maximum,path.delay),0);
     const out=new Float32Array(input.length+directDelay+tail);
@@ -72,7 +97,7 @@
       inputHighEnergy+=sourceHigh*sourceHigh;
     }
     const states=paths.map(path=>{
-      const pathLength=metres+path.extraMetres;
+      const pathLength=path.pathLength??(metres+path.extraMetres);
       const cutoff=Math.max(350,Math.min(sampleRate*.45,
         world.baseCutoff*Math.exp(-world.absorptionPerMetre*pathLength*(absorptionPercent/100))));
       return {
@@ -118,7 +143,10 @@
     return {
       data:out,level,duration:out.length/sampleRate,high:highRatio,
       tail:tail/sampleRate,arrival:directDelay/sampleRate,
-      distanceGain,impulseResponse,impulseDuration:impulseLength/sampleRate,model:"air-one-pole-paths"
+      distanceGain,impulseResponse,impulseDuration:impulseLength/sampleRate,
+      paths:states.map(path=>({label:path.label,surface:path.surface||null,pathLength:path.pathLength??(metres+path.extraMetres),delay:path.delay,gain:path.gain})),
+      geometry:env==="cavern"?{type:"2d-rectangular-image-source",width:world.room.width,height:world.room.height,source:world.room.source,receiver:{x:world.room.source.x+metres,y:world.room.source.y}}:null,
+      model:env==="cavern"?"rectangular-image-source-first-order":"air-one-pole-paths"
     };
   }
   function spectrogram(data,ctx,canvas) {
@@ -183,6 +211,12 @@
     spectrogram(result.data,receivedCtx,receivedSpec);
     drawImpulseResponse(result.impulseResponse,$("cx-vocal-ir").getContext("2d"),$("cx-vocal-ir"));
     $("cx-vocal-received-label").textContent="After "+names[selected];
+    const paths=result.paths.filter(path=>path.surface);
+    $("cx-vocal-path-summary").textContent=paths.length
+      ?paths.map(path=>path.label+": "+path.pathLength.toFixed(1)+" m · +"+(path.delay/sampleRate*1000).toFixed(1)+" ms").join("  /  ")
+      :"No explicit reflecting-surface geometry in this environment model.";
+    root._cxAcousticPaths=result.paths;
+    root._cxAcousticGeometry=result.geometry;
     $("cx-vocal-level").textContent=(result.level<0?"":"+")+result.level.toFixed(1)+" dB";
     $("cx-vocal-duration").textContent=result.duration.toFixed(2)+" s";
     $("cx-vocal-received-time").textContent="0–"+result.duration.toFixed(2)+" s";
