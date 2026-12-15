@@ -280,3 +280,6 @@
 
 /* Vocalisation lab — model impulse-response instrument */
 .cx-vocal-ir-panel{display:grid;grid-template-columns:.75fr 1.25fr;gap:30px;align-items:center;margin:22px 0 15px;padding:22px 24px;background:#132d38;color:#e9efe7}.cx-vocal-ir-panel h3{font:italic 25px Georgia,serif;color:#e4ebe1;margin:9px 0}.cx-vocal-ir-panel p{font-size:10px;line-height:1.8;color:#afc2ba;margin:0;max-width:390px}.cx-vocal-ir-panel canvas{display:block;width:100%;height:auto;aspect-ratio:640/170;background:#10232d}@media(max-width:700px){.cx-vocal-ir-panel{grid-template-columns:1fr;gap:14px;padding:19px 16px}}
+
+/* Vocalisation laboratory — geometric path readout */
+.cx-vocal-path-summary{grid-column:1/-1;margin:12px 0 0;padding:12px 15px;border-left:2px solid #83cbd2;background:#10232d;color:#b7cbc4;font:11px/1.8 ui-monospace,SFMono-Regular,monospace;letter-spacing:.015em}.cx-vocal-ir-panel .cx-vocal-path-summary{max-width:100%}
