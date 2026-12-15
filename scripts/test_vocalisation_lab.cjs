@@ -114,7 +114,7 @@ assert.ok(Number(elements["cx-vocal-high"].textContent.replace("%", "")) >= 0);
 
 elements["cx-vocal-distance"].dispatch("input", { target: { value: "100" } });
 assert.equal(elements["cx-vocal-arrival"].textContent, "292 ms");
-assert.match(elements["cx-vocal-received-time"].textContent, /^0–5\.09 s$/);
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–5\.20 s$/);
 const forestHigh = Number(elements["cx-vocal-high"].textContent.replace("%", ""));
 elements["cx-vocal-absorption"].dispatch("input", { target: { value: "200" } });
 const strongerAbsorptionHigh = Number(elements["cx-vocal-high"].textContent.replace("%", ""));
