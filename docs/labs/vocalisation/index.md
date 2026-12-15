@@ -67,7 +67,7 @@
       <div class="cx-vocal-metrics" aria-live="polite">
         <div><span>Received energy</span><strong id="cx-vocal-level">—</strong><small>Integrated energy relative to source</small></div>
         <div><span>Signal duration</span><strong id="cx-vocal-duration">—</strong><small>Including travel time and reflections</small></div>
-        <div><span>High-frequency energy</span><strong id="cx-vocal-high">—</strong><small>High-pass energy ratio vs source</small></div>
+        <div><span>High-frequency energy</span><strong id="cx-vocal-high">—</strong><small>Energy above 1.5 kHz vs source</small></div>
         <div><span>Modelled echo tail</span><strong id="cx-vocal-tail">—</strong><small>Approximate delay span</small></div>
         <div><span>Travel time</span><strong id="cx-vocal-arrival">—</strong><small>Assumed sound speed: 343 m/s</small></div>
       </div>
