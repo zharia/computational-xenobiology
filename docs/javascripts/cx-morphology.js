@@ -110,8 +110,8 @@
       if(!Number.isFinite(dt)||dt<0||!Number.isFinite(time)||!flow||typeof flow!=="object")throw new TypeError("Invalid wake timestep.");
       const h=Math.min(dt,.04),retention=Math.exp(-decay*h);
       vortices=vortices.map(v=>{
-        const ambient=flow(v.x,v.y,time),next=advectFlowPoint(v.x,v.y,time,h,{...options.flow});
-        return {...v,x:next.x+ambient.x*h*.0,y:next.y+ambient.y*h*.0,
+        const first=flow(v.x,v.y,time),middle=flow(v.x+first.x*h*.5,v.y+first.y*h*.5,time+h*.5);
+        return {...v,x:v.x+middle.x*h,y:v.y+middle.y*h,
           radius:Math.sqrt(v.radius*v.radius+2*diffusion*h),circulation:v.circulation*retention,
           shear:v.shear*retention,age:v.age+h};
       }).filter(v=>v.age<8&&Math.abs(v.circulation)+Math.abs(v.shear)>.08&&v.x>-80&&v.x<limit.width+80&&v.y>-80&&v.y<limit.height+80);
