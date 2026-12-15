@@ -13,7 +13,7 @@ const ids = [
   "cx-vocal-scene-condition", "cx-vocal-world-title", "cx-vocal-world-copy",
   "cx-vocal-received-label", "cx-vocal-level", "cx-vocal-duration",
   "cx-vocal-high", "cx-vocal-tail", "cx-vocal-arrival",
-  "cx-vocal-interpretation", "cx-vocal-source-time", "cx-vocal-received-time"
+  "cx-vocal-interpretation", "cx-vocal-source-time", "cx-vocal-received-time", "cx-vocal-ir"
 ];
 
 function makeCanvasContext() {
@@ -66,9 +66,13 @@ vm.runInNewContext(fs.readFileSync("docs/javascripts/vocalisation-lab.js", "utf8
 });
 
 assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.call(root._cxReceived) === "[object Float32Array]");
+assert.ok(root._cxImpulseResponse instanceof Float32Array || Object.prototype.toString.call(root._cxImpulseResponse) === "[object Float32Array]");
 assert.match(elements["cx-vocal-arrival"].textContent, /^102 ms$/);
 assert.match(elements["cx-vocal-received-time"].textContent, /^0–3\.39 s$/);
 const cavern = root._cxReceived.slice();
+const cavernIR = root._cxImpulseResponse.slice();
+assert.ok(cavernIR.length >= 12000, "the model impulse response must include its delayed tail");
+assert.ok(cavernIR[0] > 0, "the direct path must appear at zero relative delay");
 assert.equal(elements["cx-vocal-tail"].textContent, "890 ms");
 elements["cx-vocal-reflectivity"].dispatch("input", { target: { value: "0" } });
 assert.equal(elements["cx-vocal-tail"].textContent, "Minimal", "zero reflectivity removes reflected paths");
@@ -79,6 +83,7 @@ assert.equal(elements["cx-vocal-tail"].textContent, "890 ms");
 worlds.find(button => button.dataset.cxWorld === "forest").dispatch("click");
 assert.equal(elements["cx-vocal-world-title"].textContent, "A world that softens the call.");
 assert.notDeepEqual(Array.from(root._cxReceived), Array.from(cavern), "environment changes must transform the received samples");
+assert.notDeepEqual(Array.from(root._cxImpulseResponse), Array.from(cavernIR), "environment changes must alter the model impulse response");
 assert.ok(Number(elements["cx-vocal-high"].textContent.replace("%", "")) >= 0);
 
 elements["cx-vocal-distance"].dispatch("input", { target: { value: "100" } });
