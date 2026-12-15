@@ -2,7 +2,7 @@
 id: CX-0009
 title: Establish multiscale life-history and mortality modelling
 type: research
-status: in_progress
+status: in-progress
 priority: high
 workstream: WS-LIF
 milestone: M-002
