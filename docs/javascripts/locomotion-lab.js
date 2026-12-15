@@ -17,7 +17,7 @@
     const W=720,H=280;
     const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
     const clocks={walk:0,squirmer:0,granular:0,glide:0,jet:0};
-    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0, waterParticles=[], waterSpawnAccumulator=0;
+    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0, waterParticles=[], waterSpawnAccumulator=0, glidePosition={x:355,y:126}, jetParticles=[], jetSpawnAccumulator=0, jetSpawnIndex=0, jetPreviousContraction=0;
     function resetSwarm(){swarmAccumulator=0;swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+Math.sin(i*12.9898)*9,y:72+Math.floor(i/9)*62+Math.cos(i*7.233)*10,a:(i%9)*.12+Math.PI/5+Math.sin(i*3.17)*.12,speed:26+(i%5)*2,agility:.78+(i%4)*.14,spacing:29+(i%3)*4,scale:.88+(i%4)*.08}));}
     resetSwarm();
     function ctx(id){return canvases[id].ctx;}
@@ -158,8 +158,16 @@
       text("granular","A HEAD-LED WAVE PARTS AND SHIFTS THE GRAINS");
       out("cx-granular-readout",a>.34?"A stronger travelling wave parts and drags the grains aside.":a<.12?"A gentle ripple makes a smaller passage.":"The grains shift sideways and along the creature as its wave passes.");
     }
-        function drawGlide(){
-      const c=ctx("glide"),t=clocks.glide,b=val("cx-glide-breeze"),flow=window.CXMorphology.sampleFlowField(355,126,t,{scale:310,strength:82,speed:.58,phase:1.1});
+        function drawGlide(dt=0){
+      const c=ctx("glide"),t=clocks.glide,b=val("cx-glide-breeze");
+      const step=Math.min(Math.max(dt,0),.04),field=window.CXMorphology.sampleFlowField(glidePosition.x,glidePosition.y,t,airFlow);
+      const wingPhase=t*1.05,leftBeat=Math.sin(wingPhase-.34),rightBeat=Math.sin(wingPhase+.22);
+      const lift=(Math.max(0,leftBeat)+Math.max(0,rightBeat))*.5*b;
+      glidePosition.x+=field.x*7*step;
+      glidePosition.y+=(field.y*7-lift*10)*step;
+      glidePosition.x=Math.max(190,Math.min(530,glidePosition.x));
+      glidePosition.y=Math.max(68,Math.min(174,glidePosition.y));
+      const x=glidePosition.x,y=glidePosition.y;
       base("glide","#dcebf0","#e9e5d6");
       c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
       const airFlow={scale:310,strength:82,speed:.58,phase:1.1};
@@ -167,8 +175,7 @@
         const pts=window.CXMorphology.traceStreamline(360,38+i*32,t,airFlow,8,90);
         if(pts.length>2)path("glide",pts,"rgba(77,130,157,.45)",2);
       }
-      const x=355+Math.sin(t*.38)*120+flow.x*1.6,y=126-Math.sin(t*.7)*18*b+flow.y*1.6;
-      const phase=t*1.05, leftBeat=Math.sin(phase-.34),rightBeat=Math.sin(phase+.22);
+      const phase=wingPhase;
       const leftTipY=y-7*b+leftBeat*12*b,rightTipY=y-7*b+rightBeat*12*b;
       const leftLift=22*b+Math.max(0,leftBeat)*8*b,rightLift=22*b+Math.max(0,rightBeat)*8*b;
       const leftTip=[x-157,leftTipY],rightTip=[x+157,rightTipY];
@@ -196,7 +203,7 @@
       text("glide","FLEXIBLE WINGS · MOVING AIR");
       out("cx-glide-readout",b>1.5?"The stronger breeze lifts the broad, flexible wings.":b<.5?"With little air moving, the wings settle into a quiet glide.":"The wing supports hold shape while each membrane flexes with the air.");
     }
-    function drawJet(){
+    function drawJet(dt=0){
       const c=ctx("jet"),t=clocks.jet,power=val("cx-jet-pulse");
       base("jet","#cfe7eb","#8bb8c5");
       const jetFlow={scale:250,strength:76,speed:.9,phase:.4};
@@ -222,6 +229,34 @@
       // Radial muscle bands make the bell's contraction legible.
       for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(i*7,-39);c.quadraticCurveTo(i*12,0,i*5,35);c.strokeStyle="rgba(255,255,255,.42)";c.lineWidth=1.2;c.stroke();}
       c.restore();
+      // Ejected water and refill bubbles persist as particles and are carried by the same water field.
+      const step=Math.min(Math.max(dt,0),.04),contractionDelta=contraction-jetPreviousContraction;
+      jetPreviousContraction=contraction;
+      jetSpawnAccumulator+=step;
+      while(jetSpawnAccumulator>=.035){
+        jetSpawnAccumulator-=.035;
+        if(contractionDelta>0.0005&&contraction>.18){
+          const spread=(Math.sin((jetSpawnIndex+1)*12.9898)*.5+.5)*2-1;
+          jetParticles.push({kind:"jet",x:x+spread*plumeWidth*.45,y:y+43,vx:spread*18,vy:65+contraction*125,age:0,size:1.1+(jetSpawnIndex%3)*.45});
+          jetSpawnIndex++;
+        }else if(contraction<.3&&contractionDelta<-.0005){
+          const side=(jetSpawnIndex%2?1:-1),offset=((jetSpawnIndex%5)-2)*7;
+          jetParticles.push({kind:"bubble",x:x+side*(22+Math.abs(offset)),y:y+48+Math.abs(offset),vx:-side*7,vy:-17,age:0,size:1.7+(jetSpawnIndex%2)*.45});
+          jetSpawnIndex++;
+        }
+      }
+      if(jetParticles.length>180)jetParticles=jetParticles.slice(-180);
+      jetParticles=jetParticles.map(p=>{
+        const moved=window.CXMorphology.advectFlowPoint(p.x,p.y,t,step,jetFlow);
+        return {...p,x:moved.x+p.vx*step,y:moved.y+(p.vy+(p.kind==="bubble"?-10:0))*step,age:p.age+step,
+          vx:p.vx*Math.exp(-step*1.8),vy:p.vy*Math.exp(-step*1.25)};
+      }).filter(p=>p.age<(p.kind==="bubble"?3.2:1.8)&&p.x>-12&&p.x<732&&p.y>-20&&p.y<300);
+      jetParticles.forEach(p=>{
+        const alpha=Math.max(0,1-p.age/(p.kind==="bubble"?3.2:1.8));
+        c.beginPath();c.arc(p.x,p.y,p.size*(.85+p.age*.12),0,Math.PI*2);
+        if(p.kind==="bubble"){c.strokeStyle="rgba(255,255,255,"+(alpha*.78)+")";c.lineWidth=1;c.stroke();}
+        else{c.fillStyle="rgba(255,255,255,"+(alpha*.68)+")";c.fill();}
+      });
       // A tapered water jet exits the bell opening; its length and width follow contraction.
       const plumeLength=24+contraction*100,plumeWidth=5+contraction*18;
       const plume=c.createLinearGradient(x,y+39,x+ambient.x*2.5,y+39+plumeLength);
@@ -237,17 +272,6 @@
       c.beginPath();plumeLeft.forEach(([px,py],i)=>i?c.lineTo(px,py):c.moveTo(px,py));
       for(let i=plumeRight.length-1;i>=0;i--)c.lineTo(plumeRight[i][0],plumeRight[i][1]);
       c.closePath();c.fillStyle=plume;c.fill();
-      for(let i=0;i<10;i++){
-        const fraction=i/10,spread=plumeWidth*(.25+fraction*1.5),yy=y+43+fraction*plumeLength;
-        const wobble=Math.sin(fraction*4+i*1.7)*3,current=window.CXMorphology.sampleFlowField(x+wobble,yy,t,{scale:250,strength:76,speed:.9,phase:.4});
-        c.beginPath();c.arc(x+wobble+current.x*3+(i%2?1:-1)*spread*.55,yy+current.y*2,1.2+(i%3)*.45,0,Math.PI*2);
-        c.fillStyle="rgba(255,255,255,"+(0.72-fraction*.55)+")";c.fill();
-      }
-      // During refill, small bubbles drift inward towards the opening.
-      if(contraction<.35)for(let i=0;i<5;i++){
-        const bx0=x+(i-2)*24,by0=y+50+((t*18+i*13)%42),current=window.CXMorphology.sampleFlowField(bx0,by0,t,{scale:250,strength:76,speed:.9,phase:.4}),bx=bx0+current.x*2.2,by=by0+current.y*2.2;
-        c.beginPath();c.arc(bx,by,2.2,0,Math.PI*2);c.strokeStyle="rgba(255,255,255,.72)";c.lineWidth=1;c.stroke();
-      }
       c.beginPath();c.arc(x+13,y-20,4,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
       c.beginPath();c.arc(x+14,y-21,1.2,0,Math.PI*2);c.fillStyle="#fff";c.fill();
       text("jet","CONTRACT · EXPEL · GLIDE",20,25,"#244c5d");
@@ -307,13 +331,13 @@
       text("swarm","DIFFERENT CREATURES · SHARED MOTION",20,25,"#dcebf0");
       out("cx-swarm-readout",follow>1.5?"The group turns as one flowing shape.":follow<.5?"The companions wander more independently.":"Nearby companions keep together while giving one another room.");
     }
-    function render(dt=0){drawWalk();drawSquirmer(dt);drawGranular(dt);drawGlide();drawJet();drawSwarm(dt);}
+    function render(dt=0){drawWalk();drawSquirmer(dt);drawGranular(dt);drawGlide(dt);drawJet(dt);drawSwarm(dt);}
     function labels(){out("cx-slip-stiffness-value",val("cx-slip-stiffness").toFixed(0));out("cx-squirmer-b1-value",val("cx-squirmer-b1").toFixed(1));out("cx-granular-amplitude-value",val("cx-granular-amplitude").toFixed(2));out("cx-glide-breeze-value",val("cx-glide-breeze").toFixed(1));out("cx-jet-pulse-value",val("cx-jet-pulse").toFixed(1));out("cx-swarm-follow-value",val("cx-swarm-follow").toFixed(1));render();}
     function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;Object.keys(clocks).forEach(key=>{clocks[key]+=dt;});render(dt);raf=requestAnimationFrame(frame);}
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
     root.querySelectorAll('input[type="range"]').forEach(el=>el.addEventListener("input",labels));
     root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause all":"Resume all";start();});
-    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;waterParticles=[];waterSpawnAccumulator=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
+    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;waterParticles=[];waterSpawnAccumulator=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;glidePosition={x:355,y:126};$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;jetParticles=[];jetSpawnAccumulator=0;jetSpawnIndex=0;jetPreviousContraction=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
     Object.entries(resets).forEach(([action,fn])=>root.querySelector('[data-cx-action="'+action+'"]')?.addEventListener("click",()=>{fn();labels();}));
     root.querySelector('[data-cx-action="slip-kick"]').addEventListener("click",()=>{kick+=Math.PI*.65;clocks.walk+=.12;render();});
     labels();root.querySelector('[data-cx-action="walk-toggle"]').textContent=running?"Pause all":"Resume all";start();
