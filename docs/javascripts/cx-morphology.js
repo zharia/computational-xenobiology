@@ -90,6 +90,48 @@
     const middle=sampleFlowField(x+first.x*dt*.5,y+first.y*dt*.5,time+dt*.5,options);
     return Object.freeze({x:x+middle.x*dt,y:y+middle.y*dt});
   }
+  // Lightweight two-way wake model: finite-core vortices are deposited by
+  // moving organisms, advected by the ambient field, diffused and dissipated.
+  // This is a visual interaction model, not a Navier-Stokes solver.
+  function createWakeField(options={}){
+    const maxVortices=options.maxVortices??96,diffusion=options.diffusion??34,decay=options.decay??.72;
+    if(!Number.isInteger(maxVortices)||maxVortices<1||!Number.isFinite(diffusion)||diffusion<0||!Number.isFinite(decay)||decay<0)
+      throw new TypeError("Invalid wake-field options.");
+    let vortices=[];
+    function deposit(x,y,vx,vy,radius=18){
+      if(![x,y,vx,vy,radius].every(Number.isFinite)||radius<=0)throw new TypeError("Invalid wake impulse.");
+      const circulation=Math.max(-180,Math.min(180,(vx+vy)*.5));
+      const shear=Math.max(-180,Math.min(180,(vy-vx)*.5));
+      if(Math.abs(circulation)+Math.abs(shear)<1e-5)return;
+      vortices.push({x,y,circulation,shear,radius,age:0});
+      if(vortices.length>maxVortices)vortices=vortices.slice(-maxVortices);
+    }
+    function step(dt,time,flow,limit={width:720,height:280}){
+      if(!Number.isFinite(dt)||dt<0||!Number.isFinite(time)||!flow||typeof flow!=="object")throw new TypeError("Invalid wake timestep.");
+      const h=Math.min(dt,.04),retention=Math.exp(-decay*h);
+      vortices=vortices.map(v=>{
+        const ambient=flow(v.x,v.y,time),next=advectFlowPoint(v.x,v.y,time,h,{...options.flow});
+        return {...v,x:next.x+ambient.x*h*.0,y:next.y+ambient.y*h*.0,
+          radius:Math.sqrt(v.radius*v.radius+2*diffusion*h),circulation:v.circulation*retention,
+          shear:v.shear*retention,age:v.age+h};
+      }).filter(v=>v.age<8&&Math.abs(v.circulation)+Math.abs(v.shear)>.08&&v.x>-80&&v.x<limit.width+80&&v.y>-80&&v.y<limit.height+80);
+    }
+    function sample(x,y){
+      if(!Number.isFinite(x)||!Number.isFinite(y))throw new TypeError("Wake sample coordinates must be finite.");
+      let u=0,v=0;
+      for(const p of vortices){
+        const dx=x-p.x,dy=y-p.y,r2=dx*dx+dy*dy+1,core=p.radius*p.radius;
+        const weight=(1-Math.exp(-r2/core))/(2*Math.PI*r2)*Math.exp(-r2/(core*7));
+        u+=(-dy*p.circulation+dx*p.shear)*weight;
+        v+=(dx*p.circulation+dy*p.shear)*weight;
+      }
+      const speed=Math.hypot(u,v),scale=speed>34?34/speed:1;
+      return Object.freeze({x:u*scale,y:v*scale});
+    }
+    function snapshot(){return Object.freeze(vortices.map(v=>Object.freeze({...v})));}
+    function clear(){vortices=[];}
+    return Object.freeze({deposit,step,sample,snapshot,clear});
+  }
   // Local grain response driven by the burrower's travelling body wave.
   // Returns displacement components in the supplied tangent/normal frame.
   function granularGrainResponse({distance,side,tangentX,tangentY,along,amplitude,time}){
@@ -107,5 +149,5 @@
       pressure,shear
     });
   }
-  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain,sampleFlowField,traceStreamline,advectFlowPoint,granularGrainResponse});
+  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain,sampleFlowField,traceStreamline,advectFlowPoint,createWakeField,granularGrainResponse});
 })();

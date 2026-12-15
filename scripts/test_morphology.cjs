@@ -85,3 +85,20 @@ assert.ok(Math.hypot(advected.x - 123, advected.y - 87) > 0, "flow should advect
 assert.ok(Number.isFinite(advected.x) && Number.isFinite(advected.y), "advected positions should remain finite");
 assert.throws(() => advect(0, 0, 0, -1, fieldArgs), error => error.name === "TypeError");
 console.log("Flow-advection checks passed.");
+
+const createWakeField = window.CXMorphology.createWakeField;
+const wake = createWakeField({maxVortices:4,diffusion:30,decay:1});
+wake.deposit(100,100,30,50,14);
+assert.equal(wake.snapshot().length,1,"wake deposition should persist a disturbance");
+const wakeNear = wake.sample(112,100);
+assert.ok(Math.hypot(wakeNear.x,wakeNear.y)>0,"a deposited wake should influence nearby flow");
+wake.step(.04,1,(x,y,time)=>flow(x,y,time,fieldArgs));
+const agedWake = wake.snapshot()[0];
+assert.ok(agedWake.age>0&&agedWake.radius>14,"wake should age and diffuse");
+assert.ok(Math.hypot(wake.sample(112,100).x,wake.sample(112,100).y)<Math.hypot(wakeNear.x,wakeNear.y),"wake influence should dissipate");
+for(let i=0;i<8;i++)wake.deposit(100+i,100,20,20,10);
+assert.ok(wake.snapshot().length<=4,"wake storage should remain bounded");
+wake.clear();
+assert.equal(wake.snapshot().length,0,"wake reset should clear all disturbances");
+assert.throws(()=>wake.deposit(0,0,1,1,0),error=>error.name==="TypeError");
+console.log("Two-way wake interaction checks passed.");

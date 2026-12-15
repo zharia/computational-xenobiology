@@ -17,7 +17,7 @@
     const W=720,H=280;
     const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
     const clocks={walk:0,squirmer:0,granular:0,glide:0,jet:0};
-    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0, waterParticles=[], waterSpawnAccumulator=0, glidePosition={x:355,y:126}, squirmerPosition={x:360,y:137}, jetPosition={x:380,y:137}, jetParticles=[], jetSpawnAccumulator=0, jetSpawnIndex=0, jetPreviousContraction=0;
+    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0, waterWake=window.CXMorphology.createWakeField(), airWake=window.CXMorphology.createWakeField(), wakeEmit={water:0,air:0}, waterParticles=[], waterSpawnAccumulator=0, glidePosition={x:355,y:126}, squirmerPosition={x:360,y:137}, jetPosition={x:380,y:137}, jetParticles=[], jetSpawnAccumulator=0, jetSpawnIndex=0, jetPreviousContraction=0;
     function resetSwarm(){swarmAccumulator=0;swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+Math.sin(i*12.9898)*9,y:72+Math.floor(i/9)*62+Math.cos(i*7.233)*10,a:(i%9)*.12+Math.PI/5+Math.sin(i*3.17)*.12,speed:26+(i%5)*2,agility:.78+(i%4)*.14,spacing:29+(i%3)*4,scale:.88+(i%4)*.08}));}
     resetSwarm();
     function ctx(id){return canvases[id].ctx;}
@@ -58,12 +58,13 @@
     }
         function drawSquirmer(dt=0){
       const c=ctx("squirmer"),t=clocks.squirmer,b=val("cx-squirmer-b1"),waterFlow={scale:250,strength:76,speed:.9,phase:.4},step=Math.min(Math.max(dt,0),.04),phase=t*2.1;
-      const current=window.CXMorphology.sampleFlowField(squirmerPosition.x,squirmerPosition.y,t,waterFlow);
+      const ambient=window.CXMorphology.sampleFlowField(squirmerPosition.x,squirmerPosition.y,t,waterFlow),wake=waterWake.sample(squirmerPosition.x,squirmerPosition.y),current={x:ambient.x+wake.x,y:ambient.y+wake.y};
       // A travelling body wave supplies a modest forward drive; the current independently carries the swimmer.
       squirmerPosition.x+=(current.x*7+b*3.2)*step;
       squirmerPosition.y+=(current.y*7+Math.sin(phase*.5)*b*.8)*step;
       squirmerPosition.x=Math.max(205,Math.min(515,squirmerPosition.x));
       squirmerPosition.y=Math.max(75,Math.min(205,squirmerPosition.y));
+      if(step>0){wakeEmit.water+=step;while(wakeEmit.water>=.11){wakeEmit.water-=.11;waterWake.deposit(squirmerPosition.x-38,squirmerPosition.y, b*18,Math.sin(phase)*b*12,15);}}
       const x=squirmerPosition.x,y=squirmerPosition.y;
       base("squirmer","#d8edf1","#a8cbd4");
       // Connected curves follow the local water-flow direction through the field.
@@ -167,13 +168,14 @@
         function drawGlide(dt=0){
       const c=ctx("glide"),t=clocks.glide,b=val("cx-glide-breeze");
       const airFlow={scale:310,strength:82,speed:.58,phase:1.1};
-      const step=Math.min(Math.max(dt,0),.04),field=window.CXMorphology.sampleFlowField(glidePosition.x,glidePosition.y,t,airFlow);
+      const step=Math.min(Math.max(dt,0),.04),ambient=window.CXMorphology.sampleFlowField(glidePosition.x,glidePosition.y,t,airFlow),wake=airWake.sample(glidePosition.x,glidePosition.y),field={x:ambient.x+wake.x,y:ambient.y+wake.y};
       const wingPhase=t*1.05,leftBeat=Math.sin(wingPhase-.34),rightBeat=Math.sin(wingPhase+.22);
       const lift=(Math.max(0,leftBeat)+Math.max(0,rightBeat))*.5*b;
       glidePosition.x+=field.x*7*step;
       glidePosition.y+=(field.y*7-lift*10)*step;
       glidePosition.x=Math.max(190,Math.min(530,glidePosition.x));
       glidePosition.y=Math.max(68,Math.min(174,glidePosition.y));
+      if(step>0){wakeEmit.air+=step;while(wakeEmit.air>=.12){wakeEmit.air-=.12;airWake.deposit(glidePosition.x,glidePosition.y+8,(rightBeat-leftBeat)*b*24,-lift*16,20);}}
       const x=glidePosition.x,y=glidePosition.y;
       base("glide","#dcebf0","#e9e5d6");
       c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
@@ -219,12 +221,13 @@
       }
       const phase=t*2.2,pulse=(Math.sin(phase)+1)/2;
       const contraction=Math.pow(pulse,1.7)*power;
-      const current=window.CXMorphology.sampleFlowField(jetPosition.x,jetPosition.y,t,jetFlow),step=Math.min(Math.max(dt,0),.04);
+      const ambient=window.CXMorphology.sampleFlowField(jetPosition.x,jetPosition.y,t,jetFlow),wake=waterWake.sample(jetPosition.x,jetPosition.y),current={x:ambient.x+wake.x,y:ambient.y+wake.y},step=Math.min(Math.max(dt,0),.04);
       // Downward water expulsion gives the swimmer an opposing upward drive.
       jetPosition.x+=(current.x*7+Math.sin(t*.35)*.7)*step;
       jetPosition.y+=(current.y*7-contraction*7*power)*step;
       jetPosition.x=Math.max(220,Math.min(530,jetPosition.x));
       jetPosition.y=Math.max(78,Math.min(194,jetPosition.y));
+      if(step>0&&contraction>.12)waterWake.deposit(jetPosition.x,jetPosition.y+42,Math.sin(phase)*contraction*28,contraction*52,12+contraction*12);
       const x=jetPosition.x,y=jetPosition.y,ambient=current;
       const width=1-.2*contraction,height=1-.16*contraction;
       // The bell is drawn as a real contracting silhouette, not merely a pulsing oval.
@@ -342,13 +345,28 @@
       text("swarm","DIFFERENT CREATURES · SHARED MOTION",20,25,"#dcebf0");
       out("cx-swarm-readout",follow>1.5?"The group turns as one flowing shape.":follow<.5?"The companions wander more independently.":"Nearby companions keep together while giving one another room.");
     }
-    function render(dt=0){drawWalk();drawSquirmer(dt);drawGranular(dt);drawGlide(dt);drawJet(dt);drawSwarm(dt);}
+    function drawWake(ctx,field,colour){
+      field.snapshot().forEach(v=>{
+        const alpha=Math.max(0,Math.min(.18,(Math.abs(v.circulation)+Math.abs(v.shear))*.00055))*(1-v.age/8);
+        ctx.beginPath();ctx.ellipse(v.x,v.y,v.radius*1.5,v.radius*.72,Math.atan2(v.shear,v.circulation),0,Math.PI*2);
+        ctx.strokeStyle=colour.replace("ALPHA",String(alpha));ctx.lineWidth=1.2;ctx.stroke();
+      });
+    }
+    function render(dt=0){
+      const step=Math.min(Math.max(dt,0),.04);
+      waterWake.step(step,clocks.squirmer,(x,y,time)=>window.CXMorphology.sampleFlowField(x,y,time,{scale:250,strength:76,speed:.9,phase:.4}));
+      airWake.step(step,clocks.glide,(x,y,time)=>window.CXMorphology.sampleFlowField(x,y,time,{scale:310,strength:82,speed:.58,phase:1.1}));
+      drawWalk();drawSquirmer(dt);drawGranular(dt);drawGlide(dt);drawJet(dt);drawSwarm(dt);
+      drawWake(ctx("squirmer"),waterWake,"rgba(255,255,255,ALPHA)");
+      drawWake(ctx("jet"),waterWake,"rgba(255,255,255,ALPHA)");
+      drawWake(ctx("glide"),airWake,"rgba(77,130,157,ALPHA)");
+    }
     function labels(){out("cx-slip-stiffness-value",val("cx-slip-stiffness").toFixed(0));out("cx-squirmer-b1-value",val("cx-squirmer-b1").toFixed(1));out("cx-granular-amplitude-value",val("cx-granular-amplitude").toFixed(2));out("cx-glide-breeze-value",val("cx-glide-breeze").toFixed(1));out("cx-jet-pulse-value",val("cx-jet-pulse").toFixed(1));out("cx-swarm-follow-value",val("cx-swarm-follow").toFixed(1));render();}
     function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;Object.keys(clocks).forEach(key=>{clocks[key]+=dt;});render(dt);raf=requestAnimationFrame(frame);}
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
     root.querySelectorAll('input[type="range"]').forEach(el=>el.addEventListener("input",labels));
     root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause all":"Resume all";start();});
-    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;squirmerPosition={x:360,y:137};waterParticles=[];waterSpawnAccumulator=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;glidePosition={x:355,y:126};$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;jetPosition={x:380,y:137};jetParticles=[];jetSpawnAccumulator=0;jetSpawnIndex=0;jetPreviousContraction=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
+    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;squirmerPosition={x:360,y:137};waterWake.clear();wakeEmit.water=0;waterParticles=[];waterSpawnAccumulator=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;glidePosition={x:355,y:126};airWake.clear();wakeEmit.air=0;$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;jetPosition={x:380,y:137};waterWake.clear();wakeEmit.water=0;jetParticles=[];jetSpawnAccumulator=0;jetSpawnIndex=0;jetPreviousContraction=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
     Object.entries(resets).forEach(([action,fn])=>root.querySelector('[data-cx-action="'+action+'"]')?.addEventListener("click",()=>{fn();labels();}));
     root.querySelector('[data-cx-action="slip-kick"]').addEventListener("click",()=>{kick+=Math.PI*.65;clocks.walk+=.12;render();});
     labels();root.querySelector('[data-cx-action="walk-toggle"]').textContent=running?"Pause all":"Resume all";start();
