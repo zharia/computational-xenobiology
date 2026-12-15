@@ -104,6 +104,7 @@ nav:
       - Computational model specification: methods/computational-model-specification.md
       - Model validation: methods/validation.md
       - Reproducibility: methods/reproducibility.md
+      - Adaptive control, learning and feedback: methods/adaptive-control-learning-feedback.md
       - Protocols: protocols/index.md
   - Library:
       - Foundational literature:
@@ -119,7 +120,9 @@ nav:
               - Cybernetics and environmental organisation: library/reviews/cybernetics-environmental-organisation.md
               - Non-equilibrium thermodynamics and organisation: library/reviews/non-equilibrium-thermodynamics-and-organisation.md
       - Publications: publications/index.md
-      - Software: software/index.md
+      - Software:
+          - software/index.md
+          - CerebRL: software/cerebrl.md
       - Data: data/index.md
       - Reference:
           - reference/index.md
