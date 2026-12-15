@@ -180,7 +180,7 @@
       for(let i=0;i<8;i++){const x=(i*110+t*25)%820-50,f=window.CXMorphology.sampleFlowField(x,45,t,{scale:250,strength:76,speed:.9,phase:.4});path("jet",[[x,30],[x+f.x*2.4+12,45+f.y*2.4],[x+f.x*4.8,60+f.y*4.8]],"rgba(255,255,255,.55)",2);}
       const phase=t*2.2,pulse=(Math.sin(phase)+1)/2;
       const contraction=Math.pow(pulse,1.7)*power;
-      const x=380+Math.sin(t*.35)*35,y=137-Math.sin(phase)*7*power;
+      const baseX=380+Math.sin(t*.35)*35,baseY=137-Math.sin(phase)*7*power,ambient=window.CXMorphology.sampleFlowField(baseX,baseY,t,{scale:250,strength:76,speed:.9,phase:.4}),x=baseX+ambient.x*1.5,y=baseY+ambient.y*1.5;
       const width=1-.2*contraction,height=1-.16*contraction;
       // The bell is drawn as a real contracting silhouette, not merely a pulsing oval.
       c.save();c.translate(x,y);c.scale(width,height);
@@ -198,22 +198,28 @@
       c.restore();
       // A tapered water jet exits the bell opening; its length and width follow contraction.
       const plumeLength=24+contraction*100,plumeWidth=5+contraction*18;
-      const plume=c.createLinearGradient(x,y+39,x,y+39+plumeLength);
+      const plume=c.createLinearGradient(x,y+39,x+ambient.x*2.5,y+39+plumeLength);
       plume.addColorStop(0,"rgba(255,255,255,.72)");plume.addColorStop(1,"rgba(255,255,255,0)");
-      c.beginPath();c.moveTo(x-plumeWidth,y+38);
-      c.quadraticCurveTo(x-plumeWidth*.8,y+39+plumeLength*.55,x-plumeWidth*.15,y+39+plumeLength);
-      c.lineTo(x+plumeWidth*.15,y+39+plumeLength);
-      c.quadraticCurveTo(x+plumeWidth*.8,y+39+plumeLength*.55,x+plumeWidth,y+38);
+      const plumeLeft=[],plumeRight=[];
+      for(let i=0;i<=12;i++){
+        const fraction=i/12,yy=y+39+fraction*plumeLength;
+        const current=window.CXMorphology.sampleFlowField(x,yy,t,{scale:250,strength:76,speed:.9,phase:.4});
+        const centreX=x+current.x*3.2*fraction,centreY=yy+current.y*2.2*fraction;
+        const halfWidth=plumeWidth*(1-.82*fraction);
+        plumeLeft.push([centreX-halfWidth,centreY]);plumeRight.push([centreX+halfWidth,centreY]);
+      }
+      c.beginPath();plumeLeft.forEach(([px,py],i)=>i?c.lineTo(px,py):c.moveTo(px,py));
+      for(let i=plumeRight.length-1;i>=0;i--)c.lineTo(plumeRight[i][0],plumeRight[i][1]);
       c.closePath();c.fillStyle=plume;c.fill();
       for(let i=0;i<10;i++){
-        const t=(i/10),spread=plumeWidth*(.25+t*1.5),yy=y+43+t*plumeLength;
-        const wobble=Math.sin(t*4+i*1.7)*3;
-        c.beginPath();c.arc(x+wobble+(i%2?1:-1)*spread*.55,yy,1.2+(i%3)*.45,0,Math.PI*2);
-        c.fillStyle="rgba(255,255,255,"+(0.72-t*.55)+")";c.fill();
+        const fraction=i/10,spread=plumeWidth*(.25+fraction*1.5),yy=y+43+fraction*plumeLength;
+        const wobble=Math.sin(fraction*4+i*1.7)*3,current=window.CXMorphology.sampleFlowField(x+wobble,yy,t,{scale:250,strength:76,speed:.9,phase:.4});
+        c.beginPath();c.arc(x+wobble+current.x*3+(i%2?1:-1)*spread*.55,yy+current.y*2,1.2+(i%3)*.45,0,Math.PI*2);
+        c.fillStyle="rgba(255,255,255,"+(0.72-fraction*.55)+")";c.fill();
       }
       // During refill, small bubbles drift inward towards the opening.
       if(contraction<.35)for(let i=0;i<5;i++){
-        const bx=x+(i-2)*24,by=y+50+((t*18+i*13)%42);
+        const bx0=x+(i-2)*24,by0=y+50+((t*18+i*13)%42),current=window.CXMorphology.sampleFlowField(bx0,by0,t,{scale:250,strength:76,speed:.9,phase:.4}),bx=bx0+current.x*2.2,by=by0+current.y*2.2;
         c.beginPath();c.arc(bx,by,2.2,0,Math.PI*2);c.strokeStyle="rgba(255,255,255,.72)";c.lineWidth=1;c.stroke();
       }
       c.beginPath();c.arc(x+13,y-20,4,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
