@@ -277,43 +277,6 @@
     $("cx-lenia-seed-value").textContent=String(p.seed);$("cx-lenia-kernel-value").textContent=p.kernelProfile;$("cx-lenia-radius-value").textContent=p.kernelRadius.toFixed(1);$("cx-lenia-centre-value").textContent=p.growthCentre.toFixed(3);$("cx-lenia-width-value").textContent=p.growthWidth.toFixed(3);$("cx-lenia-step-value").textContent=p.timeStep.toFixed(3);
     $("cx-vocal-pulse-rate-value").textContent=p.pulseRate+" events/s";$("cx-vocal-irregularity-value").textContent=Math.round(p.irregularity*100)+"%";$("cx-vocal-event-count-value").textContent=String(p.eventCount);
   }
-  function drawVocalIdentity(f0) {
-    // Transcribe the actual parameter set used to synthesise this call.
-    const p=sourceProfile;
-    const canvas=$("cx-vocal-identity-canvas"),ctx=canvas.getContext("2d");
-    const w=canvas.width,h=canvas.height;
-    ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
-    ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";
-    ctx.fillText("LENIA FIELD HARMONIC PROJECTION · CALL "+p.call,18,19);
-    const amplitudes=p.field.harmonics.map(a=>a.reduce((sum,v)=>sum+v,0)/a.length),max=Math.max(...amplitudes);
-    const plotTop=42,plotBottom=158,barWidth=68,gap=46,start=56;
-    for(let i=0;i<amplitudes.length;i++){
-      const x=start+i*(barWidth+gap),barHeight=amplitudes[i]/max*(plotBottom-plotTop);
-      ctx.fillStyle=i===0?"#d59b7b":"#83cbd2";
-      ctx.fillRect(x,plotBottom-barHeight,barWidth,barHeight);
-      ctx.fillStyle="#e2ebe2";ctx.font="12px system-ui";
-      ctx.fillText("H"+(i+1),x+barWidth/2-8,plotBottom+18);
-      ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";
-      ctx.fillText(Math.round(f0*(i+1))+" Hz",x+barWidth/2-22,plotBottom+34);
-    }
-    ctx.strokeStyle="#ffffff25";ctx.beginPath();ctx.moveTo(30,plotBottom);ctx.lineTo(w-20,plotBottom);ctx.stroke();
-    ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";
-    ctx.fillText("Harmonics are integer multiples of the nominal fundamental",18,h-8);
-    drawLeniaField(p.field);
-    const relative=amplitudes.map(value=>(value/max).toFixed(3)).join(", ");
-    $("cx-vocal-notation").textContent="CALL#"+p.call+"{MODEL:LENIA-INSPIRED; F0:"+f0+"Hz; FIELD:28×28; KERNEL:"+p.kernelRadius.toFixed(2)+"; GROWTH:"+p.growthCentre.toFixed(3)+"±"+p.growthWidth.toFixed(3)+"; GROOVE:"+p.groove.toUpperCase()+"; BPM:"+p.tempo+"; SWING:"+Math.round(p.swing*100)+"%; RHYME:"+Math.round(p.rhyme*100)+"%; HARM:[1×,2×,3×,4×]; AMP:["+relative+"]}";
-    $("cx-vocal-identity-summary").textContent="Call "+p.call+" · seed "+p.seed+". The "+p.kernelProfile+" kernel and growth rule evolve a 28×28 field. Its spatial movement and activity generate the melodic motif and timbral motion; the groove engine adds a "+p.tempo+" BPM "+p.groove+" beat, with "+Math.round(p.swing*100)+"% swing and "+Math.round(p.rhyme*100)+"% motif repetition. This is an exploratory musical sonification, not a validated model of biological vocal tissue or decoded language.";
-    $("cx-lenia-seed-value").textContent=String(p.seed);
-    $("cx-lenia-kernel-value").textContent=p.kernelProfile;
-    $("cx-lenia-radius-value").textContent=p.kernelRadius.toFixed(1);
-    $("cx-lenia-centre-value").textContent=p.growthCentre.toFixed(3);
-    $("cx-lenia-width-value").textContent=p.growthWidth.toFixed(3);
-    $("cx-lenia-step-value").textContent=p.timeStep.toFixed(3);
-    $("cx-groove-tempo-value").textContent=p.tempo+" BPM";
-    $("cx-groove-swing-value").textContent=Math.round(p.swing*100)+"%";
-    $("cx-groove-rhyme-value").textContent=Math.round(p.rhyme*100)+"%";
-    $("cx-groove-density-value").textContent=Math.round(p.beatDensity*100)+"%";
-  }
   function renderSignals() {
     if(!source)return;
     const result=processEnvironment(source,selected,distance,reflectivity,absorption);
