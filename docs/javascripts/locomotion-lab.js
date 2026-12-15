@@ -227,7 +227,7 @@
       jetPosition.y+=(current.y*7-contraction*7*power)*step;
       jetPosition.x=Math.max(220,Math.min(530,jetPosition.x));
       jetPosition.y=Math.max(78,Math.min(194,jetPosition.y));
-      if(step>0&&contraction>.12)jetWake.deposit(jetPosition.x,jetPosition.y+42,Math.sin(phase)*contraction*28,contraction*52,12+contraction*12);
+      if(step>0){wakeEmit.jet+=step;while(wakeEmit.jet>=.11){wakeEmit.jet-=.11;if(contraction>.12)jetWake.deposit(jetPosition.x,jetPosition.y+42,Math.sin(phase)*contraction*28,contraction*52,12+contraction*12);}}
       const x=jetPosition.x,y=jetPosition.y,ambient=current;
       const width=1-.2*contraction,height=1-.16*contraction;
       // The bell is drawn as a real contracting silhouette, not merely a pulsing oval.
