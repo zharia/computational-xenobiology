@@ -432,7 +432,7 @@
   function regenerate(newSeed=false){if(newSeed)$("cx-lenia-seed").value=String(Math.floor(Math.random()*2147483646)+1);frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);root._cxSource=source;root._cxSourceProfile=sourceProfile;drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");drawVocalIdentity(frequency);renderSignals();$("cx-vocal-status").textContent="Generated call "+sourceProfile.call+". A new Lenia-inspired field has evolved into this source; its activity and spatial distribution shape the audible contour and timbre. This same call is retained while you compare environments.";}
   root.querySelectorAll("[data-cx-world]").forEach(b=>b.addEventListener("click",()=>setEnvironment(b.dataset.cxWorld)));
   $("cx-vocal-frequency").addEventListener("input",e=>{$("cx-vocal-frequency-value").textContent=e.target.value+" Hz";frequency=Number(e.target.value);});
-  $("cx-vocal-frequency").addEventListener("change",regenerate);
+  $("cx-vocal-frequency").addEventListener("change",()=>regenerate());
   $("cx-vocal-distance").addEventListener("input",e=>{$("cx-vocal-distance-value").textContent=e.target.value+" m";distance=Number(e.target.value);renderSignals();});
   $("cx-vocal-reflectivity").addEventListener("input",e=>{
     reflectivity=Number(e.target.value);
