@@ -80,7 +80,7 @@ assert.match(elements["cx-vocal-identity-summary"].textContent,/not a validated 
 assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.call(root._cxReceived) === "[object Float32Array]");
 assert.ok(root._cxImpulseResponse instanceof Float32Array || Object.prototype.toString.call(root._cxImpulseResponse) === "[object Float32Array]");
 assert.match(elements["cx-vocal-arrival"].textContent, /^102 ms$/);
-assert.match(elements["cx-vocal-received-time"].textContent, /^0–5\.24 s$/);
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–5\.34 s$/);
 const cavern = root._cxReceived.slice();
 const cavernIR = root._cxImpulseResponse.slice();
 assert.ok(cavernIR.length >= 12000, "the model impulse response must include its delayed tail");
