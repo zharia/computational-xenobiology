@@ -6,6 +6,19 @@ Catalogue each project's purpose, research questions supported, maturity, mainta
 
 ## Related research software
 
-These projects are maintained independently of CX. They are catalogued because their methods or implementations may inform CX research; inclusion does not imply endorsement, integration, or validation.
+CX draws on a wider scientific software ecosystem rather than presuming that one simulator can represent every scale or process. The projects below are independently maintained and are included as research references: their methods, architecture and limitations can inform CX investigations.
+
+<div class="cx-software-index-feature">
+  <div><span>ILLUSTRATED COLLECTION / 001</span><h2>Research software atlas</h2><p>Explore twelve projects spanning planetary climate, multicellular organisation, agent-based systems, molecular simulation and numerical methods. Each entry introduces the scientific problem, the project's distinctive contribution and its relevance to CX.</p><a href="related-research-software/">Enter the research software gallery ↗</a></div>
+  <div class="cx-software-index-mark" aria-hidden="true"><i></i><b></b><em></em></div>
+</div>
+
+### Existing CX-related project
 
 - [CerebRL](cerebrl.md) — biologically inspired reinforcement learning, predictive action refinement and cerebellar feedback. Research prototype; MIT-licensed. [Source repository](https://github.com/zharia/CerebRL).
+
+### How inclusion should be interpreted
+
+These projects are maintained independently of CX. Inclusion does not imply endorsement, integration, or validation. Software maturity and scientific validity are separate questions: a mature implementation can encode assumptions that are inappropriate for a particular research question.
+
+For each project, inspect its governing models, numerical methods, parameter provenance, verification and validation evidence, uncertainty treatment, maintenance status and licence before reuse.
