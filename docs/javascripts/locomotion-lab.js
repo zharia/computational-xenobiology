@@ -17,7 +17,7 @@
     const W=720,H=280;
     const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
     const clocks={walk:0,squirmer:0,granular:0,glide:0,jet:0};
-    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0;
+    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0, waterParticles=[], waterSpawnAccumulator=0;
     function resetSwarm(){swarmAccumulator=0;swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+Math.sin(i*12.9898)*9,y:72+Math.floor(i/9)*62+Math.cos(i*7.233)*10,a:(i%9)*.12+Math.PI/5+Math.sin(i*3.17)*.12,speed:26+(i%5)*2,agility:.78+(i%4)*.14,spacing:29+(i%3)*4,scale:.88+(i%4)*.08}));}
     resetSwarm();
     function ctx(id){return canvases[id].ctx;}
@@ -56,7 +56,7 @@
       text("walk","BEND · PUSH · SPRING");
       out("cx-walk-readout",bounce>.55?"Look at that leap!":bounce>.25?"Its knees bend and the legs spring back.":"Gathering energy for the next hop.");
     }
-        function drawSquirmer(){
+        function drawSquirmer(dt=0){
       const c=ctx("squirmer"),t=clocks.squirmer,b=val("cx-squirmer-b1"),flow=window.CXMorphology.sampleFlowField(360,137,t,{scale:250,strength:76,speed:.9,phase:.4}),x=360+Math.sin(t*.3)*22+flow.x*1.4,y=137+flow.y*1.4,phase=t*2.1;
       base("squirmer","#d8edf1","#a8cbd4");
       // Connected curves follow the local water-flow direction through the field.
@@ -77,8 +77,22 @@
         const flutter=Math.sin(phase*2+t*9)*b*5;
         path("squirmer",[[px,py],[px-5,py+flutter]],"rgba(194,139,112,.85)",1.5);
       }
-      // Wake trails drift aft from the body.
-      for(let i=0;i<7;i++){const yy=y+(i-3)*10,offset=(t*28+i*19)%95;path("squirmer",[[x-48-offset,yy+Math.sin(phase+offset*.05+i)*3],[x-62-offset,yy+Math.sin(phase+offset*.05+i+0.5)*5]],"rgba(255,255,255,.7)",1.3);}
+      // Suspended tracers persist and follow time-dependent water currents.
+      waterSpawnAccumulator+=Math.min(Math.max(dt,0),.04);
+      while(waterSpawnAccumulator>=.09){
+        waterParticles.push({x:x-43,y:y+(Math.sin(clocks.squirmer*2.1+waterParticles.length)*19),age:0,size:1.1+(waterParticles.length%3)*.45});
+        waterSpawnAccumulator-=.09;
+      }
+      waterParticles=waterParticles.map(p=>{
+        const next=window.CXMorphology.advectFlowPoint(p.x,p.y,t,Math.min(Math.max(dt,0),.04),waterFlow);
+        return{x:next.x,y:next.y,age:p.age+Math.min(Math.max(dt,0),.04),size:p.size};
+      }).filter(p=>p.age<2.8&&p.x>-8&&p.x<728&&p.y>-8&&p.y<288);
+      waterParticles.forEach(p=>{
+        const alpha=Math.max(0,1-p.age/2.8);
+        c.beginPath();c.arc(p.x,p.y,p.size*(.8+p.age*.16),0,Math.PI*2);
+        c.fillStyle="rgba(255,255,255,"+(alpha*.62)+")";c.fill();
+      });
+
       c.beginPath();c.arc(x+28,y-8,3.6,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
       c.beginPath();c.arc(x+29,y-9,1,0,Math.PI*2);c.fillStyle="#fff";c.fill();
       text("squirmer","A FLEXIBLE BODY SENDS WAVES THROUGH WATER",20,25,"#244c5d");
@@ -293,7 +307,7 @@
       text("swarm","DIFFERENT CREATURES · SHARED MOTION",20,25,"#dcebf0");
       out("cx-swarm-readout",follow>1.5?"The group turns as one flowing shape.":follow<.5?"The companions wander more independently.":"Nearby companions keep together while giving one another room.");
     }
-    function render(dt=0){drawWalk();drawSquirmer();drawGranular(dt);drawGlide();drawJet();drawSwarm(dt);}
+    function render(dt=0){drawWalk();drawSquirmer(dt);drawGranular(dt);drawGlide();drawJet();drawSwarm(dt);}
     function labels(){out("cx-slip-stiffness-value",val("cx-slip-stiffness").toFixed(0));out("cx-squirmer-b1-value",val("cx-squirmer-b1").toFixed(1));out("cx-granular-amplitude-value",val("cx-granular-amplitude").toFixed(2));out("cx-glide-breeze-value",val("cx-glide-breeze").toFixed(1));out("cx-jet-pulse-value",val("cx-jet-pulse").toFixed(1));out("cx-swarm-follow-value",val("cx-swarm-follow").toFixed(1));render();}
     function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;Object.keys(clocks).forEach(key=>{clocks[key]+=dt;});render(dt);raf=requestAnimationFrame(frame);}
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
