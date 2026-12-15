@@ -53,6 +53,8 @@ jobs:
           node --check docs/javascripts/vocalisation-lab.js
       - name: Test morphology solver
         run: node scripts/test_morphology.cjs
+      - name: Test vocalisation laboratory
+        run: node scripts/test_vocalisation_lab.cjs
       - name: Validate repository-native work records
         run: python scripts/validate_project.py
       - name: Validate scientific schemas and templates
