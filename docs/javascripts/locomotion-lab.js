@@ -160,6 +160,7 @@
     }
         function drawGlide(dt=0){
       const c=ctx("glide"),t=clocks.glide,b=val("cx-glide-breeze");
+      const airFlow={scale:310,strength:82,speed:.58,phase:1.1};
       const step=Math.min(Math.max(dt,0),.04),field=window.CXMorphology.sampleFlowField(glidePosition.x,glidePosition.y,t,airFlow);
       const wingPhase=t*1.05,leftBeat=Math.sin(wingPhase-.34),rightBeat=Math.sin(wingPhase+.22);
       const lift=(Math.max(0,leftBeat)+Math.max(0,rightBeat))*.5*b;
@@ -170,7 +171,6 @@
       const x=glidePosition.x,y=glidePosition.y;
       base("glide","#dcebf0","#e9e5d6");
       c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
-      const airFlow={scale:310,strength:82,speed:.58,phase:1.1};
       for(let i=0;i<7;i++){
         const pts=window.CXMorphology.traceStreamline(360,38+i*32,t,airFlow,8,90);
         if(pts.length>2)path("glide",pts,"rgba(77,130,157,.45)",2);
@@ -230,6 +230,7 @@
       for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(i*7,-39);c.quadraticCurveTo(i*12,0,i*5,35);c.strokeStyle="rgba(255,255,255,.42)";c.lineWidth=1.2;c.stroke();}
       c.restore();
       // Ejected water and refill bubbles persist as particles and are carried by the same water field.
+      const plumeLength=24+contraction*100,plumeWidth=5+contraction*18;
       const step=Math.min(Math.max(dt,0),.04),contractionDelta=contraction-jetPreviousContraction;
       jetPreviousContraction=contraction;
       jetSpawnAccumulator+=step;
@@ -258,7 +259,6 @@
         else{c.fillStyle="rgba(255,255,255,"+(alpha*.68)+")";c.fill();}
       });
       // A tapered water jet exits the bell opening; its length and width follow contraction.
-      const plumeLength=24+contraction*100,plumeWidth=5+contraction*18;
       const plume=c.createLinearGradient(x,y+39,x+ambient.x*2.5,y+39+plumeLength);
       plume.addColorStop(0,"rgba(255,255,255,.72)");plume.addColorStop(1,"rgba(255,255,255,0)");
       const plumeLeft=[],plumeRight=[];
