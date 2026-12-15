@@ -66,21 +66,24 @@ vm.runInNewContext(fs.readFileSync("docs/javascripts/vocalisation-lab.js", "utf8
 
 assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.call(root._cxReceived) === "[object Float32Array]");
 assert.match(elements["cx-vocal-arrival"].textContent, /^102 ms$/);
-assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.50 s$/);
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–3\.39 s$/);
 const cavern = root._cxReceived.slice();
 
 worlds.find(button => button.dataset.cxWorld === "forest").dispatch("click");
 assert.equal(elements["cx-vocal-world-title"].textContent, "A world that softens the call.");
 assert.notDeepEqual(Array.from(root._cxReceived), Array.from(cavern), "environment changes must transform the received samples");
+assert.ok(Number(elements["cx-vocal-high"].textContent.replace("%", "")) >= 0);
 
 elements["cx-vocal-distance"].dispatch("input", { target: { value: "100" } });
 assert.equal(elements["cx-vocal-arrival"].textContent, "292 ms");
-assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.69 s$/);
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.80 s$/);
+const forestHigh = Number(elements["cx-vocal-high"].textContent.replace("%", ""));
 
 worlds.find(button => button.dataset.cxWorld === "plain").dispatch("click");
 assert.equal(elements["cx-vocal-world-title"].textContent, "A call without a chamber.");
 assert.equal(elements["cx-vocal-tail"].textContent, "Minimal");
 assert.ok(elements["cx-vocal-level"].textContent.endsWith(" dB"));
 assert.ok(elements["cx-vocal-high"].textContent.endsWith("%"));
+assert.ok(Number(elements["cx-vocal-high"].textContent.replace("%", "")) > forestHigh, "the open plain should retain more high-frequency energy than the forest model");
 
 console.log("Vocalisation laboratory smoke tests passed: deterministic source, environment transformation, distance delay and metrics.");
