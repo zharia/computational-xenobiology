@@ -43,7 +43,7 @@
         reflections:[[0.115,0.48],[0.238,0.31],[0.405,0.19],[0.63,0.105],[0.89,0.055]]
       },
       forest: {
-        speed:343, baseCutoff:14500, absorptionPerMetre:0.018,
+        speed:343, baseCutoff:7000, absorptionPerMetre:0.018,
         reflections:[[0.027,0.10],[0.061,0.065],[0.104,0.035]]
       },
       plain: {
