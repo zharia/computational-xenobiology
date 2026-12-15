@@ -228,7 +228,7 @@
       jetPosition.x=Math.max(220,Math.min(530,jetPosition.x));
       jetPosition.y=Math.max(78,Math.min(194,jetPosition.y));
       if(step>0){wakeEmit.jet+=step;while(wakeEmit.jet>=.11){wakeEmit.jet-=.11;if(contraction>.12)jetWake.deposit(jetPosition.x,jetPosition.y+42,Math.sin(phase)*contraction*28,contraction*52,12+contraction*12);}}
-      const x=jetPosition.x,y=jetPosition.y,ambient=current;
+      const x=jetPosition.x,y=jetPosition.y,ambientCurrent=current;
       const width=1-.2*contraction,height=1-.16*contraction;
       // The bell is drawn as a real contracting silhouette, not merely a pulsing oval.
       c.save();c.translate(x,y);c.scale(width,height);
@@ -273,7 +273,7 @@
         else{c.fillStyle="rgba(255,255,255,"+(alpha*.68)+")";c.fill();}
       });
       // A tapered water jet exits the bell opening; its length and width follow contraction.
-      const plume=c.createLinearGradient(x,y+39,x+ambient.x*2.5,y+39+plumeLength);
+      const plume=c.createLinearGradient(x,y+39,x+ambientCurrent.x*2.5,y+39+plumeLength);
       plume.addColorStop(0,"rgba(255,255,255,.72)");plume.addColorStop(1,"rgba(255,255,255,0)");
       const plumeLeft=[],plumeRight=[];
       for(let i=0;i<=12;i++){
