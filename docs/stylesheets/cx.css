@@ -235,3 +235,10 @@
 .cx-card-wavesongs .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#59483f,#172c35)}
 .cx-card-maad .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#284e58,#102833)}
 .cx-card-opensoundscape .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#354d5b,#122733)}
+
+/* Animal hearing, detection and communication research gallery */
+.cx-card-animalsounds .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#55483d,#172b35)}
+.cx-card-avex .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#31575a,#142b35)}
+.cx-card-naturelm .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#4b4055,#172b35)}
+.cx-card-birdnet .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#31534e,#142b35)}
+.cx-card-deepsqueak .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#5a4643,#172b35)}
