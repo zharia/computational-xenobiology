@@ -65,9 +65,9 @@
         <article class="cx-vocal-signal-card received"><div class="cx-vocal-signal-title"><span>02 / RECEIVER</span><strong id="cx-vocal-received-label">After the cavern</strong></div><canvas id="cx-vocal-received-spec" width="640" height="210" role="img" aria-label="Spectrogram of the vocalisation after environmental propagation"></canvas><div class="cx-vocal-signal-foot"><span>TIME →</span><span>FREQUENCY ↑</span></div></article>
       </div>
       <div class="cx-vocal-metrics" aria-live="polite">
-        <div><span>Received level</span><strong id="cx-vocal-level">—</strong><small>Relative signal level</small></div>
+        <div><span>Received energy</span><strong id="cx-vocal-level">—</strong><small>Integrated energy relative to source</small></div>
         <div><span>Signal duration</span><strong id="cx-vocal-duration">—</strong><small>Including modelled reflections</small></div>
-        <div><span>High-frequency energy</span><strong id="cx-vocal-high">—</strong><small>Relative to emitted signal</small></div>
+        <div><span>High-frequency energy</span><strong id="cx-vocal-high">—</strong><small>High-pass energy ratio vs source</small></div>
         <div><span>Modelled echo tail</span><strong id="cx-vocal-tail">—</strong><small>Approximate delay span</small></div>
       </div>
       <p class="cx-vocal-interpretation" id="cx-vocal-interpretation">Select an environment to inspect its effect on the call.</p>
