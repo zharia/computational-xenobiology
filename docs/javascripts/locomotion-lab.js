@@ -313,7 +313,7 @@
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
     root.querySelectorAll('input[type="range"]').forEach(el=>el.addEventListener("input",labels));
     root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause all":"Resume all";start();});
-    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
+    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;waterParticles=[];waterSpawnAccumulator=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
     Object.entries(resets).forEach(([action,fn])=>root.querySelector('[data-cx-action="'+action+'"]')?.addEventListener("click",()=>{fn();labels();}));
     root.querySelector('[data-cx-action="slip-kick"]').addEventListener("click",()=>{kick+=Math.PI*.65;clocks.walk+=.12;render();});
     labels();root.querySelector('[data-cx-action="walk-toggle"]').textContent=running?"Pause all":"Resume all";start();
