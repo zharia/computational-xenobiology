@@ -25,7 +25,6 @@
       const c=ctx(id),g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bottom);
       c.clearRect(0,0,W,H);c.fillStyle=g;c.fillRect(0,0,W,H);
       // Quiet background: no decorative grid or vector overlays.
-
     }
     function path(id,pts,color,width=2){const c=ctx(id);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=color;c.lineWidth=width;c.lineCap="round";c.lineJoin="round";c.stroke();}
     function text(id,s,x=22,y=25,color=C.ink){const c=ctx(id);c.fillStyle=color;c.font="600 11px system-ui";c.fillText(s,x,y);}
@@ -37,8 +36,145 @@
       const bounce=Math.abs(Math.sin(p))*(.42+stiffness/900),flight=Math.max(0,Math.sin(p)),x=350+Math.sin(t*.45)*100,y=204-bounce*112;
       const compression=1-flight*.22,stretch=1+flight*.18;
       c.fillStyle="rgba(70,90,83,.13)";c.beginPath();c.ellipse(x,224,38-bounce*20,6,0,0,Math.PI*2);c.fill();
+      for(let i=0;i<7;i++){c.fillStyle="#b6c7c0";c.beginPath();c.ellipse(80+i*100,218,24,5,0,0,Math.PI*2);c.fill();}
+      // Articulated limbs: hip, knee and ankle joints flex through the stride.
+      const swing=Math.sin(p)*17, kneeLift=flight*12;
+      const limbs=[{hip:[x-12,y+15],knee:[x-24+swing*.4,y+39-kneeLift],foot:[x-30+swing,222]},{hip:[x+12,y+15],knee:[x+25-swing*.4,y+39-kneeLift],foot:[x+30-swing,222]}];
+      limbs.forEach((l,i)=>{
+        path("walk",[l.hip,l.knee,l.foot],C.copper,7);
+        c.beginPath();c.arc(l.knee[0],l.knee[1],5,0,Math.PI*2);c.fillStyle="#e4b89e";c.fill();c.strokeStyle="#8b5f50";c.lineWidth=1;c.stroke();
+        path("walk",[[l.foot[0]-3,l.foot[1]],[l.foot[0]+10,l.foot[1]]],C.ink,3);
+      });
+      c.save();c.translate(x,y);c.scale(1/compression,compression*stretch);
+      c.beginPath();c.ellipse(0,0,25,29,Math.sin(p)*.12,0,Math.PI*2);c.fillStyle=C.blue;c.fill();c.strokeStyle=C.ink;c.lineWidth=2;c.stroke();
+      c.restore();
+      c.beginPath();c.arc(x+4,y-34,13,0,Math.PI*2);c.fillStyle="#e1b99f";c.fill();c.strokeStyle=C.ink;c.lineWidth=1.5;c.stroke();
+      c.beginPath();c.arc(x+9,y-36,2.3,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      c.beginPath();c.arc(x,y+32,9,0,Math.PI*2);c.strokeStyle=C.copper;c.lineWidth=2;c.stroke();
+      text("walk","BEND · PUSH · SPRING");
+      out("cx-walk-readout",bounce>.55?"Look at that leap!":bounce>.25?"Its knees bend and the legs spring back.":"Gathering energy for the next hop.");
+    }
+        function drawSquirmer(dt=0){
+      const c=ctx("squirmer"),t=clocks.squirmer,b=val("cx-squirmer-b1"),waterFlow={scale:250,strength:76,speed:.9,phase:.4},step=Math.min(Math.max(dt,0),.04),phase=t*2.1;
+      const ambient=window.CXMorphology.sampleFlowField(squirmerPosition.x,squirmerPosition.y,t,waterFlow),wake=squirmerWake.sample(squirmerPosition.x,squirmerPosition.y),current={x:ambient.x+wake.x,y:ambient.y+wake.y};
+      // A travelling body wave supplies a modest forward drive; the current independently carries the swimmer.
+      squirmerPosition.x+=(current.x*7+b*3.2)*step;
+      squirmerPosition.y+=(current.y*7+Math.sin(phase*.5)*b*.8)*step;
+      squirmerPosition.x=Math.max(205,Math.min(515,squirmerPosition.x));
+      squirmerPosition.y=Math.max(75,Math.min(205,squirmerPosition.y));
+      if(step>0){wakeEmit.squirmer+=step;while(wakeEmit.squirmer>=.11){wakeEmit.squirmer-=.11;squirmerWake.deposit(squirmerPosition.x-38,squirmerPosition.y, b*18,Math.sin(phase)*b*12,15);}}
+      const x=squirmerPosition.x,y=squirmerPosition.y;
+      base("squirmer","#d8edf1","#a8cbd4");
+      // Water flow remains active in the model; abstract streamlines are hidden.
+      // A tapered, deforming body with paired membranes: an unmistakably different silhouette.
+      const flex=Math.sin(phase)*b;
+      window.CXMorphology.membrane(c,x-8,y-10,x-61,y-48-flex*8,phase,10*b,"rgba(194,139,112,.72)",.9);
+      window.CXMorphology.membrane(c,x-8,y+10,x-61,y+48+flex*8,phase+Math.PI,10*b,"rgba(194,139,112,.72)",.9);
+      const g=c.createRadialGradient(x+10,y-10,3,x,y,60);g.addColorStop(0,"#fff");g.addColorStop(1,"#78aabd");
+      window.CXMorphology.radialBody(c,x,y,51,29,phase,.12*b,g,"#416c80");
+      // Fine cilia ripple along the rear half of the body.
+      for(let i=0;i<15;i++){
+        const t=i/14,px=x-16-t*37,py=y+Math.sin(t*Math.PI*2-phase)*3*b;
+        const flutter=Math.sin(phase*2+t*9)*b*5;
+        path("squirmer",[[px,py],[px-5,py+flutter]],"rgba(194,139,112,.85)",1.5);
+      }
+      // Suspended tracers persist and follow time-dependent water currents.
+      waterSpawnAccumulator+=Math.min(Math.max(dt,0),.04);
+      while(waterSpawnAccumulator>=.09){
+        waterParticles.push({x:x-43,y:y+(Math.sin(clocks.squirmer*2.1+waterParticles.length)*19),age:0,size:1.1+(waterParticles.length%3)*.45});
+        waterSpawnAccumulator-=.09;
+      }
+      waterParticles=waterParticles.map(p=>{
+        const next=window.CXMorphology.advectFlowPoint(p.x,p.y,t,Math.min(Math.max(dt,0),.04),waterFlow);
+        return{x:next.x,y:next.y,age:p.age+Math.min(Math.max(dt,0),.04),size:p.size};
+      }).filter(p=>p.age<2.8&&p.x>-8&&p.x<728&&p.y>-8&&p.y<288);
+      waterParticles.forEach(p=>{
+        const alpha=Math.max(0,1-p.age/2.8);
+        c.beginPath();c.arc(p.x,p.y,p.size*(.8+p.age*.16),0,Math.PI*2);
+        c.fillStyle="rgba(255,255,255,"+(alpha*.62)+")";c.fill();
+      });
+
+      c.beginPath();c.arc(x+28,y-8,3.6,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      c.beginPath();c.arc(x+29,y-9,1,0,Math.PI*2);c.fillStyle="#fff";c.fill();
+      text("squirmer","A FLEXIBLE BODY SENDS WAVES THROUGH WATER",20,25,"#244c5d");
+      out("cx-squirmer-readout",b>1.45?"Its little membranes flutter as waves travel down its body.":b<.55?"A quiet swimmer drifts on a gentle ripple.":"A travelling body wave and flexible fins help it move.");
+    }
+    function drawGranular(dt=0){
+      const c=ctx("granular"),t=clocks.granular,a=val("cx-granular-amplitude");base("granular","#e8dfd0","#c8b89f");
+      const targets=[];
+      // A travelling wave begins at the head and passes down the body towards the tail.
+      // The tapered envelope keeps the leading end readable while the mid-body supplies thrust.
+      for(let i=0;i<=48;i++){
+        const along=i/48,baseX=75+along*645;
+        const phase=along*Math.PI*2*1.35-t*2.6;
+        const envelope=.22+.78*Math.pow(Math.sin(Math.PI*along),.7);
+        const lateral=Math.sin(phase)*a*112*envelope;
+        const longitudinal=Math.cos(phase)*a*5*envelope;
+        targets.push([baseX+longitudinal,140+lateral]);
+      }
+      if(!granularChain)granularChain=window.CXMorphology.createSoftChain(targets,{follow:34,compliance:0.00002,iterations:5,substeps:2});
+      const particles=granularChain.step(targets,dt);
+      const pts=particles.map(p=>[p.x,p.y]);
+      // Grains have persistent positions. Each one is displaced away from the
+      // nearest point on the body rather than merely oscillating with the wave.
+      if(!granularParticles)granularParticles=Array.from({length:9*25},(_,i)=>{
+        const row=Math.floor(i/25),col=i%25,x=12+col*30+(row%2)*14,y=12+row*30;
+        return{x,y,baseX:x,baseY:y,radius:2+(col*7+row*3)%4};
+      });
+      const response=1-Math.exp(-12*Math.min(Math.max(dt,0),.04));
+      granularParticles.forEach(grain=>{
+        let bestDistance=Infinity,bestX=0,bestY=0,tangentX=1,tangentY=0,bestIndex=0,bestT=0;
+        for(let i=0;i<pts.length-1;i++){
+          const p=pts[i],q=pts[i+1],dx=q[0]-p[0],dy=q[1]-p[1],length2=dx*dx+dy*dy||1;
+          const t=Math.max(0,Math.min(1,((grain.baseX-p[0])*dx+(grain.baseY-p[1])*dy)/length2));
+          const nearX=p[0]+dx*t,nearY=p[1]+dy*t,ex=grain.baseX-nearX,ey=grain.baseY-nearY,distance2=ex*ex+ey*ey;
+          if(distance2<bestDistance){bestDistance=distance2;bestX=nearX;bestY=nearY;bestIndex=i;bestT=t;const length=Math.sqrt(length2);tangentX=dx/length;tangentY=dy/length;}
+        }
+        const offsetX=grain.baseX-bestX,offsetY=grain.baseY-bestY;
+        const signed= tangentX*offsetY-tangentY*offsetX;
+        const side=signed<0?-1:1,distance=Math.sqrt(bestDistance);
+        // The shared response model couples normal pressure and tangential
+        // grain shear to the local travelling-wave phase.
+        const displacement=window.CXMorphology.granularGrainResponse({
+          distance,side,tangentX,tangentY,along:(bestIndex+bestT)/48,amplitude:a,time:t
+        });
+        const targetX=grain.baseX+displacement.x;
+        const targetY=grain.baseY+displacement.y;
+        grain.x+=(targetX-grain.x)*response;
+        grain.y+=(targetY-grain.y)*response;
+        c.beginPath();c.arc(grain.x,grain.y,grain.radius,0,Math.PI*2);
+        c.fillStyle=distance<48?"#8f765f":"#b9a78d";c.fill();
+        c.beginPath();c.arc(grain.x-grain.radius*.28,grain.y-grain.radius*.32,Math.max(.7,grain.radius*.2),0,Math.PI*2);
+        c.fillStyle="rgba(255,245,225,.38)";c.fill();
+      });
+      window.CXMorphology.segmentedBody(c,pts,15,C.copper,"#f0c7a9");
+      // Give the leading end a small, unmistakable head so the wave has a direction.
+      const head=pts[0],next=pts[2],heading=Math.atan2(next[1]-head[1],next[0]-head[0]);
+      c.save();c.translate(head[0],head[1]);c.rotate(heading);
+      c.beginPath();c.ellipse(2,0,14,10,0,0,Math.PI*2);c.fillStyle="#dba98c";c.fill();c.strokeStyle="#875f50";c.lineWidth=1.5;c.stroke();
+      c.beginPath();c.arc(7,-3,2.1,0,Math.PI*2);c.fillStyle=C.ink;c.fill();
+      c.beginPath();c.arc(7.6,-3.6,.7,0,Math.PI*2);c.fillStyle="#fff";c.fill();
+      c.restore();
+      path("granular",pts.map(([x,y])=>[x,y-2]),"#e6b89d",2);
+      text("granular","A HEAD-LED WAVE PARTS AND SHIFTS THE GRAINS");
+      out("cx-granular-readout",a>.34?"A stronger travelling wave parts and drags the grains aside.":a<.12?"A gentle ripple makes a smaller passage.":"The grains shift sideways and along the creature as its wave passes.");
+    }
+        function drawGlide(dt=0){
+      const c=ctx("glide"),t=clocks.glide,b=val("cx-glide-breeze");
+      const airFlow={scale:310,strength:82,speed:.58,phase:1.1};
+      const step=Math.min(Math.max(dt,0),.04),ambient=window.CXMorphology.sampleFlowField(glidePosition.x,glidePosition.y,t,airFlow),wake=airWake.sample(glidePosition.x,glidePosition.y),field={x:ambient.x+wake.x,y:ambient.y+wake.y};
+      const wingPhase=t*1.05,leftBeat=Math.sin(wingPhase-.34),rightBeat=Math.sin(wingPhase+.22);
+      const lift=(Math.max(0,leftBeat)+Math.max(0,rightBeat))*.5*b;
+      glidePosition.x+=field.x*7*step;
+      glidePosition.y+=(field.y*7-lift*10)*step;
+      glidePosition.x=Math.max(190,Math.min(530,glidePosition.x));
+      glidePosition.y=Math.max(68,Math.min(174,glidePosition.y));
+      if(step>0){wakeEmit.air+=step;while(wakeEmit.air>=.12){wakeEmit.air-=.12;airWake.deposit(glidePosition.x,glidePosition.y+8,(rightBeat-leftBeat)*b*24,-lift*16,20);}}
+      const x=glidePosition.x,y=glidePosition.y;
+      base("glide","#dcebf0","#e9e5d6");
+      c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
       // Air currents affect the glider without abstract flow-line overlays.
-      
+      const phase=wingPhase;
       const leftTipY=y-7*b+leftBeat*12*b,rightTipY=y-7*b+rightBeat*12*b;
       const leftLift=22*b+Math.max(0,leftBeat)*8*b,rightLift=22*b+Math.max(0,rightBeat)*8*b;
       const leftTip=[x-157,leftTipY],rightTip=[x+157,rightTipY];
@@ -71,7 +207,7 @@
       base("jet","#cfe7eb","#8bb8c5");
       const jetFlow={scale:250,strength:76,speed:.9,phase:.4};
       // Water currents affect propulsion without abstract flow-line overlays.
-      pulse=(Math.sin(phase)+1)/2;
+      const phase=t*2.2,pulse=(Math.sin(phase)+1)/2;
       const contraction=Math.pow(pulse,1.7)*power;
       const ambient=window.CXMorphology.sampleFlowField(jetPosition.x,jetPosition.y,t,jetFlow),wake=jetWake.sample(jetPosition.x,jetPosition.y),current={x:ambient.x+wake.x,y:ambient.y+wake.y},step=Math.min(Math.max(dt,0),.04);
       // Downward water expulsion gives the swimmer an opposing upward drive.
@@ -197,14 +333,16 @@
       text("swarm","DIFFERENT CREATURES · SHARED MOTION",20,25,"#dcebf0");
       out("cx-swarm-readout",follow>1.5?"The group turns as one flowing shape.":follow<.5?"The companions wander more independently.":"Nearby companions keep together while giving one another room.");
     }
-
+    function render(dt=0){
       const step=Math.min(Math.max(dt,0),.04);
       squirmerWake.step(step,clocks.squirmer,(x,y,time)=>window.CXMorphology.sampleFlowField(x,y,time,{scale:250,strength:76,speed:.9,phase:.4}));
       jetWake.step(step,clocks.jet,(x,y,time)=>window.CXMorphology.sampleFlowField(x,y,time,{scale:250,strength:76,speed:.9,phase:.4}));
       airWake.step(step,clocks.glide,(x,y,time)=>window.CXMorphology.sampleFlowField(x,y,time,{scale:310,strength:82,speed:.58,phase:1.1}));
       drawWalk();drawSquirmer(dt);drawGranular(dt);drawGlide(dt);drawJet(dt);drawSwarm(dt);
-      // Wake fields remain coupled to motion; their abstract contour lines are hidden.
-
+      // Wake fields remain coupled to motion; abstract contour lines are hidden.
+      // Wake fields remain coupled to motion; abstract contour lines are hidden.
+      // Wake fields remain coupled to motion; abstract contour lines are hidden.
+    }
     function labels(){out("cx-slip-stiffness-value",val("cx-slip-stiffness").toFixed(0));out("cx-squirmer-b1-value",val("cx-squirmer-b1").toFixed(1));out("cx-granular-amplitude-value",val("cx-granular-amplitude").toFixed(2));out("cx-glide-breeze-value",val("cx-glide-breeze").toFixed(1));out("cx-jet-pulse-value",val("cx-jet-pulse").toFixed(1));out("cx-swarm-follow-value",val("cx-swarm-follow").toFixed(1));render();}
     function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;Object.keys(clocks).forEach(key=>{clocks[key]+=dt;});render(dt);raf=requestAnimationFrame(frame);}
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
