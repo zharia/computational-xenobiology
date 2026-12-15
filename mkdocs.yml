@@ -63,6 +63,7 @@ markdown_extensions:
 
 extra_css:
   - stylesheets/cx.css
+  - stylesheets/life-history.css
 extra_javascript:
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js
@@ -70,6 +71,7 @@ extra_javascript:
   - javascripts/cx-morphology.js
   - javascripts/locomotion-lab.js?v=20261215-2
   - javascripts/vocalisation-lab.js?v=20261215-1
+  - javascripts/life-history-lab.js?v=20261215-1
 
 plugins:
   - search
@@ -90,12 +92,14 @@ nav:
           - Biological information: theory/biological-information.md
           - Thermodynamics: theory/thermodynamics.md
           - Evolutionary dynamics: theory/evolutionary-dynamics.md
+          - Life history and mortality: theory/life-history-and-mortality.md
   - Research:
       - research/index.md
       - Research programmes: research/programmes.md
       - Computational demonstrations: research/demonstrations.md
       - CX Locomotion Laboratory: labs/locomotion/index.md
       - CX Vocalisation Laboratory: labs/vocalisation/index.md
+      - CX Life-history Laboratory: labs/life-history/index.md
       - Grand challenges: research/grand-challenges.md
       - Research roadmap: roadmap/index.md
   - Methods:
