@@ -52,29 +52,80 @@
     }
     return data;
   }
-  function makeLeniaSource(f0) {
+  function makeLeniaSource(f0, options={}) {
     // Lenia-inspired 2-D continuous cellular automaton; a generative analogy,
     // not a validated model of biological vocal tissue.
-    const p={call:++callNumber,model:"lenia",seed:Math.floor(Math.random()*0x7fffffff),kernelRadius:between(2.5,3.7),growthCentre:between(0.13,0.22),growthWidth:between(0.045,0.085),timeStep:0.12,pitchRange:between(2.5,7.5),air:between(0.006,0.025)};
-    const size=28,cells=size*size,frames=288,radius=Math.ceil(p.kernelRadius);let state=new Float32Array(cells),next=new Float32Array(cells),seed=p.seed>>>0;
+    const p={
+      call:++callNumber,model:"lenia",
+      seed:Math.abs(Math.trunc(Number(options.seed)||1))%2147483647,
+      kernelProfile:options.kernelProfile||"ring",
+      kernelRadius:clamp(Number(options.kernelRadius)||3.2,2,6),
+      growthCentre:clamp(Number(options.growthCentre)||0.18,0.05,0.35),
+      growthWidth:clamp(Number(options.growthWidth)||0.065,0.02,0.15),
+      timeStep:clamp(Number(options.timeStep)||0.12,0.02,0.2),
+      pitchRange:5.5,air:0.014
+    };
+    const size=28,cells=size*size,frames=288,radius=Math.ceil(p.kernelRadius);
+    let state=new Float32Array(cells),next=new Float32Array(cells),seed=p.seed>>>0;
     const random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
     const blobs=Array.from({length:3+Math.floor(random()*3)},()=>({x:random()*size,y:random()*size,r:2.2+random()*3.2,strength:0.48+random()*0.42}));
-    for(let y=0;y<size;y++)for(let x=0;x<size;x++){let v=0;for(const b of blobs){const dx=Math.min(Math.abs(x-b.x),size-Math.abs(x-b.x)),dy=Math.min(Math.abs(y-b.y),size-Math.abs(y-b.y));v=Math.max(v,b.strength*Math.exp(-(dx*dx+dy*dy)/(2*b.r*b.r)));}state[y*size+x]=v;}
-    const kernel=[];for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){const r=Math.hypot(dx,dy)/p.kernelRadius;if(r<=1)kernel.push({dx,dy,weight:Math.exp(-Math.pow((r-0.55)/0.19,2))});}
-    const norm=kernel.reduce((a,k)=>a+k.weight,0);kernel.forEach(k=>k.weight/=norm);
-    const history=new Float32Array(frames*cells),activity=new Float32Array(frames),centroid=new Float32Array(frames),harmonics=Array.from({length:4},()=>new Float32Array(frames));
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      let v=0;
+      for(const b of blobs){
+        const dx=Math.min(Math.abs(x-b.x),size-Math.abs(x-b.x)),dy=Math.min(Math.abs(y-b.y),size-Math.abs(y-b.y));
+        v=Math.max(v,b.strength*Math.exp(-(dx*dx+dy*dy)/(2*b.r*b.r)));
+      }
+      state[y*size+x]=v;
+    }
+    const kernel=[];
+    for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+      const r=Math.hypot(dx,dy)/p.kernelRadius;
+      if(r>1)continue;
+      let weight;
+      if(p.kernelProfile==="gaussian")weight=Math.exp(-(r*r)/(2*0.34*0.34));
+      else if(p.kernelProfile==="disk")weight=1;
+      else weight=Math.exp(-Math.pow((r-0.55)/0.19,2));
+      kernel.push({dx,dy,weight});
+    }
+    const norm=kernel.reduce((a,k)=>a+k.weight,0);
+    kernel.forEach(k=>k.weight/=norm);
+    const history=new Float32Array(frames*cells),activity=new Float32Array(frames),centroid=new Float32Array(frames),varianceSeries=new Float32Array(frames),harmonics=Array.from({length:4},()=>new Float32Array(frames));
     for(let f=0;f<frames;f++){
-      for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=y*size+x;let perception=0;for(const k of kernel)perception+=state[((y+k.dy+size)%size)*size+(x+k.dx+size)%size]*k.weight;const z=(perception-p.growthCentre)/p.growthWidth;next[i]=Math.max(0,Math.min(1,state[i]+p.timeStep*(2*Math.exp(-z*z)-1)));}
-      const swap=state;state=next;next=swap;history.set(state,f*cells);let mean=0,mx=0,energy=0;const sector=[0,0,0,0];
-      for(let y=0;y<size;y++)for(let x=0;x<size;x++){const v=state[y*size+x];mean+=v;energy+=v*v;mx+=x*v;sector[Math.min(3,Math.floor(4*x/size))]+=v;}
-      mean/=cells;activity[f]=mean;centroid[f]=mean>1e-5?mx/(mean*cells)/size:0.5;const variance=Math.sqrt(Math.max(0,energy/cells-mean*mean));
+      for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+        const i=y*size+x;let perception=0;
+        for(const k of kernel)perception+=state[((y+k.dy+size)%size)*size+(x+k.dx+size)%size]*k.weight;
+        const z=(perception-p.growthCentre)/p.growthWidth;
+        next[i]=Math.max(0,Math.min(1,state[i]+p.timeStep*(2*Math.exp(-z*z)-1)));
+      }
+      const swap=state;state=next;next=swap;history.set(state,f*cells);
+      let mean=0,mx=0,energy=0;const sector=[0,0,0,0];
+      for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+        const v=state[y*size+x];mean+=v;energy+=v*v;mx+=x*v;
+        sector[Math.min(3,Math.floor(4*x/size))]+=v;
+      }
+      mean/=cells;activity[f]=mean;centroid[f]=mean>1e-5?mx/(mean*cells)/size:0.5;
+      const variance=Math.sqrt(Math.max(0,energy/cells-mean*mean));varianceSeries[f]=variance;
       for(let h=0;h<4;h++)harmonics[h][f]=0.12+0.88*Math.min(1,sector[h]/(size*size/4)*2.4+variance*1.8);
     }
     const data=new Float32Array(count);
-    for(let i=0;i<count;i++){const t=i/sampleRate,fi=Math.min(frames-1,t/duration*(frames-1)),a=Math.floor(fi),b=Math.min(frames-1,a+1),q=fi-a,at=v=>v[a]*(1-q)+v[b]*q,pulse=at(activity),position=at(centroid),env=Math.min(1,t/0.045)*Math.min(1,(duration-t)/0.32),phase=2*Math.PI*f0*t*Math.pow(2,((position-0.5)*p.pitchRange)/12);let tone=0;for(let h=0;h<4;h++)tone+=at(harmonics[h])*Math.sin((h+1)*phase+h*0.2);data[i]=0.68*env*(0.38+Math.min(0.62,pulse*2.2))*(tone+p.air*Math.sin(2*Math.PI*(1450+position*900)*t));}
-    p.field={size,frames,history,activity,centroid,harmonics,kernelCount:kernel.length};sourceProfile=p;return data;
+    for(let i=0;i<count;i++){
+      const t=i/sampleRate,fi=Math.min(frames-1,t/duration*(frames-1)),a=Math.floor(fi),b=Math.min(frames-1,a+1),q=fi-a;
+      const at=v=>v[a]*(1-q)+v[b]*q,pulse=at(activity),position=at(centroid),roughness=at(varianceSeries);
+      const env=Math.min(1,t/0.045)*Math.min(1,(duration-t)/0.32);
+      const phase=2*Math.PI*f0*t*Math.pow(2,((position-0.5)*p.pitchRange)/12);
+      let tone=0;for(let h=0;h<4;h++)tone+=at(harmonics[h])*Math.sin((h+1)*phase+h*0.2);
+      const air=p.air*(0.45+roughness)*Math.sin(2*Math.PI*(1450+position*900)*t);
+      data[i]=0.68*env*(0.22+Math.min(0.78,pulse*2.8))*(tone+air);
+    }
+    p.field={size,frames,history,activity,centroid,variance:varianceSeries,harmonics,kernelCount:kernel.length};
+    sourceProfile=p;return data;
   }
-  function makeSource(f0){return makeLeniaSource(f0);}
+  function readLeniaControls(){
+    return {seed:Number($("cx-lenia-seed").value),kernelProfile:$("cx-lenia-kernel").value,
+      kernelRadius:Number($("cx-lenia-radius").value),growthCentre:Number($("cx-lenia-centre").value),
+      growthWidth:Number($("cx-lenia-width").value),timeStep:Number($("cx-lenia-step").value)};
+  }
+  function makeSource(f0){return makeLeniaSource(f0,readLeniaControls());}
   function processEnvironment(input, env, metres, reflectivityPercent, absorptionPercent) {
     // Interactive propagation approximation for air near 20 °C. Distance
     // attenuation uses free-field pressure spreading (1/r, relative to 1 m).
@@ -279,7 +330,13 @@
     drawLeniaField(p.field);
     const relative=amplitudes.map(value=>(value/max).toFixed(3)).join(", ");
     $("cx-vocal-notation").textContent="CALL#"+p.call+"{MODEL:LENIA-INSPIRED; F0:"+f0+"Hz; FIELD:28×28; KERNEL:"+p.kernelRadius.toFixed(2)+"; GROWTH:"+p.growthCentre.toFixed(3)+"±"+p.growthWidth.toFixed(3)+"; HARM:[1×,2×,3×,4×]; AMP:["+relative+"]}";
-    $("cx-vocal-identity-summary").textContent="Call "+p.call+" is driven by a 28×28 continuous field. A ring-shaped neighbourhood kernel and nonlinear growth rule evolve the field; changing activity and spatial distribution modulate pitch contour, amplitude and harmonic balance. Kernel radius "+p.kernelRadius.toFixed(2)+", growth centre "+p.growthCentre.toFixed(3)+" and width "+p.growthWidth.toFixed(3)+". This is a Lenia-inspired generative source, not a validated model of biological vocal tissue or decoded language.";
+    $("cx-vocal-identity-summary").textContent="Call "+p.call+" · seed "+p.seed+". The "+p.kernelProfile+" kernel (radius "+p.kernelRadius.toFixed(2)+") and growth rule (centre "+p.growthCentre.toFixed(3)+", width "+p.growthWidth.toFixed(3)+", time step "+p.timeStep.toFixed(3)+") evolve a 28×28 field. Mean activity shapes amplitude; the field centroid bends pitch; spatial-sector activity and variance shape harmonic balance and roughness. This is an exploratory Lenia-inspired sound mapping, not a validated model of biological vocal tissue or decoded language.";
+    $("cx-lenia-seed-value").textContent=String(p.seed);
+    $("cx-lenia-kernel-value").textContent=p.kernelProfile;
+    $("cx-lenia-radius-value").textContent=p.kernelRadius.toFixed(1);
+    $("cx-lenia-centre-value").textContent=p.growthCentre.toFixed(3);
+    $("cx-lenia-width-value").textContent=p.growthWidth.toFixed(3);
+    $("cx-lenia-step-value").textContent=p.timeStep.toFixed(3);
   }
   function renderSignals() {
     if(!source)return;
@@ -389,6 +446,20 @@
   });
   $("cx-vocal-play-source").addEventListener("click",()=>play(source,"the emitted source call"));
   $("cx-vocal-play-received").addEventListener("click",()=>play(root._cxReceived||source,"the received call in "+names[selected]));
+  ["kernel","radius","centre","width","step"].forEach(key=>{
+    const control=$("cx-lenia-"+key);
+    control.addEventListener("input",()=>{
+      const value=control.value;
+      $("cx-lenia-"+key+"-value").textContent=key==="kernel"?value:
+        key==="radius"?Number(value).toFixed(1):Number(value).toFixed(3);
+    });
+    control.addEventListener("change",regenerate);
+  });
+  $("cx-lenia-seed").addEventListener("change",regenerate);
+  $("cx-lenia-new-seed").addEventListener("click",()=>{
+    $("cx-lenia-seed").value=String(Math.floor(Math.random()*2147483646)+1);
+    regenerate();
+  });
   $("cx-vocal-regenerate").addEventListener("click",regenerate);
   regenerate();setEnvironment("cavern");cancelAnimationFrame(animation);animation=requestAnimationFrame(frame);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(animation);else{lastFrame=0;animation=requestAnimationFrame(frame);}});

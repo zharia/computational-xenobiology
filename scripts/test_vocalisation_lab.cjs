@@ -9,7 +9,7 @@ const ids = [
   "cx-vocal-frequency", "cx-vocal-frequency-value", "cx-vocal-distance",
   "cx-vocal-distance-value", "cx-vocal-reflectivity", "cx-vocal-reflectivity-value",
   "cx-vocal-absorption", "cx-vocal-absorption-value", "cx-vocal-play-source", "cx-vocal-play-received",
-  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-field", "cx-vocal-identity-canvas", "cx-vocal-notation", "cx-vocal-identity-summary", "cx-vocal-scene-name",
+  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-field", "cx-lenia-kernel", "cx-lenia-radius", "cx-lenia-centre", "cx-lenia-width", "cx-lenia-step", "cx-lenia-seed", "cx-lenia-seed-value", "cx-lenia-kernel-value", "cx-lenia-radius-value", "cx-lenia-centre-value", "cx-lenia-width-value", "cx-lenia-step-value", "cx-lenia-new-seed", "cx-vocal-identity-canvas", "cx-vocal-notation", "cx-vocal-identity-summary", "cx-vocal-scene-name",
   "cx-vocal-scene-condition", "cx-vocal-world-title", "cx-vocal-world-copy",
   "cx-vocal-received-label", "cx-vocal-level", "cx-vocal-duration",
   "cx-vocal-high", "cx-vocal-tail", "cx-vocal-arrival",
@@ -29,7 +29,7 @@ function makeCanvasContext() {
 function makeElement(id) {
   const listeners = {};
   const element = {
-    id, value: id.endsWith("frequency") ? "420" : id.endsWith("distance") ? "35" : "",
+    id, value: id.endsWith("frequency") ? "420" : id.endsWith("distance") ? "35" : id==="cx-lenia-kernel" ? "ring" : id==="cx-lenia-radius" ? "3.2" : id==="cx-lenia-centre" ? "0.18" : id==="cx-lenia-width" ? "0.065" : id==="cx-lenia-step" ? "0.12" : id==="cx-lenia-seed" ? "20261215" : "",
     textContent: "", dataset: {}, attributes: {}, classList: { toggle() {} },
     addEventListener(type, callback) { listeners[type] = callback; },
     setAttribute(name, value) { this.attributes[name] = value; },
@@ -124,6 +124,34 @@ elements["cx-vocal-frequency"].value = "600";
 elements["cx-vocal-frequency"].dispatch("input", { target: { value: "600" } });
 elements["cx-vocal-frequency"].dispatch("change", { target: { value: "600" } });
 assert.match(elements["cx-vocal-notation"].textContent,/F0:600Hz/,"changing the source fundamental must update its symbolic score");
+const baselineSeed=Array.from(root._cxSource);
+assert.equal(root._cxSourceProfile.seed,20261215,"the configured seed must drive field initialisation");
+assert.equal(root._cxSourceProfile.kernelProfile,"ring");
+elements["cx-lenia-kernel"].value="gaussian";
+elements["cx-lenia-kernel"].dispatch("change");
+assert.equal(root._cxSourceProfile.kernelProfile,"gaussian","kernel profile must reach the simulation");
+assert.notDeepEqual(Array.from(root._cxSource),baselineSeed,"kernel profile must change the generated call");
+const gaussianCall=Array.from(root._cxSource);
+elements["cx-lenia-radius"].value="5.5";
+elements["cx-lenia-radius"].dispatch("change");
+assert.equal(root._cxSourceProfile.kernelRadius,5.5,"kernel radius must reach the solver");
+assert.notDeepEqual(Array.from(root._cxSource),gaussianCall,"kernel radius must affect the call");
+elements["cx-lenia-centre"].value="0.28";
+elements["cx-lenia-centre"].dispatch("change");
+assert.equal(root._cxSourceProfile.growthCentre,0.28);
+elements["cx-lenia-width"].value="0.11";
+elements["cx-lenia-width"].dispatch("change");
+assert.equal(root._cxSourceProfile.growthWidth,0.11);
+elements["cx-lenia-step"].value="0.18";
+elements["cx-lenia-step"].dispatch("change");
+assert.equal(root._cxSourceProfile.timeStep,0.18);
+const reproducible=Array.from(root._cxSource);
+elements["cx-vocal-regenerate"].dispatch("click");
+assert.deepEqual(Array.from(root._cxSource),reproducible,"same seed and parameters must reproduce the same source");
+elements["cx-lenia-seed"].value="123456";
+elements["cx-lenia-seed"].dispatch("change");
+assert.equal(root._cxSourceProfile.seed,123456);
+assert.notDeepEqual(Array.from(root._cxSource),reproducible,"a different seed must change the source");
 const firstCall=Array.from(root._cxSource);
 const firstProfile=elements["cx-vocal-notation"].textContent;
 elements["cx-vocal-regenerate"].dispatch("click");

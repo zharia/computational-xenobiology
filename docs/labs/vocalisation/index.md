@@ -86,7 +86,19 @@
           <div class="cx-vocal-identity-key"><span><i></i> Fundamental</span><span><i></i> Upper harmonics</span></div>
         </div>
       </div>
-      <div class="cx-vocal-field-panel"><span class="cx-vocal-kicker">MORPHODYNAMIC SOURCE · SPACE–TIME FIELD</span><canvas id="cx-vocal-field" width="640" height="180" role="img" aria-label="Space-time visualisation of the evolving Lenia-inspired source field"></canvas><p>Horizontal: simulated time. Vertical: a sampled transect through the evolving field. Brighter regions indicate greater local activity. The field drives the changing acoustic signature above.</p></div>
+      <div class="cx-lenia-instrument" aria-labelledby="cx-lenia-instrument-title">
+        <div class="cx-lenia-instrument-head"><div><span class="cx-vocal-kicker">THE GENERATIVE MECHANISM</span><h3 id="cx-lenia-instrument-title">Shape the field. Shape the call.</h3></div><p>These are live parameters of the cellular automaton—not post-processing effects. Change one, evolve the field again, and the new field drives the source waveform and spectrogram.</p></div>
+        <div class="cx-lenia-controls">
+          <label>Kernel profile<select id="cx-lenia-kernel"><option value="ring" selected>Annular / ring</option><option value="gaussian">Gaussian / centre-weighted</option><option value="disk">Uniform / disk</option></select><small>Changes how neighbouring cells contribute to local perception.</small></label>
+          <label>Kernel radius <output id="cx-lenia-radius-value">3.2</output><input id="cx-lenia-radius" type="range" min="2" max="6" step="0.1" value="3.2"><small>Spatial reach of the neighbourhood kernel, in cells.</small></label>
+          <label>Growth centre <output id="cx-lenia-centre-value">0.180</output><input id="cx-lenia-centre" type="range" min="0.05" max="0.35" step="0.005" value="0.18"><small>Local perception at which the growth response is maximal.</small></label>
+          <label>Growth width <output id="cx-lenia-width-value">0.065</output><input id="cx-lenia-width" type="range" min="0.02" max="0.15" step="0.005" value="0.065"><small>Width of the bell-shaped growth response; smaller values make it more selective.</small></label>
+          <label>Time step <output id="cx-lenia-step-value">0.120</output><input id="cx-lenia-step" type="range" min="0.02" max="0.2" step="0.005" value="0.12"><small>Update increment per simulated frame. Larger steps change the field more aggressively.</small></label>
+          <label>Reproducible seed <output id="cx-lenia-seed-value">20261215</output><input id="cx-lenia-seed" type="number" min="1" max="2147483646" step="1" value="20261215"><small>The same seed and parameters reproduce the same field and audio.</small></label>
+        </div>
+        <div class="cx-lenia-actions"><button type="button" class="cx-vocal-button primary" id="cx-lenia-new-seed">New seed · evolve another field</button><span>Or retain the seed and adjust parameters to isolate their effects.</span></div>
+      </div>
+      <div class="cx-vocal-field-panel"><span class="cx-vocal-kicker">MORPHODYNAMIC SOURCE · SPACE–TIME FIELD</span><canvas id="cx-vocal-field" width="640" height="180" role="img" aria-label="Space-time visualisation of the evolving Lenia-inspired source field"></canvas><p>Horizontal: simulated time. Vertical: a sampled transect through the evolving field. Brighter regions indicate greater local activity. The same evolving field drives amplitude, pitch contour, harmonic balance and roughness in the audible source.</p></div>
       <div class="cx-vocal-gesture-line" aria-label="Vocal gesture sequence">
         <span><b>01</b> ONSET · 55 ms</span><span><b>02</b> HARMONIC BODY · sustained</span><span><b>03</b> PITCH MODULATION · 5.1 Hz</span><span><b>04</b> RELEASE · 420 ms</span>
       </div>
