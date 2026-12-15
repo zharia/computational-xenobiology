@@ -57,10 +57,10 @@
       out("cx-walk-readout",bounce>.55?"Look at that leap!":bounce>.25?"Its knees bend and the legs spring back.":"Gathering energy for the next hop.");
     }
         function drawSquirmer(){
-      const c=ctx("squirmer"),t=clocks.squirmer,b=val("cx-squirmer-b1"),x=360+Math.sin(t*.3)*22,y=137,phase=t*2.1;
+      const c=ctx("squirmer"),t=clocks.squirmer,b=val("cx-squirmer-b1"),flow=window.CXMorphology.sampleFlowField(360,137,t,{scale:250,strength:76,speed:.9,phase:.4}),x=360+Math.sin(t*.3)*22+flow.x*1.4,y=137+flow.y*1.4,phase=t*2.1;
       base("squirmer","#d8edf1","#a8cbd4");
       // Layered current lines make the surrounding water legible without implying a CFD solution.
-      for(let i=0;i<12;i++){const yy=22+i*21,pts=[];for(let xx=0;xx<=720;xx+=8)pts.push([xx+Math.sin(phase+yy*.08+xx*.018)*b*3,yy+Math.sin(xx*.025-phase*1.15+i*.25)*b*5]);path("squirmer",pts,i%2?"rgba(255,255,255,.65)":"rgba(77,130,157,.5)",1.5);}
+      for(let i=0;i<12;i++){const yy=22+i*21,pts=[];for(let xx=0;xx<=720;xx+=8){const f=window.CXMorphology.sampleFlowField(xx,yy,t,{scale:250,strength:76,speed:.9,phase:.4});pts.push([xx+f.x*2.4,yy+f.y*2.4+Math.sin(phase+i*.25)*b]);}path("squirmer",pts,i%2?"rgba(255,255,255,.65)":"rgba(77,130,157,.5)",1.5);}
       // A tapered, deforming body with paired membranes: an unmistakably different silhouette.
       const flex=Math.sin(phase)*b;
       window.CXMorphology.membrane(c,x-8,y-10,x-61,y-48-flex*8,phase,10*b,"rgba(194,139,112,.72)",.9);
@@ -141,11 +141,11 @@
       out("cx-granular-readout",a>.34?"A stronger travelling wave parts and drags the grains aside.":a<.12?"A gentle ripple makes a smaller passage.":"The grains shift sideways and along the creature as its wave passes.");
     }
         function drawGlide(){
-      const c=ctx("glide"),t=clocks.glide,b=val("cx-glide-breeze");
+      const c=ctx("glide"),t=clocks.glide,b=val("cx-glide-breeze"),flow=window.CXMorphology.sampleFlowField(355,126,t,{scale:310,strength:82,speed:.58,phase:1.1});
       base("glide","#dcebf0","#e9e5d6");
       c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
-      for(let i=0;i<5;i++){const y=50+i*35,pts=[];for(let x=0;x<=720;x+=10)pts.push([x,y+Math.sin(x*.012-t*.65+i)*13*b]);path("glide",pts,"rgba(77,130,157,.45)",2);}
-      const x=355+Math.sin(t*.38)*120,y=126-Math.sin(t*.7)*18*b;
+      for(let i=0;i<5;i++){const y=50+i*35,pts=[];for(let x=0;x<=720;x+=10){const f=window.CXMorphology.sampleFlowField(x,y,t,{scale:310,strength:82,speed:.58,phase:1.1});pts.push([x+f.x*2.2,y+f.y*2.2*b]);}path("glide",pts,"rgba(77,130,157,.45)",2);}
+      const x=355+Math.sin(t*.38)*120+flow.x*1.6,y=126-Math.sin(t*.7)*18*b+flow.y*1.6;
       const phase=t*1.05, leftBeat=Math.sin(phase-.34),rightBeat=Math.sin(phase+.22);
       const leftTipY=y-7*b+leftBeat*12*b,rightTipY=y-7*b+rightBeat*12*b;
       const leftLift=22*b+Math.max(0,leftBeat)*8*b,rightLift=22*b+Math.max(0,rightBeat)*8*b;
@@ -177,7 +177,7 @@
     function drawJet(){
       const c=ctx("jet"),t=clocks.jet,power=val("cx-jet-pulse");
       base("jet","#cfe7eb","#8bb8c5");
-      for(let i=0;i<8;i++){const x=(i*110+t*25)%820-50;path("jet",[[x,30],[x+12,45],[x,60]],"rgba(255,255,255,.55)",2);}
+      for(let i=0;i<8;i++){const x=(i*110+t*25)%820-50,f=window.CXMorphology.sampleFlowField(x,45,t,{scale:250,strength:76,speed:.9,phase:.4});path("jet",[[x,30],[x+f.x*2.4+12,45+f.y*2.4],[x+f.x*4.8,60+f.y*4.8]],"rgba(255,255,255,.55)",2);}
       const phase=t*2.2,pulse=(Math.sin(phase)+1)/2;
       const contraction=Math.pow(pulse,1.7)*power;
       const x=380+Math.sin(t*.35)*35,y=137-Math.sin(phase)*7*power;
