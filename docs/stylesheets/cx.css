@@ -126,6 +126,17 @@
 
 /* Locomotion garden: six illustrated windows into unfamiliar movement */
 .cx-motion-garden{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:2.5rem 0}
+.cx-motion-garden .cx-lab-investigation{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.72fr);gap:.7rem 2rem;align-items:center;padding:1.25rem clamp(1rem,2.5vw,1.8rem);background:linear-gradient(115deg,#edf4f3,#f5f2e9);border:1px solid rgba(16,28,39,.13)}
+.cx-lab-investigation h2{margin:.2rem 0 .4rem;font-size:1.25rem;letter-spacing:-.025em;color:#203b47}
+.cx-lab-investigation p{margin:.25rem 0;color:#617078;font-size:.88rem;line-height:1.6}
+.cx-investigation-kicker{font-size:.65rem;letter-spacing:.14em;font-weight:750;color:#68899a}
+.cx-investigation-action{display:grid;grid-template-columns:1fr auto;gap:.55rem;align-items:end}
+.cx-investigation-action label{grid-column:1/-1;font-size:.78rem;font-weight:650;color:#394b54}
+.cx-investigation-action select{min-width:0;width:100%;padding:.55rem;border:1px solid #aab8b8;background:#fff;color:#203b47}
+.cx-investigation-action button{padding:.58rem .8rem;border:1px solid #344e59;background:#18313d;color:#fff;cursor:pointer;font-size:.76rem}
+.cx-investigation-action button:hover{background:#31566a}
+.cx-motion-garden .cx-lab-investigation .cx-investigation-clue{grid-column:1/-1;margin:.15rem 0 0;padding-top:.65rem;border-top:1px solid rgba(16,28,39,.12);min-height:2.2rem;color:#31566a;font-size:.82rem}
+@media(max-width:700px){.cx-motion-garden .cx-lab-investigation{grid-template-columns:1fr}.cx-investigation-action{grid-template-columns:1fr}.cx-investigation-action label{grid-column:auto}}
 .cx-motion-garden>.cx-lab-intro{grid-column:1/-1;max-width:60ch;margin:0 0 .25rem;color:#5e706f;font-size:1.05rem}
 .cx-motion-garden .cx-lab-panel{min-width:0;margin:0;padding:clamp(1rem,2.2vw,1.65rem);background:#fbfaf6;border:1px solid rgba(16,28,39,.12);box-shadow:0 12px 34px rgba(16,28,39,.045);display:flex;flex-direction:column}
 .cx-motion-garden .cx-lab-heading{display:block;min-height:5.1rem}
