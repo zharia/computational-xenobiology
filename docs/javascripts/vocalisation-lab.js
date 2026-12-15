@@ -1,0 +1,163 @@
+(() => {
+  "use strict";
+  const root = document.getElementById("cx-vocal-lab");
+  if (!root || root.dataset.initialised) return;
+  root.dataset.initialised = "true";
+  const $ = id => root.querySelector("#" + id);
+  const sampleRate = 48000;
+  const duration = 2.4;
+  const count = Math.floor(sampleRate * duration);
+  const names = {cavern:"the cavern",forest:"the forest",plain:"the open expanse"};
+  const descriptions = {
+    cavern:{title:"A chamber that remembers.",copy:"Hard enclosing surfaces return part of the sound to the chamber. Delayed reflections overlap the original call, extending its tail and creating a sense of space.",condition:"REFLECTIVE BOUNDARIES · MULTIPLE ECHOES",interpretation:"The cavern preserves more of the call in delayed reflections. Listen for repeated energy after the direct sound has faded."},
+    forest:{title:"A world that softens the call.",copy:"This simplified forest model absorbs high-frequency energy and adds weak, diffuse short delays to represent a cluttered, scattering environment.",condition:"ABSORPTIVE FOLIAGE · HIGH-FREQUENCY LOSS",interpretation:"The forest model removes proportionally more high-frequency energy. The received call sounds darker and less sharply defined."},
+    plain:{title:"A call without a chamber.",copy:"The open expanse has no strong nearby reflecting surfaces in this model. The sound loses level with distance, but keeps most of its spectral character.",condition:"OPEN PROPAGATION · LITTLE REVERBERATION",interpretation:"The open environment adds almost no echo. The main change is reduced level with distance, rather than a long reflected tail."}
+  };
+  let frequency = 420, distance = 35, source = null, selected = "cavern", audioContext = null, animation = 0, phase = 0, lastFrame = 0, playing = null;
+  const scene = $("cx-vocal-scene"), sceneCtx = scene.getContext("2d");
+  const sourceSpec = $("cx-vocal-source-spec"), receivedSpec = $("cx-vocal-received-spec");
+  const sourceCtx = sourceSpec.getContext("2d"), receivedCtx = receivedSpec.getContext("2d");
+  const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+  function makeSource(f0) {
+    const data = new Float32Array(count);
+    for (let i=0;i<count;i++) {
+      const t=i/sampleRate, attack=Math.min(1,t/0.055), release=Math.min(1,Math.max(0,(duration-t)/0.42));
+      const envelope=attack*release*(0.78+0.22*Math.sin(Math.PI*Math.min(1,t/duration)));
+      const vibrato=1+0.012*Math.sin(2*Math.PI*5.1*t);
+      const p=2*Math.PI*f0*vibrato*t;
+      const pulse=0.68*Math.sin(p)+0.24*Math.sin(2*p+0.18)+0.12*Math.sin(3*p+0.36)+0.065*Math.sin(4*p+0.52);
+      const breath=0.018*(Math.sin(2*Math.PI*1730*t)+0.45*Math.sin(2*Math.PI*2310*t));
+      data[i]=0.72*envelope*(pulse+breath);
+    }
+    return data;
+  }
+  function processEnvironment(input, env, metres) {
+    const distanceGain=1/(1+metres/19);
+    const out=new Float32Array(input.length);
+    const delay=(seconds)=>Math.max(1,Math.floor(seconds*sampleRate));
+    const taps=env==="cavern"?[[.115,.48],[.238,.31],[.405,.19],[.63,.105],[.89,.055]]:env==="forest"?[[.027,.10],[.061,.065],[.104,.035]]:[];
+    const cutoff=env==="forest"?1450:env==="cavern"?5100:11000;
+    const alpha=1-Math.exp(-2*Math.PI*cutoff/sampleRate);
+    let low=0, highEnergy=0, totalEnergy=0, echoEnd=input.length;
+    for(let i=0;i<input.length;i++){
+      let v=input[i];
+      for(const [seconds,gain] of taps){const d=delay(seconds);if(i>=d)v+=input[i-d]*gain;}
+      low+=alpha*(v-low);
+      if(env==="forest")v=low;
+      else if(env==="cavern")v=0.76*v+0.24*low;
+      const spreading=distanceGain*(env==="forest"?.82:env==="cavern"?.92:1);
+      out[i]=v*spreading;
+      totalEnergy+=input[i]*input[i];
+      if(i>input.length*.12){const hi=v-low;highEnergy+=hi*hi;}
+    }
+    if(taps.length)echoEnd=Math.min(input.length,Math.floor((duration+Math.max(...taps.map(t=>t[0])))*sampleRate));
+    const inRms=Math.sqrt(totalEnergy/input.length);
+    const outEnergy=out.reduce((s,v)=>s+v*v,0);
+    const outRms=Math.sqrt(outEnergy/out.length);
+    const highRatio=Math.sqrt(highEnergy/Math.max(1,input.length*.88))/Math.max(1e-9,inRms);
+    return {data:out,level:20*Math.log10(Math.max(1e-8,outRms/inRms)),duration:echoEnd/sampleRate,high:highRatio,tail:taps.length?Math.max(...taps.map(t=>t[0])):0};
+  }
+  function spectrogram(data,ctx,canvas) {
+    const w=canvas.width,h=canvas.height;ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
+    const frames=150, bins=88, windowSize=512;
+    const palette=(v)=>{const q=clamp(v,0,1);return q<.5?[Math.round(15+q*70),Math.round(35+q*125),Math.round(47+q*145)]:[Math.round(50+(q-.5)*390),Math.round(160-(q-.5)*125),Math.round(192-(q-.5)*280)];};
+    for(let x=0;x<frames;x++){
+      const centre=Math.floor(x/(frames-1)*(data.length-1));
+      for(let y=0;y<bins;y++){
+        const f=y/bins, k=Math.max(1,Math.floor(1+f*windowSize/2));
+        let re=0,im=0;
+        for(let n=0;n<windowSize;n++){
+          const index=clamp(centre-windowSize/2+n,0,data.length-1);
+          const win=.5-.5*Math.cos(2*Math.PI*n/(windowSize-1));
+          const a=2*Math.PI*k*n/windowSize, v=data[index]*win;
+          re+=v*Math.cos(a);im-=v*Math.sin(a);
+        }
+        const mag=Math.sqrt(re*re+im*im)/windowSize;
+        const level=clamp((20*Math.log10(mag+1e-6)+78)/58,0,1);
+        const [r,g,b]=palette(level);
+        ctx.fillStyle="rgb("+r+","+g+","+b+")";
+        const px=Math.floor(x*w/frames),py=Math.floor((bins-1-y)*h/bins);
+        ctx.fillRect(px,py,Math.ceil(w/frames)+1,Math.ceil(h/bins)+1);
+      }
+    }
+    ctx.strokeStyle="#d4e4dc55";ctx.lineWidth=1;
+    for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke();}
+  }
+  function drawWave(ctx,data,w,h,color) {
+    ctx.clearRect(0,0,w,h);ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle="#ffffff20";ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
+    ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.beginPath();
+    const step=Math.max(1,Math.floor(data.length/w));
+    for(let x=0;x<w;x++){const y=h/2-data[Math.min(data.length-1,x*step)]*h*.42;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    ctx.stroke();
+  }
+  function renderSignals() {
+    if(!source)return;
+    const result=processEnvironment(source,selected,distance);
+    spectrogram(source,sourceCtx,sourceSpec);
+    spectrogram(result.data,receivedCtx,receivedSpec);
+    $("cx-vocal-received-label").textContent="After "+names[selected];
+    $("cx-vocal-level").textContent=(result.level<0?"":"+")+result.level.toFixed(1)+" dB";
+    $("cx-vocal-duration").textContent=result.duration.toFixed(2)+" s";
+    $("cx-vocal-high").textContent=Math.round(result.high*100)+"%";
+    $("cx-vocal-tail").textContent=result.tail?Math.round(result.tail*1000)+" ms":"Minimal";
+    $("cx-vocal-interpretation").textContent=descriptions[selected].interpretation;
+    root._cxReceived=result.data;
+  }
+  function setEnvironment(env) {
+    selected=env;
+    root.querySelectorAll("[data-cx-world]").forEach(b=>{const active=b.dataset.cxWorld===env;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});
+    $("cx-vocal-scene-name").textContent=env==="cavern"?"THE RESONANT CAVERN":env==="forest"?"THE LIVING FOREST":"THE OPEN EXPANSE";
+    $("cx-vocal-scene-condition").textContent=descriptions[env].condition;
+    $("cx-vocal-world-title").textContent=descriptions[env].title;
+    $("cx-vocal-world-copy").textContent=descriptions[env].copy;
+    renderSignals();
+  }
+  function drawScene(dt) {
+    const c=sceneCtx,w=scene.width,h=scene.height;
+    c.clearRect(0,0,w,h);
+    const bg=c.createLinearGradient(0,0,0,h);bg.addColorStop(0,selected==="plain"?"#203e4a":selected==="forest"?"#1b3b3a":"#263b49");bg.addColorStop(1,"#0b1b25");c.fillStyle=bg;c.fillRect(0,0,w,h);
+    if(selected==="cavern"){
+      c.fillStyle="#42535a";c.beginPath();c.moveTo(0,0);c.lineTo(0,92);c.lineTo(130,110);c.lineTo(235,72);c.lineTo(360,108);c.lineTo(510,68);c.lineTo(680,100);c.lineTo(830,65);c.lineTo(1100,92);c.lineTo(1100,0);c.fill();
+      c.fillStyle="#334a53";c.beginPath();c.moveTo(0,390);c.lineTo(0,310);c.lineTo(150,290);c.lineTo(330,325);c.lineTo(520,295);c.lineTo(710,326);c.lineTo(920,288);c.lineTo(1100,315);c.lineTo(1100,390);c.fill();
+    } else if(selected==="forest"){
+      for(let i=0;i<13;i++){const x=70+i*82;const ht=125+(i*37%90);c.fillStyle=i%2?"#284c43":"#315b4b";c.fillRect(x-5,190-ht/2,10,ht+80);c.beginPath();c.arc(x,145-ht/2,42+(i%3)*9,0,Math.PI*2);c.fill();}
+      for(let i=0;i<25;i++){const x=(i*137)%1100,y=230+(i*47)%135;c.fillStyle="#9cbf9860";c.beginPath();c.ellipse(x,y,14,4,i*.7,0,Math.PI*2);c.fill();}
+    } else {
+      c.fillStyle="#3c5b60";c.beginPath();c.moveTo(0,315);c.quadraticCurveTo(240,275,440,310);c.quadraticCurveTo(740,350,1100,292);c.lineTo(1100,390);c.lineTo(0,390);c.fill();
+      for(let i=0;i<7;i++){c.fillStyle="#b6c6a022";c.beginPath();c.ellipse(100+i*165,310+(i%2)*13,65,7,0,0,Math.PI*2);c.fill();}
+    }
+    const sx=155,rx=930-(distance-5)*3.8,sy=236,ry=236;
+    c.strokeStyle="#d4e5df30";c.setLineDash([5,9]);c.beginPath();c.moveTo(sx,sy);c.lineTo(rx,ry);c.stroke();c.setLineDash([]);
+    for(let i=0;i<5;i++){const rad=((phase*55+i*90)%540);c.beginPath();c.ellipse(sx,sy,rad,rad*.32,0,0,Math.PI*2);c.strokeStyle="rgba(130,207,214,"+(1-rad/560)*.65+")";c.lineWidth=2;c.stroke();}
+    c.fillStyle="#d89e7d";c.beginPath();c.ellipse(sx,sy-20,18,22,0,0,Math.PI*2);c.fill();c.strokeStyle="#f1d6c2";c.lineWidth=2;c.stroke();
+    c.fillStyle="#d4e6dc";c.beginPath();c.arc(rx,ry-20,13,0,Math.PI*2);c.fill();c.strokeStyle="#82c9d1";c.stroke();
+    c.fillStyle="#a9c3bd";c.font="700 15px system-ui";c.fillText("SOURCE",sx-31,sy+42);c.fillText("RECEIVER",rx-39,ry+42);
+    c.fillStyle="#d59b7b";c.font="12px system-ui";c.fillText("EMITTED",sx-27,35);
+    c.fillStyle="#a7cfd1";c.fillText("RECEIVED",rx-35,35);
+    if(selected==="forest"){c.strokeStyle="#d7e2bd88";c.lineWidth=3;for(let i=0;i<7;i++){const x=330+i*74;c.beginPath();c.moveTo(x,175);c.lineTo(x+16,270);c.stroke();}}
+    if(selected==="cavern"){c.strokeStyle="#d2b99b88";c.lineWidth=2;for(let i=0;i<4;i++){const x=440+i*110;c.beginPath();c.moveTo(x,80);c.lineTo(x-13,120);c.stroke();}}
+    phase+=dt;
+  }
+  function frame(time){if(!root.isConnected)return;const dt=Math.min(.05,(time-lastFrame)/1000||0);lastFrame=time;drawScene(dt);animation=requestAnimationFrame(frame);}
+  function stopPlayback(){if(playing){try{playing.stop();}catch(_){}playing=null;}}
+  async function play(data,label){
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$("cx-vocal-status").textContent="Web Audio is unavailable in this browser.";return;}
+      audioContext=audioContext||new AC();await audioContext.resume();stopPlayback();
+      const buffer=audioContext.createBuffer(1,data.length,sampleRate);buffer.copyToChannel(data,0);
+      const node=audioContext.createBufferSource();node.buffer=buffer;node.connect(audioContext.destination);node.onended=()=>{if(playing===node)playing=null;};playing=node;node.start();
+      $("cx-vocal-status").textContent="Playing "+label+". The displayed signal is the same buffer sent to the audio output.";
+    }catch(error){$("cx-vocal-status").textContent="Audio could not start: "+error.message;}
+  }
+  function regenerate(){frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");renderSignals();$("cx-vocal-status").textContent="A new source call has been generated. It will remain identical across all environments until regenerated.";}
+  root.querySelectorAll("[data-cx-world]").forEach(b=>b.addEventListener("click",()=>setEnvironment(b.dataset.cxWorld)));
+  $("cx-vocal-frequency").addEventListener("input",e=>{$("cx-vocal-frequency-value").textContent=e.target.value+" Hz";frequency=Number(e.target.value);});
+  $("cx-vocal-frequency").addEventListener("change",regenerate);
+  $("cx-vocal-distance").addEventListener("input",e=>{$("cx-vocal-distance-value").textContent=e.target.value+" m";distance=Number(e.target.value);renderSignals();});
+  $("cx-vocal-play-source").addEventListener("click",()=>play(source,"the emitted source call"));
+  $("cx-vocal-play-received").addEventListener("click",()=>play(root._cxReceived||source,"the received call in "+names[selected]));
+  $("cx-vocal-regenerate").addEventListener("click",regenerate);
+  regenerate();setEnvironment("cavern");cancelAnimationFrame(animation);animation=requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(animation);else{lastFrame=0;animation=requestAnimationFrame(frame);}});
+})();
