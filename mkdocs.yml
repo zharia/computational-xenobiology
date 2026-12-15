@@ -109,6 +109,7 @@ nav:
       - Foundational literature:
           - library/index.md
           - Annotated literature guide: library/foundational-literature.md
+          - Interactive science and model-based learning: library/interactive-science-and-model-based-learning.md
           - Critical literature review protocol: library/literature-review-protocol.md
           - Simulated locomotion: library/simulated-locomotion.md
           - Lenia and its variants: library/lenia-and-its-variants.md
