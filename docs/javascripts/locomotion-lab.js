@@ -17,7 +17,7 @@
     const W=720,H=280;
     const C={ink:"#182a35",blue:"#4d829d",deep:"#173746",sky:"#dcebf0",copper:"#c28b70",sand:"#c9b99e",pale:"#f8f6ef",muted:"#718087",green:"#91a77c"};
     const clocks={walk:0,squirmer:0,granular:0,glide:0,jet:0};
-    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0, waterParticles=[], waterSpawnAccumulator=0, glidePosition={x:355,y:126}, jetParticles=[], jetSpawnAccumulator=0, jetSpawnIndex=0, jetPreviousContraction=0;
+    let raf=0, last=0, running=!reduced.matches, kick=0, swarm=[], granularChain=null, granularParticles=null, swarmAccumulator=0, waterParticles=[], waterSpawnAccumulator=0, glidePosition={x:355,y:126}, squirmerPosition={x:360,y:137}, jetPosition={x:380,y:137}, jetParticles=[], jetSpawnAccumulator=0, jetSpawnIndex=0, jetPreviousContraction=0;
     function resetSwarm(){swarmAccumulator=0;swarm=Array.from({length:27},(_,i)=>({x:90+(i%9)*65+Math.sin(i*12.9898)*9,y:72+Math.floor(i/9)*62+Math.cos(i*7.233)*10,a:(i%9)*.12+Math.PI/5+Math.sin(i*3.17)*.12,speed:26+(i%5)*2,agility:.78+(i%4)*.14,spacing:29+(i%3)*4,scale:.88+(i%4)*.08}));}
     resetSwarm();
     function ctx(id){return canvases[id].ctx;}
@@ -57,10 +57,16 @@
       out("cx-walk-readout",bounce>.55?"Look at that leap!":bounce>.25?"Its knees bend and the legs spring back.":"Gathering energy for the next hop.");
     }
         function drawSquirmer(dt=0){
-      const c=ctx("squirmer"),t=clocks.squirmer,b=val("cx-squirmer-b1"),flow=window.CXMorphology.sampleFlowField(360,137,t,{scale:250,strength:76,speed:.9,phase:.4}),x=360+Math.sin(t*.3)*22+flow.x*1.4,y=137+flow.y*1.4,phase=t*2.1;
+      const c=ctx("squirmer"),t=clocks.squirmer,b=val("cx-squirmer-b1"),waterFlow={scale:250,strength:76,speed:.9,phase:.4},step=Math.min(Math.max(dt,0),.04),phase=t*2.1;
+      const current=window.CXMorphology.sampleFlowField(squirmerPosition.x,squirmerPosition.y,t,waterFlow);
+      // A travelling body wave supplies a modest forward drive; the current independently carries the swimmer.
+      squirmerPosition.x+=(current.x*7+b*3.2)*step;
+      squirmerPosition.y+=(current.y*7+Math.sin(phase*.5)*b*.8)*step;
+      squirmerPosition.x=Math.max(205,Math.min(515,squirmerPosition.x));
+      squirmerPosition.y=Math.max(75,Math.min(205,squirmerPosition.y));
+      const x=squirmerPosition.x,y=squirmerPosition.y;
       base("squirmer","#d8edf1","#a8cbd4");
       // Connected curves follow the local water-flow direction through the field.
-      const waterFlow={scale:250,strength:76,speed:.9,phase:.4};
       for(let i=0;i<9;i++){
         const pts=window.CXMorphology.traceStreamline(360,24+i*29,t,waterFlow,7,100);
         if(pts.length>2)path("squirmer",pts,i%2?"rgba(255,255,255,.65)":"rgba(77,130,157,.5)",1.5);
@@ -213,7 +219,13 @@
       }
       const phase=t*2.2,pulse=(Math.sin(phase)+1)/2;
       const contraction=Math.pow(pulse,1.7)*power;
-      const baseX=380+Math.sin(t*.35)*35,baseY=137-Math.sin(phase)*7*power,ambient=window.CXMorphology.sampleFlowField(baseX,baseY,t,{scale:250,strength:76,speed:.9,phase:.4}),x=baseX+ambient.x*1.5,y=baseY+ambient.y*1.5;
+      const current=window.CXMorphology.sampleFlowField(jetPosition.x,jetPosition.y,t,jetFlow),step=Math.min(Math.max(dt,0),.04);
+      // Downward water expulsion gives the swimmer an opposing upward drive.
+      jetPosition.x+=(current.x*7+Math.sin(t*.35)*.7)*step;
+      jetPosition.y+=(current.y*7-contraction*7*power)*step;
+      jetPosition.x=Math.max(220,Math.min(530,jetPosition.x));
+      jetPosition.y=Math.max(78,Math.min(194,jetPosition.y));
+      const x=jetPosition.x,y=jetPosition.y,ambient=current;
       const width=1-.2*contraction,height=1-.16*contraction;
       // The bell is drawn as a real contracting silhouette, not merely a pulsing oval.
       c.save();c.translate(x,y);c.scale(width,height);
@@ -236,11 +248,11 @@
       jetSpawnAccumulator+=step;
       while(jetSpawnAccumulator>=.035){
         jetSpawnAccumulator-=.035;
-        if(contractionDelta>0.0005&&contraction>.18){
+        if(Math.cos(phase)>0&&contraction>.18){
           const spread=(Math.sin((jetSpawnIndex+1)*12.9898)*.5+.5)*2-1;
           jetParticles.push({kind:"jet",x:x+spread*plumeWidth*.45,y:y+43,vx:spread*18,vy:65+contraction*125,age:0,size:1.1+(jetSpawnIndex%3)*.45});
           jetSpawnIndex++;
-        }else if(contraction<.3&&contractionDelta<-.0005){
+        }else if(Math.cos(phase)<0&&contraction<.3){
           const side=(jetSpawnIndex%2?1:-1),offset=((jetSpawnIndex%5)-2)*7;
           jetParticles.push({kind:"bubble",x:x+side*(22+Math.abs(offset)),y:y+48+Math.abs(offset),vx:-side*7,vy:-17,age:0,size:1.7+(jetSpawnIndex%2)*.45});
           jetSpawnIndex++;
@@ -337,7 +349,7 @@
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
     root.querySelectorAll('input[type="range"]').forEach(el=>el.addEventListener("input",labels));
     root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause all":"Resume all";start();});
-    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;waterParticles=[];waterSpawnAccumulator=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;glidePosition={x:355,y:126};$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;jetParticles=[];jetSpawnAccumulator=0;jetSpawnIndex=0;jetPreviousContraction=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
+    const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;squirmerPosition={x:360,y:137};waterParticles=[];waterSpawnAccumulator=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;glidePosition={x:355,y:126};$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;jetPosition={x:380,y:137};jetParticles=[];jetSpawnAccumulator=0;jetSpawnIndex=0;jetPreviousContraction=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
     Object.entries(resets).forEach(([action,fn])=>root.querySelector('[data-cx-action="'+action+'"]')?.addEventListener("click",()=>{fn();labels();}));
     root.querySelector('[data-cx-action="slip-kick"]').addEventListener("click",()=>{kick+=Math.PI*.65;clocks.walk+=.12;render();});
     labels();root.querySelector('[data-cx-action="walk-toggle"]').textContent=running?"Pause all":"Resume all";start();
