@@ -329,6 +329,8 @@
 
 
 /* Vocalisation laboratory — unified editorial and instrument layout */
+.md-main__inner.md-grid:has(.cx-vocal-lab){max-width:100%}
+.md-content:has(.cx-vocal-lab){min-width:0}
 .md-content__inner:has(.cx-vocal-lab){max-width:none;padding:0}
 .md-content__inner:has(.cx-vocal-lab)>.md-typeset{margin:0}
 .cx-vocal-lab{--vl-ink:#182b34;--vl-night:#091923;--vl-panel:#102a35;--vl-blue:#8fc5ce;--vl-copper:#c28b70;--vl-paper:#f2f4ef;max-width:1680px;margin:0 auto 3rem;overflow:hidden;font-family:Inter,"Avenir Next",Avenir,system-ui,sans-serif;line-height:1.55}
