@@ -42,7 +42,7 @@
         <div><span class="cx-vocal-kicker">WHAT THE WORLD DOES</span><h3 id="cx-vocal-world-title">A chamber that remembers.</h3></div>
         <p id="cx-vocal-world-copy">Hard enclosing surfaces return part of the sound to the chamber. Delayed reflections overlap the original call, extending its tail and creating a sense of space.</p>
       </div>
-      <section class="cx-vocal-groove cx-vocal-behaviour" aria-labelledby="cx-vocal-behaviour-title">
+      <section class="cx-vocal-behaviour" aria-labelledby="cx-vocal-behaviour-title">
         <div class="cx-vocal-groove-head"><div><span class="cx-vocal-kicker">VOCAL BEHAVIOUR</span><h3 id="cx-vocal-behaviour-title">Give the organism a <em>voice.</em></h3></div><p>Choose how the call is produced and organised in time. These are acoustic behaviours—not musical patterns. The evolving Lenia field determines event activation, energy, spectral character and changing pitch.</p></div>
         <div class="cx-vocal-groove-console">
           <label>Call behaviour<select id="cx-vocal-behaviour"><option value="isolated">Isolated call</option><option value="pulse-train" selected>Repeated pulse train</option><option value="trill">Rapid tremulation / trill</option><option value="click-train">Click sequence</option><option value="irregular-burst">Irregular burst call</option><option value="sustained">Sustained vocalisation</option></select><small>Temporal organisation of the emitted call.</small></label>
