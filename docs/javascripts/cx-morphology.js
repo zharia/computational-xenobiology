@@ -61,21 +61,25 @@
     if(![seedX,seedY,time,stepLength,bounds?.width,bounds?.height].every(Number.isFinite)||
       stepLength<=0||!Number.isInteger(steps)||steps<1||bounds.width<=0||bounds.height<=0)
       throw new TypeError("Invalid streamline inputs.");
-    const points=[[seedX,seedY]];
-    let x=seedX,y=seedY;
-    function direction(px,py){
-      const v=sampleFlowField(px,py,time,options),speed=Math.hypot(v.x,v.y);
-      return speed>1e-9?{x:v.x/speed,y:v.y/speed}:null;
+    function trace(sign){
+      const points=[[seedX,seedY]];
+      let x=seedX,y=seedY;
+      function direction(px,py){
+        const v=sampleFlowField(px,py,time,options),speed=Math.hypot(v.x,v.y);
+        return speed>1e-9?{x:sign*v.x/speed,y:sign*v.y/speed}:null;
+      }
+      for(let i=0;i<steps;i++){
+        const first=direction(x,y);if(!first)break;
+        const midX=x+first.x*stepLength*.5,midY=y+first.y*stepLength*.5;
+        const middle=direction(midX,midY);if(!middle)break;
+        const nx=x+middle.x*stepLength,ny=y+middle.y*stepLength;
+        if(nx<0||ny<0||nx>bounds.width||ny>bounds.height)break;
+        x=nx;y=ny;points.push([x,y]);
+      }
+      return points;
     }
-    for(let i=0;i<steps;i++){
-      const first=direction(x,y);if(!first)break;
-      const midX=x+first.x*stepLength*.5,midY=y+first.y*stepLength*.5;
-      const middle=direction(midX,midY);if(!middle)break;
-      const nx=x+middle.x*stepLength,ny=y+middle.y*stepLength;
-      if(nx<0||ny<0||nx>bounds.width||ny>bounds.height)break;
-      x=nx;y=ny;points.push([x,y]);
-    }
-    return Object.freeze(points.map(point=>Object.freeze(point)));
+    const backward=trace(-1).reverse(),forward=trace(1);
+    return Object.freeze(backward.concat(forward.slice(1)).map(point=>Object.freeze(point)));
   }
   // Local grain response driven by the burrower's travelling body wave.
   // Returns displacement components in the supplied tangent/normal frame.
