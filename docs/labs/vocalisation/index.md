@@ -42,6 +42,22 @@
         <div><span class="cx-vocal-kicker">WHAT THE WORLD DOES</span><h3 id="cx-vocal-world-title">A chamber that remembers.</h3></div>
         <p id="cx-vocal-world-copy">Hard enclosing surfaces return part of the sound to the chamber. Delayed reflections overlap the original call, extending its tail and creating a sense of space.</p>
       </div>
+      <section class="cx-vocal-groove" aria-labelledby="cx-vocal-groove-title">
+        <div class="cx-vocal-groove-head">
+          <div><span class="cx-vocal-kicker">PLAY THE ORGANISM</span><h3 id="cx-vocal-groove-title">Give the strange thing a <em>groove.</em></h3></div>
+          <p>The field invents the melodic material. You conduct its rhythm. Change the beat, tempo and repetition, then regenerate to hear a new phrase built from the same living process.</p>
+        </div>
+        <div class="cx-vocal-groove-console">
+          <label class="cx-groove-style">Choose a rhythm
+            <select id="cx-groove-style"><option value="broken" selected>Broken beat · skittering</option><option value="pulse">Heartbeat · steady</option><option value="shuffle">Shuffle · loping</option><option value="glitch">Glitch · fractured</option></select>
+          </label>
+          <label>Tempo <output id="cx-groove-tempo-value">100 BPM</output><input id="cx-groove-tempo" type="range" min="70" max="160" step="1" value="100"><small>How quickly the phrase moves.</small></label>
+          <label>Swing <output id="cx-groove-swing-value">18%</output><input id="cx-groove-swing" type="range" min="0" max="45" step="1" value="18"><small>Delay alternate subdivisions for a lilt.</small></label>
+          <label>Motif rhyme <output id="cx-groove-rhyme-value">72%</output><input id="cx-groove-rhyme" type="range" min="0" max="100" step="1" value="72"><small>How closely the second phrase echoes the first.</small></label>
+          <label>Beat density <output id="cx-groove-density-value">72%</output><input id="cx-groove-density" type="range" min="20" max="100" step="1" value="72"><small>From spacious pulse to busy percussion.</small></label>
+        </div>
+        <div class="cx-vocal-groove-foot"><span>2-BAR PHRASE · FIELD-DERIVED MELODY · PROCEDURAL DRUMS</span><span>Adjust a control, then listen again.</span></div>
+      </section>
       <div class="cx-vocal-controls">
         <div class="cx-vocal-source-control">
           <label for="cx-vocal-frequency">Source fundamental <output id="cx-vocal-frequency-value">420 Hz</output></label>

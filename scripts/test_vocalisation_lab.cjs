@@ -9,7 +9,7 @@ const ids = [
   "cx-vocal-frequency", "cx-vocal-frequency-value", "cx-vocal-distance",
   "cx-vocal-distance-value", "cx-vocal-reflectivity", "cx-vocal-reflectivity-value",
   "cx-vocal-absorption", "cx-vocal-absorption-value", "cx-vocal-play-source", "cx-vocal-play-received",
-  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-field", "cx-lenia-kernel", "cx-lenia-radius", "cx-lenia-centre", "cx-lenia-width", "cx-lenia-step", "cx-lenia-seed", "cx-lenia-seed-value", "cx-lenia-kernel-value", "cx-lenia-radius-value", "cx-lenia-centre-value", "cx-lenia-width-value", "cx-lenia-step-value", "cx-lenia-new-seed", "cx-vocal-identity-canvas", "cx-vocal-notation", "cx-vocal-identity-summary", "cx-vocal-scene-name",
+  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-field", "cx-lenia-kernel", "cx-lenia-radius", "cx-lenia-centre", "cx-lenia-width", "cx-lenia-step", "cx-lenia-seed", "cx-lenia-seed-value", "cx-lenia-kernel-value", "cx-lenia-radius-value", "cx-lenia-centre-value", "cx-lenia-width-value", "cx-lenia-step-value", "cx-lenia-new-seed", "cx-groove-style", "cx-groove-tempo", "cx-groove-tempo-value", "cx-groove-swing", "cx-groove-swing-value", "cx-groove-rhyme", "cx-groove-rhyme-value", "cx-groove-density", "cx-groove-density-value", "cx-vocal-identity-canvas", "cx-vocal-notation", "cx-vocal-identity-summary", "cx-vocal-scene-name",
   "cx-vocal-scene-condition", "cx-vocal-world-title", "cx-vocal-world-copy",
   "cx-vocal-received-label", "cx-vocal-level", "cx-vocal-duration",
   "cx-vocal-high", "cx-vocal-tail", "cx-vocal-arrival",
@@ -29,7 +29,7 @@ function makeCanvasContext() {
 function makeElement(id) {
   const listeners = {};
   const element = {
-    id, value: id.endsWith("frequency") ? "420" : id.endsWith("distance") ? "35" : id==="cx-lenia-kernel" ? "ring" : id==="cx-lenia-radius" ? "3.2" : id==="cx-lenia-centre" ? "0.18" : id==="cx-lenia-width" ? "0.065" : id==="cx-lenia-step" ? "0.12" : id==="cx-lenia-seed" ? "20261215" : "",
+    id, value: id.endsWith("frequency") ? "420" : id.endsWith("distance") ? "35" : id==="cx-lenia-kernel" ? "ring" : id==="cx-lenia-radius" ? "3.2" : id==="cx-lenia-centre" ? "0.18" : id==="cx-lenia-width" ? "0.065" : id==="cx-lenia-step" ? "0.12" : id==="cx-lenia-seed" ? "20261215" : id==="cx-groove-style" ? "broken" : id==="cx-groove-tempo" ? "100" : id==="cx-groove-swing" ? "18" : id==="cx-groove-rhyme" ? "72" : id==="cx-groove-density" ? "72" : "",
     textContent: "", dataset: {}, attributes: {}, classList: { toggle() {} },
     addEventListener(type, callback) { listeners[type] = callback; },
     setAttribute(name, value) { this.attributes[name] = value; },
@@ -80,7 +80,7 @@ assert.match(elements["cx-vocal-identity-summary"].textContent,/not a validated 
 assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.call(root._cxReceived) === "[object Float32Array]");
 assert.ok(root._cxImpulseResponse instanceof Float32Array || Object.prototype.toString.call(root._cxImpulseResponse) === "[object Float32Array]");
 assert.match(elements["cx-vocal-arrival"].textContent, /^102 ms$/);
-assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.94 s$/);
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–5\.24 s$/);
 const cavern = root._cxReceived.slice();
 const cavernIR = root._cxImpulseResponse.slice();
 assert.ok(cavernIR.length >= 12000, "the model impulse response must include its delayed tail");
@@ -102,7 +102,7 @@ assert.match(elements["cx-vocal-path-summary"].textContent,/West wall: 55\.0 m/)
 assert.equal(elements["cx-vocal-tail"].textContent, "437 ms");
 elements["cx-vocal-reflectivity"].dispatch("input", { target: { value: "0" } });
 assert.equal(elements["cx-vocal-tail"].textContent, "Minimal", "zero reflectivity removes reflected paths");
-assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.50 s$/);
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–4\.80 s$/);
 elements["cx-vocal-reflectivity"].dispatch("input", { target: { value: "100" } });
 assert.equal(elements["cx-vocal-tail"].textContent, "437 ms");
 
@@ -114,7 +114,7 @@ assert.ok(Number(elements["cx-vocal-high"].textContent.replace("%", "")) >= 0);
 
 elements["cx-vocal-distance"].dispatch("input", { target: { value: "100" } });
 assert.equal(elements["cx-vocal-arrival"].textContent, "292 ms");
-assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.80 s$/);
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–5\.09 s$/);
 const forestHigh = Number(elements["cx-vocal-high"].textContent.replace("%", ""));
 elements["cx-vocal-absorption"].dispatch("input", { target: { value: "200" } });
 const strongerAbsorptionHigh = Number(elements["cx-vocal-high"].textContent.replace("%", ""));
@@ -130,6 +130,8 @@ elements["cx-vocal-frequency"].value = "600";
 elements["cx-vocal-frequency"].dispatch("input", { target: { value: "600" } });
 const baselineSeed=Array.from(root._cxSource);
 assert.equal(root._cxSourceProfile.seed,20261215,"the configured seed must drive field initialisation");
+assert.equal(root._cxSourceProfile.tempo,100,"tempo must reach the sequencer");
+assert.equal(root._cxSourceProfile.groove,"broken","groove selection must reach the sequencer");
 assert.equal(root._cxSourceProfile.kernelProfile,"ring");
 elements["cx-lenia-kernel"].value="gaussian";
 elements["cx-lenia-radius"].value="4.2";
@@ -150,6 +152,13 @@ assert.equal(root._cxSourceProfile.seed,123456,"the editable seed must reach the
 const reproducible=Array.from(root._cxSource);
 elements["cx-lenia-seed"].dispatch("change");
 assert.deepEqual(Array.from(root._cxSource),reproducible,"same seed and parameters must reproduce the same source");
+const firstCall=Array.from(root._cxSource);
+const grooveBaseline=Array.from(root._cxSource);
+elements["cx-groove-tempo"].value="132";elements["cx-groove-tempo"].dispatch("change");
+assert.equal(root._cxSourceProfile.tempo,132,"tempo must alter the generated musical source");
+assert.notDeepEqual(Array.from(root._cxSource),grooveBaseline,"tempo changes must alter the rhythmically synthesised source");
+elements["cx-groove-style"].value="glitch";elements["cx-groove-style"].dispatch("change");
+assert.equal(root._cxSourceProfile.groove,"glitch","groove preset must be used by the sequencer");
 const firstCall=Array.from(root._cxSource);
 const firstProfile=elements["cx-vocal-notation"].textContent;
 elements["cx-vocal-regenerate"].dispatch("click");
