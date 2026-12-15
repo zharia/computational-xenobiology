@@ -13,7 +13,7 @@ const ids = [
   "cx-vocal-scene-condition", "cx-vocal-world-title", "cx-vocal-world-copy",
   "cx-vocal-received-label", "cx-vocal-level", "cx-vocal-duration",
   "cx-vocal-high", "cx-vocal-tail", "cx-vocal-arrival",
-  "cx-vocal-interpretation", "cx-vocal-source-time", "cx-vocal-received-time", "cx-vocal-ir"
+  "cx-vocal-interpretation", "cx-vocal-source-time", "cx-vocal-received-time", "cx-vocal-ir", "cx-vocal-path-summary"
 ];
 
 function makeCanvasContext() {
@@ -73,12 +73,26 @@ const cavern = root._cxReceived.slice();
 const cavernIR = root._cxImpulseResponse.slice();
 assert.ok(cavernIR.length >= 12000, "the model impulse response must include its delayed tail");
 assert.ok(cavernIR[0] > 0, "the direct path must appear at zero relative delay");
-assert.equal(elements["cx-vocal-tail"].textContent, "890 ms");
+assert.equal(root._cxAcousticGeometry.type, "2d-rectangular-image-source");
+assert.deepEqual(
+  Array.from(root._cxAcousticPaths, path => path.surface),
+  [null, "west", "east", "south", "north"],
+  "the cavern must contain the direct path and one first-order image path per wall"
+);
+const expectedSouthNorth = Math.hypot(35, 30);
+assert.ok(Math.abs(root._cxAcousticPaths[3].pathLength-expectedSouthNorth)<1e-9,
+  "south-wall image path must match the analytical 2-D distance");
+assert.ok(Math.abs(root._cxAcousticPaths[4].pathLength-expectedSouthNorth)<1e-9,
+  "north-wall image path must be symmetric with the south-wall path");
+assert.ok(Math.abs(root._cxAcousticPaths[1].pathLength-55)<1e-9,
+  "west-wall image path must have the analytically expected length");
+assert.match(elements["cx-vocal-path-summary"].textContent,/West wall: 55\.0 m/);
+assert.equal(elements["cx-vocal-tail"].textContent, "437 ms");
 elements["cx-vocal-reflectivity"].dispatch("input", { target: { value: "0" } });
 assert.equal(elements["cx-vocal-tail"].textContent, "Minimal", "zero reflectivity removes reflected paths");
 assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.50 s$/);
 elements["cx-vocal-reflectivity"].dispatch("input", { target: { value: "100" } });
-assert.equal(elements["cx-vocal-tail"].textContent, "890 ms");
+assert.equal(elements["cx-vocal-tail"].textContent, "437 ms");
 
 worlds.find(button => button.dataset.cxWorld === "forest").dispatch("click");
 assert.equal(elements["cx-vocal-world-title"].textContent, "A world that softens the call.");
