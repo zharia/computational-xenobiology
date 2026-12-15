@@ -62,7 +62,7 @@
       // Connected curves follow the local water-flow direction through the field.
       const waterFlow={scale:250,strength:76,speed:.9,phase:.4};
       for(let i=0;i<9;i++){
-        const pts=window.CXMorphology.traceStreamline(18,24+i*29,t,waterFlow,7,100);
+        const pts=window.CXMorphology.traceStreamline(360,24+i*29,t,waterFlow,7,100);
         if(pts.length>2)path("squirmer",pts,i%2?"rgba(255,255,255,.65)":"rgba(77,130,157,.5)",1.5);
       }
       // A tapered, deforming body with paired membranes: an unmistakably different silhouette.
@@ -150,7 +150,7 @@
       c.fillStyle="#c5d5c8";c.beginPath();c.moveTo(0,235);c.quadraticCurveTo(180,170,360,220);c.quadraticCurveTo(540,255,720,190);c.lineTo(720,280);c.lineTo(0,280);c.fill();
       const airFlow={scale:310,strength:82,speed:.58,phase:1.1};
       for(let i=0;i<7;i++){
-        const pts=window.CXMorphology.traceStreamline(14,38+i*32,t,airFlow,8,90);
+        const pts=window.CXMorphology.traceStreamline(360,38+i*32,t,airFlow,8,90);
         if(pts.length>2)path("glide",pts,"rgba(77,130,157,.45)",2);
       }
       const x=355+Math.sin(t*.38)*120+flow.x*1.6,y=126-Math.sin(t*.7)*18*b+flow.y*1.6;
@@ -187,7 +187,7 @@
       base("jet","#cfe7eb","#8bb8c5");
       const jetFlow={scale:250,strength:76,speed:.9,phase:.4};
       for(let i=0;i<8;i++){
-        const pts=window.CXMorphology.traceStreamline(12,24+i*31,t,jetFlow,7,90);
+        const pts=window.CXMorphology.traceStreamline(360,24+i*31,t,jetFlow,7,90);
         if(pts.length>2)path("jet",pts,"rgba(255,255,255,.55)",1.8);
       }
       const phase=t*2.2,pulse=(Math.sin(phase)+1)/2;
