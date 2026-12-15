@@ -51,10 +51,13 @@ jobs:
           node --check docs/javascripts/cx-morphology.js
           node --check docs/javascripts/locomotion-lab.js
           node --check docs/javascripts/vocalisation-lab.js
+          node --check docs/javascripts/life-history-lab.js
       - name: Test morphology solver
         run: node scripts/test_morphology.cjs
       - name: Test vocalisation laboratory
         run: node scripts/test_vocalisation_lab.cjs
+      - name: Test life-history laboratory
+        run: node scripts/test_life_history_lab.cjs
       - name: Validate repository-native work records
         run: python scripts/validate_project.py
       - name: Validate scientific schemas and templates
