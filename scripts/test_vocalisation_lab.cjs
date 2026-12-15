@@ -20,7 +20,7 @@ function makeCanvasContext() {
   return {
     fillRect() {}, clearRect() {}, beginPath() {}, moveTo() {}, lineTo() {},
     stroke() {}, fill() {}, arc() {}, ellipse() {}, quadraticCurveTo() {},
-    setLineDash() {}, fillText() {},
+    setLineDash() {}, fillText() {}, strokeRect() {}, save() {}, restore() {},
     createLinearGradient() { return { addColorStop() {} }; }
   };
 }
