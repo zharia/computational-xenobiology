@@ -230,3 +230,8 @@
 @media(max-width:850px){.cx-atlas-hero-grid{grid-template-columns:1fr;min-height:0}.cx-atlas-orbit{height:260px;max-width:360px;opacity:.75}.cx-atlas-group-head{grid-template-columns:1fr;gap:20px}.cx-atlas-principles{grid-template-columns:1fr;gap:25px}.cx-atlas-intro{grid-template-columns:1fr;gap:18px}.cx-atlas-intro>small{grid-column:1}.cx-atlas-art{height:210px}}
 @media(max-width:600px){.cx-atlas-overline{font-size:7px}.cx-atlas-hero{padding-left:22px;padding-right:22px}.cx-atlas-hero h1{font-size:61px}.cx-atlas-hero-grid{padding:35px 0 28px}.cx-atlas-orbit{height:210px}.cx-atlas-count{flex-wrap:wrap}.cx-atlas-index{display:grid;grid-template-columns:1fr 1fr;gap:0}.cx-atlas-index a{margin:0;padding:13px 8px 13px 0;font-size:7px}.cx-atlas-intro{padding:55px 24px}.cx-atlas-group{padding:65px 20px}.cx-atlas-group-head h2{font-size:46px}.cx-atlas-grid{grid-template-columns:1fr;gap:17px}.cx-atlas-art{height:205px}.cx-atlas-card-body{padding:22px 20px}.cx-atlas-meta{font-size:6px}.cx-atlas-footer{font-size:6px}.cx-atlas-footer a{font-size:7px}.cx-atlas-principles{padding:68px 24px}.cx-atlas-next{padding:70px 24px}.cx-atlas-next h2{font-size:43px}.cx-software-index-feature{grid-template-columns:1fr;padding:25px 22px}.cx-software-index-mark{height:95px}.cx-software-index-mark:before,.cx-software-index-mark:after{width:85px;height:85px}}
 @media(prefers-reduced-motion:reduce){.cx-atlas-card{transition:none}}
+
+/* Vocalisation and bioacoustics gallery entries */
+.cx-card-wavesongs .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#59483f,#172c35)}
+.cx-card-maad .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#284e58,#102833)}
+.cx-card-opensoundscape .cx-atlas-art{background:radial-gradient(ellipse at 50% 50%,#354d5b,#122733)}
