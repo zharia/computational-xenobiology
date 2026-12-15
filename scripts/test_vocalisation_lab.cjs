@@ -1,0 +1,86 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const ids = [
+  "cx-vocal-scene", "cx-vocal-source-spec", "cx-vocal-received-spec",
+  "cx-vocal-frequency", "cx-vocal-frequency-value", "cx-vocal-distance",
+  "cx-vocal-distance-value", "cx-vocal-play-source", "cx-vocal-play-received",
+  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-scene-name",
+  "cx-vocal-scene-condition", "cx-vocal-world-title", "cx-vocal-world-copy",
+  "cx-vocal-received-label", "cx-vocal-level", "cx-vocal-duration",
+  "cx-vocal-high", "cx-vocal-tail", "cx-vocal-arrival",
+  "cx-vocal-interpretation", "cx-vocal-source-time", "cx-vocal-received-time"
+];
+
+function makeCanvasContext() {
+  return {
+    fillRect() {}, clearRect() {}, beginPath() {}, moveTo() {}, lineTo() {},
+    stroke() {}, fill() {}, arc() {}, ellipse() {}, quadraticCurveTo() {},
+    setLineDash() {}, fillText() {},
+    createLinearGradient() { return { addColorStop() {} }; }
+  };
+}
+
+function makeElement(id) {
+  const listeners = {};
+  const element = {
+    id, value: id.endsWith("frequency") ? "420" : id.endsWith("distance") ? "35" : "",
+    textContent: "", dataset: {}, attributes: {}, classList: { toggle() {} },
+    addEventListener(type, callback) { listeners[type] = callback; },
+    setAttribute(name, value) { this.attributes[name] = value; },
+    getContext() { return this.context || (this.context = makeCanvasContext()); },
+    dispatch(type, event = {}) { if (listeners[type]) listeners[type]({ target: this, ...event }); },
+    width: id.endsWith("scene") ? 1100 : 640,
+    height: id.endsWith("scene") ? 390 : 210
+  };
+  return element;
+}
+
+const elements = Object.fromEntries(ids.map(id => [id, makeElement(id)]));
+const worlds = ["cavern", "forest", "plain"].map(name => {
+  const button = makeElement("world-" + name);
+  button.dataset.cxWorld = name;
+  return button;
+});
+const root = {
+  dataset: {}, isConnected: true, _cxReceived: null,
+  querySelector(selector) { return elements[selector.slice(1)]; },
+  querySelectorAll(selector) { return selector === "[data-cx-world]" ? worlds : []; }
+};
+const document = {
+  hidden: false,
+  getElementById(id) { return id === "cx-vocal-lab" ? root : null; },
+  addEventListener() {}
+};
+const context = {
+  document, window: {}, Float32Array, Math, Number, String, Object, Array,
+  requestAnimationFrame() { return 1; },
+  cancelAnimationFrame() {}
+};
+vm.runInNewContext(fs.readFileSync("docs/javascripts/vocalisation-lab.js", "utf8"), context, {
+  filename: "vocalisation-lab.js"
+});
+
+assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.call(root._cxReceived) === "[object Float32Array]");
+assert.match(elements["cx-vocal-arrival"].textContent, /^102 ms$/);
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.50 s$/);
+const cavern = root._cxReceived.slice();
+
+worlds.find(button => button.dataset.cxWorld === "forest").dispatch("click");
+assert.equal(elements["cx-vocal-world-title"].textContent, "A world that softens the call.");
+assert.notDeepEqual(Array.from(root._cxReceived), Array.from(cavern), "environment changes must transform the received samples");
+
+elements["cx-vocal-distance"].dispatch("input", { target: { value: "100" } });
+assert.equal(elements["cx-vocal-arrival"].textContent, "292 ms");
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.69 s$/);
+
+worlds.find(button => button.dataset.cxWorld === "plain").dispatch("click");
+assert.equal(elements["cx-vocal-world-title"].textContent, "A call without a chamber.");
+assert.equal(elements["cx-vocal-tail"].textContent, "Minimal");
+assert.ok(elements["cx-vocal-level"].textContent.endsWith(" dB"));
+assert.ok(elements["cx-vocal-high"].textContent.endsWith("%"));
+
+console.log("Vocalisation laboratory smoke tests passed: deterministic source, environment transformation, distance delay and metrics.");
