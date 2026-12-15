@@ -129,7 +129,7 @@ const firstProfile=elements["cx-vocal-notation"].textContent;
 elements["cx-vocal-regenerate"].dispatch("click");
 assert.notDeepEqual(Array.from(root._cxSource),firstCall,"regeneration must produce a genuinely different source waveform");
 assert.notEqual(elements["cx-vocal-notation"].textContent,firstProfile,"regeneration must produce a different symbolic vocalisation score");
-assert.match(elements["cx-vocal-status"].textContent,/newly varied/,"regeneration status must describe the changed source");
+assert.match(elements["cx-vocal-status"].textContent,/new Lenia-inspired field/,"regeneration status must describe the changed source");
 assert.ok(Number(elements["cx-vocal-high"].textContent.replace("%", "")) > forestHigh, "the open plain should retain more high-frequency energy than the forest model");
 
 console.log("Vocalisation laboratory smoke tests passed: variable regenerated source, environment transformation, distance delay and metrics.");
