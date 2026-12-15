@@ -115,6 +115,7 @@
     $("cx-vocal-received-label").textContent="After "+names[selected];
     $("cx-vocal-level").textContent=(result.level<0?"":"+")+result.level.toFixed(1)+" dB";
     $("cx-vocal-duration").textContent=result.duration.toFixed(2)+" s";
+    $("cx-vocal-received-time").textContent="0–"+result.duration.toFixed(2)+" s";
     $("cx-vocal-high").textContent=Math.round(result.high*100)+"%";
     $("cx-vocal-tail").textContent=result.tail?Math.round(result.tail*1000)+" ms":"Minimal";
     $("cx-vocal-arrival").textContent=Math.round(result.arrival*1000)+" ms";
