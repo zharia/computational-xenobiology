@@ -250,9 +250,31 @@
       c.fillStyle="#3c5b60";c.beginPath();c.moveTo(0,315);c.quadraticCurveTo(240,275,440,310);c.quadraticCurveTo(740,350,1100,292);c.lineTo(1100,390);c.lineTo(0,390);c.fill();
       for(let i=0;i<7;i++){c.fillStyle="#b6c6a022";c.beginPath();c.ellipse(100+i*165,310+(i%2)*13,65,7,0,0,Math.PI*2);c.fill();}
     }
-    const sx=155,rx=930-(distance-5)*3.8,sy=236,ry=236;
+    const sx=155,rx=selected==="cavern"?155+distance*7.5:930-(distance-5)*3.8,sy=220,ry=220;
     c.strokeStyle="#d4e5df30";c.setLineDash([5,9]);c.beginPath();c.moveTo(sx,sy);c.lineTo(rx,ry);c.stroke();c.setLineDash([]);
     for(let i=0;i<5;i++){const rad=((phase*55+i*90)%540);c.beginPath();c.ellipse(sx,sy,rad,rad*.32,0,0,Math.PI*2);c.strokeStyle="rgba(130,207,214,"+(1-rad/560)*.65+")";c.lineWidth=2;c.stroke();}
+    if(selected==="cavern"){
+      // The schematic now exposes the same rectangular chamber and four
+      // first-order reflection routes used by the image-source calculation.
+      const left=80,right=980,top=110,bottom=330,scale=7.5;
+      const toX=metres=>left+metres*scale,sourceX=toX(10),receiverX=toX(10+distance);
+      c.strokeStyle="#d4c3a0aa";c.lineWidth=2;c.setLineDash([]);
+      c.strokeRect(left,top,right-left,bottom-top);
+      c.fillStyle="#d7c6a6";c.font="10px system-ui";
+      c.fillText("RECTANGULAR CHAMBER · 120 × 30 m",left+8,top-9);
+      const routes=[
+        {label:"W",x:left,y:sy},
+        {label:"E",x:right,y:sy},
+        {label:"S",x:(sourceX+receiverX)/2,y:bottom},
+        {label:"N",x:(sourceX+receiverX)/2,y:top}
+      ];
+      c.save();c.strokeStyle="#83cbd2bb";c.fillStyle="#9bd6d9";c.lineWidth=1.8;c.setLineDash([7,6]);
+      for(const route of routes){
+        c.beginPath();c.moveTo(sourceX,sy);c.lineTo(route.x,route.y);c.lineTo(receiverX,ry);c.stroke();
+        c.fillText(route.label,route.x+5,route.y+(route.y===top?-5:14));
+      }
+      c.restore();c.setLineDash([]);
+    }
     c.fillStyle="#d89e7d";c.beginPath();c.ellipse(sx,sy-20,18,22,0,0,Math.PI*2);c.fill();c.strokeStyle="#f1d6c2";c.lineWidth=2;c.stroke();
     c.fillStyle="#d4e6dc";c.beginPath();c.arc(rx,ry-20,13,0,Math.PI*2);c.fill();c.strokeStyle="#82c9d1";c.stroke();
     c.fillStyle="#a9c3bd";c.font="700 15px system-ui";c.fillText("SOURCE",sx-31,sy+42);c.fillText("RECEIVER",rx-39,ry+42);
