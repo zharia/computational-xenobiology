@@ -243,7 +243,6 @@
       c.restore();
       // Ejected water and refill bubbles persist as particles and are carried by the same water field.
       const plumeLength=24+contraction*100,plumeWidth=5+contraction*18;
-      const step=Math.min(Math.max(dt,0),.04),contractionDelta=contraction-jetPreviousContraction;
       jetPreviousContraction=contraction;
       jetSpawnAccumulator+=step;
       while(jetSpawnAccumulator>=.035){
