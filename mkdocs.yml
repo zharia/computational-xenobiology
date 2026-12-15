@@ -129,6 +129,7 @@ nav:
       - Software:
           - software/index.md
           - Related research software: software/related-research-software.md
+          - Developmental genetics, morphology and phenotype: software/developmental-genetics-and-phenotype.md
           - Life history, mortality and death: software/life-history-mortality.md
           - CerebRL: software/cerebrl.md
       - Data: data/index.md
