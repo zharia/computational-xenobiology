@@ -7,6 +7,8 @@ assert.deepEqual(a.history,b.history,"fixed seed and parameters must reproduce i
 assert.ok(a.summary.apoptosis>0,"cell apoptosis must occur");
 assert.ok(a.summary.lysedCells>0,"post-mortem cells must eventually lyse");
 assert.ok(a.summary.deaths>0,"organismal mortality must occur");
+assert.ok(a.summary.medianOrganismLifespan>0,"realised organismal lifespan must be measured from death events");
+assert.ok(a.summary.medianCellLifespan>0,"realised cellular lifespan must be measured from cell-death events");
 assert.ok(a.summary.births>0,"mature organisms must be able to reproduce");
 assert.ok(a.history.corpses.some(x=>x>0),"corpses must persist before decomposition");
 assert.ok(a.history.senescent.some(x=>x>0),"senescence must be distinct from death");
