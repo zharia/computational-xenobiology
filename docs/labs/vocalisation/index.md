@@ -53,6 +53,16 @@
           <input id="cx-vocal-distance" type="range" min="5" max="100" step="5" value="35">
           <small>Distance changes free-field loss and the direct arrival delay, using an air sound speed of 343 m/s.</small>
         </div>
+        <div class="cx-vocal-material-control">
+          <label for="cx-vocal-reflectivity">Boundary reflectivity <output id="cx-vocal-reflectivity-value">100%</output></label>
+          <input id="cx-vocal-reflectivity" type="range" min="0" max="100" step="5" value="100">
+          <small>Scale the energy returned by the modelled reflecting paths. Zero removes those paths.</small>
+        </div>
+        <div class="cx-vocal-material-control">
+          <label for="cx-vocal-absorption">Medium absorption <output id="cx-vocal-absorption-value">100%</output></label>
+          <input id="cx-vocal-absorption" type="range" min="0" max="200" step="5" value="100">
+          <small>Scale the environment's frequency-dependent attenuation heuristic.</small>
+        </div>
         <div class="cx-vocal-actions"><button type="button" class="cx-vocal-button primary" id="cx-vocal-play-source">▶ Hear the emitted call</button><button type="button" class="cx-vocal-button" id="cx-vocal-play-received">▶ Hear the received call</button><button type="button" class="cx-vocal-button quiet" id="cx-vocal-regenerate">Regenerate source ↻</button></div>
         <p class="cx-vocal-status" id="cx-vocal-status" role="status" aria-live="polite">The source is ready. Choose a world and listen.</p>
       </div>
