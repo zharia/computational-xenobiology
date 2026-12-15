@@ -29,6 +29,7 @@
 
     <div class="cx-vocal-console">
       <div class="cx-vocal-console-top"><span>LIVE EXPERIMENT</span><span class="cx-vocal-model-tag">MODEL TIER 01 · INTERACTIVE APPROXIMATION</span></div>
+      <div class="cx-vocal-environment-head"><div><span class="cx-vocal-kicker">SOUND ENVIRONMENT</span><h3>Choose the world the call must cross.</h3></div><p>The environment is an active part of the experiment: geometry, distance, reflection and absorption transform the same emitted signal before it reaches the receiver.</p></div>
       <div class="cx-vocal-world-tabs" role="group" aria-label="Choose propagation environment">
         <button type="button" class="is-active" data-cx-world="cavern" aria-pressed="true"><span>01</span> Resonant cavern</button>
         <button type="button" data-cx-world="forest" aria-pressed="false"><span>02</span> Living forest</button>
@@ -42,38 +43,35 @@
         <div><span class="cx-vocal-kicker">WHAT THE WORLD DOES</span><h3 id="cx-vocal-world-title">A chamber that remembers.</h3></div>
         <p id="cx-vocal-world-copy">Hard enclosing surfaces return part of the sound to the chamber. Delayed reflections overlap the original call, extending its tail and creating a sense of space.</p>
       </div>
+      <div class="cx-vocal-scene-note"><span>LIVE PROPAGATION SCHEMATIC</span><span>Source → environment → receiver</span></div>
       <section class="cx-vocal-behaviour" aria-labelledby="cx-vocal-behaviour-title">
         <div class="cx-vocal-groove-head"><div><span class="cx-vocal-kicker">VOCAL BEHAVIOUR</span><h3 id="cx-vocal-behaviour-title">Give the organism a <em>voice.</em></h3></div><p>Choose how the call is produced and organised in time. These are acoustic behaviours—not musical patterns. The evolving Lenia field determines event activation, energy, spectral character and changing pitch.</p></div>
         <div class="cx-vocal-groove-console">
-          <label>Call behaviour<select id="cx-vocal-behaviour"><option value="isolated">Isolated call</option><option value="pulse-train" selected>Repeated pulse train</option><option value="trill">Rapid tremulation / trill</option><option value="click-train">Click sequence</option><option value="irregular-burst">Irregular burst call</option><option value="sustained">Sustained vocalisation</option></select><small>Temporal organisation of the emitted call.</small></label>
-          <label>Source mechanism<select id="cx-vocal-mechanism"><option value="compound" selected>Compound source</option><option value="oscillatory">Oscillatory / harmonic</option><option value="turbulent">Turbulent airflow</option><option value="impulsive">Impulsive / click-like</option><option value="nonlinear">Nonlinear / rough oscillator</option></select><small>Abstract acoustic source mechanism.</small></label>
-          <label>Pulse rate <output id="cx-vocal-pulse-rate-value">8 events/s</output><input id="cx-vocal-pulse-rate" type="range" min="1" max="32" step="1" value="8"><small>Nominal event rate; the field and timing irregularity alter realised events.</small></label>
-          <label>Timing irregularity <output id="cx-vocal-irregularity-value">28%</output><input id="cx-vocal-irregularity" type="range" min="0" max="100" step="1" value="28"><small>Variation in inter-event intervals.</small></label>
-          <label>Event count <output id="cx-vocal-event-count-value">5</output><input id="cx-vocal-event-count" type="range" min="1" max="12" step="1" value="5"><small>Requested number of events in a call group.</small></label>
+          <table class="cx-parameter-table" aria-label="Vocal behaviour parameters">
+            <thead><tr><th scope="col">Parameter</th><th scope="col">Setting</th><th scope="col">What it controls</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><label for="cx-vocal-behaviour">Call behaviour</label></th><td><select id="cx-vocal-behaviour"><option value="isolated">Isolated call</option><option value="pulse-train" selected>Repeated pulse train</option><option value="trill">Rapid tremulation / trill</option><option value="click-train">Click sequence</option><option value="irregular-burst">Irregular burst call</option><option value="sustained">Sustained vocalisation</option></select></td><td>Temporal organisation of the emitted call.</td></tr>
+              <tr><th scope="row"><label for="cx-vocal-mechanism">Source mechanism</label></th><td><select id="cx-vocal-mechanism"><option value="compound" selected>Compound source</option><option value="oscillatory">Oscillatory / harmonic</option><option value="turbulent">Turbulent airflow</option><option value="impulsive">Impulsive / click-like</option><option value="nonlinear">Nonlinear / rough oscillator</option></select></td><td>Abstract acoustic mechanism used to produce the source waveform.</td></tr>
+              <tr><th scope="row"><label for="cx-vocal-pulse-rate">Pulse rate</label></th><td><output id="cx-vocal-pulse-rate-value">8 events/s</output><input id="cx-vocal-pulse-rate" type="range" min="1" max="32" step="1" value="8"></td><td>Nominal event rate; field dynamics and timing irregularity alter realised events.</td></tr>
+              <tr><th scope="row"><label for="cx-vocal-irregularity">Timing irregularity</label></th><td><output id="cx-vocal-irregularity-value">28%</output><input id="cx-vocal-irregularity" type="range" min="0" max="100" step="1" value="28"></td><td>Variation in the intervals between successive events.</td></tr>
+              <tr><th scope="row"><label for="cx-vocal-event-count">Event count</label></th><td><output id="cx-vocal-event-count-value">5</output><input id="cx-vocal-event-count" type="range" min="1" max="12" step="1" value="5"></td><td>Requested number of events in a call group.</td></tr>
+              <tr><th scope="row"><label for="cx-vocal-frequency">Source fundamental</label></th><td><output id="cx-vocal-frequency-value">420 Hz</output><input id="cx-vocal-frequency" type="range" min="180" max="720" step="10" value="420"></td><td>Base frequency anchor for the source. Lenia-driven centroid movement modulates the realised pitch.</td></tr>
+            </tbody>
+          </table>
         </div>
         <div class="cx-vocal-groove-foot"><span>CALL MORPHOLOGY · EVENT TIMING · SOURCE MECHANISM</span><span>Regenerate to evolve a new field and call.</span></div>
       </section>
-      <div class="cx-vocal-controls">
-        <div class="cx-vocal-source-control">
-          <label for="cx-vocal-frequency">Source fundamental <output id="cx-vocal-frequency-value">420 Hz</output></label>
-          <input id="cx-vocal-frequency" type="range" min="180" max="720" step="10" value="420">
-          <small>Change the organism's call, then compare all three worlds again.</small>
-        </div>
-        <div class="cx-vocal-distance-control">
-          <label for="cx-vocal-distance">Source–receiver distance <output id="cx-vocal-distance-value">35 m</output></label>
-          <input id="cx-vocal-distance" type="range" min="5" max="100" step="5" value="35">
-          <small>Distance changes free-field loss and the direct arrival delay, using an air sound speed of 343 m/s.</small>
-        </div>
-        <div class="cx-vocal-material-control">
-          <label for="cx-vocal-reflectivity">Boundary reflectivity <output id="cx-vocal-reflectivity-value">100%</output></label>
-          <input id="cx-vocal-reflectivity" type="range" min="0" max="100" step="5" value="100">
-          <small>Scale the energy returned by the modelled reflecting paths. Zero removes those paths.</small>
-        </div>
-        <div class="cx-vocal-material-control">
-          <label for="cx-vocal-absorption">Medium absorption <output id="cx-vocal-absorption-value">100%</output></label>
-          <input id="cx-vocal-absorption" type="range" min="0" max="200" step="5" value="100">
-          <small>Scale the environment's frequency-dependent attenuation heuristic.</small>
-        </div>
+      <section class="cx-vocal-environment-controls" aria-labelledby="cx-vocal-environment-controls-title">
+        <div class="cx-vocal-table-heading"><div><span class="cx-vocal-kicker">PROPAGATION PARAMETERS</span><h3 id="cx-vocal-environment-controls-title">Tune the listening world.</h3></div><p>These parameters act on the environment after the source has been generated. Changing them never silently rewrites the emitted call.</p></div>
+        <table class="cx-parameter-table cx-parameter-table-environment" aria-label="Sound environment parameters">
+          <thead><tr><th scope="col">Parameter</th><th scope="col">Setting</th><th scope="col">What it changes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><label for="cx-vocal-distance">Source–receiver distance</label></th><td><output id="cx-vocal-distance-value">35 m</output><input id="cx-vocal-distance" type="range" min="5" max="100" step="5" value="35"></td><td>Free-field level loss and direct-arrival delay at 343 m/s.</td></tr>
+            <tr><th scope="row"><label for="cx-vocal-reflectivity">Boundary reflectivity</label></th><td><output id="cx-vocal-reflectivity-value">100%</output><input id="cx-vocal-reflectivity" type="range" min="0" max="100" step="5" value="100"></td><td>Scales energy returned by modelled reflecting paths. Zero removes those paths.</td></tr>
+            <tr><th scope="row"><label for="cx-vocal-absorption">Medium absorption</label></th><td><output id="cx-vocal-absorption-value">100%</output><input id="cx-vocal-absorption" type="range" min="0" max="200" step="5" value="100"></td><td>Scales the environment's frequency-dependent attenuation heuristic.</td></tr>
+          </tbody>
+        </table>
+      </section>
         <div class="cx-vocal-actions"><button type="button" class="cx-vocal-button primary" id="cx-vocal-play-source">▶ Hear the emitted call</button><button type="button" class="cx-vocal-button" id="cx-vocal-play-received">▶ Hear the received call</button><button type="button" class="cx-vocal-button quiet" id="cx-vocal-regenerate">Regenerate source ↻</button></div>
         <p class="cx-vocal-status" id="cx-vocal-status" role="status" aria-live="polite">The source is ready. Choose a world and listen.</p>
       </div>
@@ -100,12 +98,17 @@
       <div class="cx-lenia-instrument" aria-labelledby="cx-lenia-instrument-title">
         <div class="cx-lenia-instrument-head"><div><span class="cx-vocal-kicker">THE GENERATIVE MECHANISM</span><h3 id="cx-lenia-instrument-title">Shape the field. Shape the call.</h3></div><p>These are live parameters of the cellular automaton—not post-processing effects. Change one, evolve the field again, and the new field drives the source waveform and spectrogram.</p></div>
         <div class="cx-lenia-controls">
-          <label>Kernel profile<select id="cx-lenia-kernel"><option value="ring" selected>Annular / ring</option><option value="gaussian">Gaussian / centre-weighted</option><option value="disk">Uniform / disk</option></select><small>Changes how neighbouring cells contribute to local perception.</small></label>
-          <label>Kernel radius <output id="cx-lenia-radius-value">3.2</output><input id="cx-lenia-radius" type="range" min="2" max="6" step="0.1" value="3.2"><small>Spatial reach of the neighbourhood kernel, in cells.</small></label>
-          <label>Growth centre <output id="cx-lenia-centre-value">0.180</output><input id="cx-lenia-centre" type="range" min="0.05" max="0.35" step="0.005" value="0.18"><small>Local perception at which the growth response is maximal.</small></label>
-          <label>Growth width <output id="cx-lenia-width-value">0.065</output><input id="cx-lenia-width" type="range" min="0.02" max="0.15" step="0.005" value="0.065"><small>Width of the bell-shaped growth response; smaller values make it more selective.</small></label>
-          <label>Time step <output id="cx-lenia-step-value">0.120</output><input id="cx-lenia-step" type="range" min="0.02" max="0.2" step="0.005" value="0.12"><small>Update increment per simulated frame. Larger steps change the field more aggressively.</small></label>
-          <label>Reproducible seed <output id="cx-lenia-seed-value">20261215</output><input id="cx-lenia-seed" type="number" min="1" max="2147483646" step="1" value="20261215"><small>The same seed and parameters reproduce the same field and audio.</small></label>
+          <table class="cx-parameter-table" aria-label="Lenia field parameters">
+            <thead><tr><th scope="col">Parameter</th><th scope="col">Setting</th><th scope="col">What it controls</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><label for="cx-lenia-kernel">Kernel profile</label></th><td><select id="cx-lenia-kernel"><option value="ring" selected>Annular / ring</option><option value="gaussian">Gaussian / centre-weighted</option><option value="disk">Uniform / disk</option></select></td><td>How neighbouring cells contribute to local perception.</td></tr>
+              <tr><th scope="row"><label for="cx-lenia-radius">Kernel radius</label></th><td><output id="cx-lenia-radius-value">3.2</output><input id="cx-lenia-radius" type="range" min="2" max="6" step="0.1" value="3.2"></td><td>Spatial reach of the neighbourhood kernel, in cells.</td></tr>
+              <tr><th scope="row"><label for="cx-lenia-centre">Growth centre</label></th><td><output id="cx-lenia-centre-value">0.180</output><input id="cx-lenia-centre" type="range" min="0.05" max="0.35" step="0.005" value="0.18"></td><td>Local perception at which the growth response is maximal.</td></tr>
+              <tr><th scope="row"><label for="cx-lenia-width">Growth width</label></th><td><output id="cx-lenia-width-value">0.065</output><input id="cx-lenia-width" type="range" min="0.02" max="0.15" step="0.005" value="0.065"></td><td>Width of the bell-shaped growth response; smaller values make it more selective.</td></tr>
+              <tr><th scope="row"><label for="cx-lenia-step">Time step</label></th><td><output id="cx-lenia-step-value">0.120</output><input id="cx-lenia-step" type="range" min="0.02" max="0.2" step="0.005" value="0.12"></td><td>Update increment per simulated frame; larger steps change the field more aggressively.</td></tr>
+              <tr><th scope="row"><label for="cx-lenia-seed">Reproducible seed</label></th><td><output id="cx-lenia-seed-value">20261215</output><input id="cx-lenia-seed" type="number" min="1" max="2147483646" step="1" value="20261215"></td><td>Same seed and parameters reproduce the same field and audio.</td></tr>
+            </tbody>
+          </table>
         </div>
         <div class="cx-lenia-actions"><button type="button" class="cx-vocal-button primary" id="cx-lenia-new-seed">New seed · evolve another field</button><span>Or retain the seed and adjust parameters to isolate their effects.</span></div>
       </div>
