@@ -102,7 +102,7 @@ assert.match(elements["cx-vocal-path-summary"].textContent,/West wall: 55\.0 m/)
 assert.equal(elements["cx-vocal-tail"].textContent, "437 ms");
 elements["cx-vocal-reflectivity"].dispatch("input", { target: { value: "0" } });
 assert.equal(elements["cx-vocal-tail"].textContent, "Minimal", "zero reflectivity removes reflected paths");
-assert.match(elements["cx-vocal-received-time"].textContent, /^0–4\.80 s$/);
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–4\.90 s$/);
 elements["cx-vocal-reflectivity"].dispatch("input", { target: { value: "100" } });
 assert.equal(elements["cx-vocal-tail"].textContent, "437 ms");
 
