@@ -107,15 +107,60 @@
       const variance=Math.sqrt(Math.max(0,energy/cells-mean*mean));varianceSeries[f]=variance;
       for(let h=0;h<4;h++)harmonics[h][f]=0.12+0.88*Math.min(1,sector[h]/(size*size/4)*2.4+variance*1.8);
     }
+    // Musical resynthesis: the Lenia field controls a small ensemble of
+    // pitched voices, plucked transients and resonant colour. This is a
+    // deliberately musical sonification, not a claim about animal anatomy.
     const data=new Float32Array(count);
+    const scale=[0,3,5,7,10,12,15,17,19,22,24];
+    const voiceDegrees=[0,2,4,7],voiceGains=[0.34,0.22,0.16,0.11];
+    const phases=[0,0,0,0],lastActivity=activity[0];
+    const interp=(series,t)=>{const fi=clamp(t/duration*(frames-1),0,frames-1),lo=Math.floor(fi),hi=Math.min(frames-1,lo+1),q=fi-lo;return series[lo]*(1-q)+series[hi]*q;};
+    const smooth=(x)=>x*x*(3-2*x);
+    let previousActivity=lastActivity,lowNoise=0,midNoise=0,highNoise=0;
+    let rng=p.seed>>>0;const noise=()=>{rng=(1664525*rng+1013904223)>>>0;return rng/2147483648-1;};
+    const formants=[Math.max(420,f0*2.1),Math.max(1050,f0*4.7),Math.max(2200,f0*8.2)];
+    const formantGain=f=>0.32+0.68*Math.max(0,...formants.map((c,i)=>Math.exp(-Math.pow((f-c)/(c*(i===0?0.42:0.28)),2))));
     for(let i=0;i<count;i++){
-      const t=i/sampleRate,fi=Math.min(frames-1,t/duration*(frames-1)),a=Math.floor(fi),b=Math.min(frames-1,a+1),q=fi-a;
-      const at=v=>v[a]*(1-q)+v[b]*q,pulse=at(activity),position=at(centroid),roughness=at(varianceSeries);
-      const env=Math.min(1,t/0.045)*Math.min(1,(duration-t)/0.32);
-      const phase=2*Math.PI*f0*t*Math.pow(2,((position-0.5)*p.pitchRange)/12);
-      let tone=0;for(let h=0;h<4;h++)tone+=at(harmonics[h])*Math.sin((h+1)*phase+h*0.2);
-      const air=p.air*(0.45+roughness)*Math.sin(2*Math.PI*(1450+position*900)*t);
-      data[i]=0.68*env*(0.22+Math.min(0.78,pulse*2.8))*(tone+air);
+      const t=i/sampleRate,progress=t/duration;
+      const pulse=interp(activity,t),position=interp(centroid,t),rough=interp(varianceSeries,t);
+      const change=pulse-previousActivity;previousActivity=pulse;
+      const movement=interp(centroid,Math.min(duration,t+0.012))-position;
+      const phrase=0.72+0.28*Math.sin(2*Math.PI*(0.42+position*0.18)*t+position*3);
+      const bodyEnv=smooth(clamp(t/0.055,0,1))*smooth(clamp((duration-t)/0.28,0,1));
+      const noteContour=scale[Math.min(scale.length-1,Math.floor(clamp(position*0.72+pulse*1.8,0,0.999)*scale.length))];
+      const root=f0*Math.pow(2,(noteContour-12)/12);
+      let ensemble=0;
+      for(let v=0;v<4;v++){
+        const degree=scale[(Math.min(scale.length-1,noteContour+voiceDegrees[v]))%scale.length];
+        const interval=Math.pow(2,degree/12);
+        const detune=1+0.0025*Math.sin(2*Math.PI*(0.17+v*0.07)*t+v);
+        const hz=root*interval*detune*(1+movement*3.5);
+        phases[v]+=2*Math.PI*hz/sampleRate;
+        const beat=0.5+0.5*Math.sin(2*Math.PI*(1.1+v*0.31)*t+v*1.7+position*4);
+        const fieldGate=0.18+0.82*clamp(pulse*3.4+rough*1.7,0,1);
+        const attack=0.18+0.82*Math.exp(-((progress*2.1-(0.12+v*0.09))/0.12)**2);
+        const decay=0.58+0.42*Math.exp(-progress*(1.1+v*0.6));
+        const voiceEnv=bodyEnv*fieldGate*phrase*decay*(0.72+0.28*beat)*(0.76+0.24*attack);
+        const ph=phases[v];
+        const partials=
+          Math.sin(ph)+
+          0.42*Math.sin(2*ph+0.12)+
+          (0.20+rough*0.22)*Math.sin(3*ph+0.31)+
+          0.11*Math.sin(4*ph+0.47)+
+          (v===0?0.09*Math.sin(5.03*ph):0.045*Math.sin(5.4*ph+v));
+        ensemble+=voiceGains[v]*voiceEnv*partials*formantGain(hz);
+      }
+      // A field-change impulse excites a short, inharmonic resonator cluster.
+      const excitation=clamp(Math.abs(change)*34+rough*0.11,0,0.8);
+      const strike=Math.exp(-((t*8-Math.round(t*8))**2)/0.0018)*excitation;
+      const bell=Math.sin(2*Math.PI*(f0*2.76)*t)*0.55+
+        Math.sin(2*Math.PI*(f0*4.08)*t+0.4)*0.29+
+        Math.sin(2*Math.PI*(f0*6.31)*t+0.8)*0.16;
+      const n=noise();
+      lowNoise+=0.035*(n-lowNoise);midNoise+=0.19*(n-midNoise);highNoise+=0.62*(n-highNoise);
+      const breath=(highNoise-midNoise)*0.025*(0.2+rough*2);
+      const grain=(midNoise-lowNoise)*0.035*(0.15+excitation);
+      data[i]=0.62*(ensemble+strike*bell*0.23+breath+grain);
     }
     p.field={size,frames,history,activity,centroid,variance:varianceSeries,harmonics,kernelCount:kernel.length};
     sourceProfile=p;return data;

@@ -70,6 +70,12 @@ assert.match(elements["cx-vocal-notation"].textContent,/F0:420Hz/,"the source sc
 assert.match(elements["cx-vocal-notation"].textContent,/MODEL:LENIA-INSPIRED/,"the score must identify the Lenia-inspired source");
 assert.match(elements["cx-vocal-notation"].textContent,/KERNEL:/,"the score must encode the field kernel");
 assert.ok(root._cxSource instanceof Float32Array || Object.prototype.toString.call(root._cxSource) === "[object Float32Array]");
+const sourceSamples=Array.from(root._cxSource);
+const uniqueSamples=new Set(sourceSamples.filter((_,i)=>i%97===0).map(v=>v.toFixed(5)));
+assert.ok(uniqueSamples.size>80,"the musical source must contain evolving, non-static structure");
+const sourceRms=Math.sqrt(sourceSamples.reduce((sum,v)=>sum+v*v,0)/sourceSamples.length);
+assert.ok(sourceRms>0.015,"the musical source must have audible energy");
+
 assert.match(elements["cx-vocal-identity-summary"].textContent,/not a validated model/,"the summary must state the model boundary");
 assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.call(root._cxReceived) === "[object Float32Array]");
 assert.ok(root._cxImpulseResponse instanceof Float32Array || Object.prototype.toString.call(root._cxImpulseResponse) === "[object Float32Array]");
