@@ -64,3 +64,15 @@ assert.ok(Math.abs(dUdx + dVdy) < 1e-7, "the stream-function field should be app
 assert.throws(() => flow(0, 0, 0, { scale: 0 }), error => error.name === "TypeError");
 console.log("Environmental flow-field checks passed.");
 
+
+const trace = window.CXMorphology.traceStreamline;
+const streamline = trace(30, 140, 1.4, fieldArgs, 5, 60, { width: 720, height: 280 });
+assert.ok(streamline.length > 2, "a streamline should integrate multiple connected points");
+assert.deepEqual(Array.from(streamline[0]), [30, 140], "a streamline should preserve its seed");
+for (let i = 1; i < streamline.length; i++) {
+  const [x0, y0] = streamline[i - 1], [x1, y1] = streamline[i];
+  assert.ok(Math.hypot(x1 - x0, y1 - y0) <= 5 + 1e-8, "streamline steps should remain bounded");
+  assert.ok(x1 >= 0 && x1 <= 720 && y1 >= 0 && y1 <= 280, "streamlines should remain inside their domain");
+}
+assert.throws(() => trace(0, 0, 0, {}, 0, 10), error => error.name === "TypeError");
+console.log("Environmental streamline checks passed.");
