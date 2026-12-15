@@ -340,8 +340,6 @@
       airWake.step(step,clocks.glide,(x,y,time)=>window.CXMorphology.sampleFlowField(x,y,time,{scale:310,strength:82,speed:.58,phase:1.1}));
       drawWalk();drawSquirmer(dt);drawGranular(dt);drawGlide(dt);drawJet(dt);drawSwarm(dt);
       // Wake fields remain coupled to motion; abstract contour lines are hidden.
-      // Wake fields remain coupled to motion; abstract contour lines are hidden.
-      // Wake fields remain coupled to motion; abstract contour lines are hidden.
     }
     function labels(){out("cx-slip-stiffness-value",val("cx-slip-stiffness").toFixed(0));out("cx-squirmer-b1-value",val("cx-squirmer-b1").toFixed(1));out("cx-granular-amplitude-value",val("cx-granular-amplitude").toFixed(2));out("cx-glide-breeze-value",val("cx-glide-breeze").toFixed(1));out("cx-jet-pulse-value",val("cx-jet-pulse").toFixed(1));out("cx-swarm-follow-value",val("cx-swarm-follow").toFixed(1));render();}
     function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;Object.keys(clocks).forEach(key=>{clocks[key]+=dt;});render(dt);raf=requestAnimationFrame(frame);}
