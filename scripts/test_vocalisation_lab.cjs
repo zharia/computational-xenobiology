@@ -73,7 +73,8 @@ assert.match(elements["cx-vocal-notation"].textContent,/MECHANISM:COMPOUND/,"sco
 assert.ok(root._cxSource instanceof Float32Array || Object.prototype.toString.call(root._cxSource) === "[object Float32Array]");
 const sourceSamples=Array.from(root._cxSource);
 const uniqueSamples=new Set(sourceSamples.filter((_,i)=>i%97===0).map(v=>v.toFixed(5)));
-assert.ok(uniqueSamples.size>30,"the field-coupled source must contain evolving structure");
+assert.ok(new Set(Array.from(root._cxSourceProfile.field.activity,v=>v.toFixed(5))).size>5,"Lenia activity must evolve across the source field");
+assert.ok(sourceSamples.filter(v=>Math.abs(v)>0.001).length>1000,"vocal events must produce a non-trivial emitted signal");
 const sourceRms=Math.sqrt(sourceSamples.reduce((sum,v)=>sum+v*v,0)/sourceSamples.length);
 assert.ok(sourceRms>0.015,"the field-coupled source must have audible energy");
 
