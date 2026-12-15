@@ -327,17 +327,10 @@
 @media(max-width:480px){.cx-lenia-instrument-head,.cx-lenia-controls{grid-template-columns:1fr}}
 
 /* Musical Lenia playground: a prominent, playable groove deck */
-.cx-vocal-groove{margin:22px 0 8px;padding:clamp(20px,3vw,34px);background:#132d38;color:#e9efe7;border:1px solid #31505a}
-.cx-vocal-groove-head{display:grid;grid-template-columns:.85fr 1fr;gap:28px;align-items:end;margin-bottom:22px}
-.cx-vocal-groove-head h3{font:italic clamp(29px,3.4vw,43px)/1.08 Georgia,serif;color:#f0eee2;margin:9px 0 0}
-.cx-vocal-groove-head h3 em{color:#d9a184}
-.cx-vocal-groove-head>p{max-width:560px;margin:0;color:#b7cbc4;font-size:12px;line-height:1.8}
-.cx-vocal-groove-console{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px;padding:20px;background:#0c222c}
-.cx-vocal-groove-console label{display:block;min-width:0;color:#dce8df;font-size:11px;font-weight:700}
-.cx-vocal-groove-console output{float:right;color:#9bd2d2;font-variant-numeric:tabular-nums}
-.cx-vocal-groove-console input,.cx-vocal-groove-console select{display:block;width:100%;margin:12px 0 7px;accent-color:#d59b7b}
-.cx-vocal-groove-console select{padding:10px 8px;background:#1c3943;border:1px solid #527079;color:#e9efe7;font:11px system-ui}
-.cx-vocal-groove-console small{display:block;color:#8fa9a3;font-size:9px;line-height:1.55;font-weight:400}
-.cx-vocal-groove-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;color:#92ada6;font:9px ui-monospace,monospace;letter-spacing:.06em}
-@media(max-width:850px){.cx-vocal-groove-head{grid-template-columns:1fr}.cx-vocal-groove-console{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.cx-vocal-groove{padding:18px 14px}.cx-vocal-groove-console{grid-template-columns:1fr}.cx-vocal-groove-foot{font-size:8px}}
+.cx-vocal-behaviour .cx-vocal-groove-head h3 em{color:#8bcbd2}
+.cx-vocal-behaviour .cx-vocal-groove-console{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cx-vocal-behaviour .cx-vocal-groove-console label{min-width:0}
+.cx-vocal-behaviour .cx-vocal-groove-console select{width:100%;min-height:42px}
+.cx-vocal-behaviour .cx-vocal-groove-foot{border-top:1px solid #34515b;padding-top:12px}
+@media(max-width:850px){.cx-vocal-behaviour .cx-vocal-groove-console{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cx-vocal-behaviour .cx-vocal-groove-console{grid-template-columns:1fr}}

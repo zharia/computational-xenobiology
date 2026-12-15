@@ -9,7 +9,7 @@ const ids = [
   "cx-vocal-frequency", "cx-vocal-frequency-value", "cx-vocal-distance",
   "cx-vocal-distance-value", "cx-vocal-reflectivity", "cx-vocal-reflectivity-value",
   "cx-vocal-absorption", "cx-vocal-absorption-value", "cx-vocal-play-source", "cx-vocal-play-received",
-  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-field", "cx-lenia-kernel", "cx-lenia-radius", "cx-lenia-centre", "cx-lenia-width", "cx-lenia-step", "cx-lenia-seed", "cx-lenia-seed-value", "cx-lenia-kernel-value", "cx-lenia-radius-value", "cx-lenia-centre-value", "cx-lenia-width-value", "cx-lenia-step-value", "cx-lenia-new-seed", "cx-groove-style", "cx-groove-tempo", "cx-groove-tempo-value", "cx-groove-swing", "cx-groove-swing-value", "cx-groove-rhyme", "cx-groove-rhyme-value", "cx-groove-density", "cx-groove-density-value", "cx-vocal-identity-canvas", "cx-vocal-notation", "cx-vocal-identity-summary", "cx-vocal-scene-name",
+  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-field", "cx-lenia-kernel", "cx-lenia-radius", "cx-lenia-centre", "cx-lenia-width", "cx-lenia-step", "cx-lenia-seed", "cx-lenia-seed-value", "cx-lenia-kernel-value", "cx-lenia-radius-value", "cx-lenia-centre-value", "cx-lenia-width-value", "cx-lenia-step-value", "cx-lenia-new-seed", "cx-vocal-behaviour", "cx-vocal-mechanism", "cx-vocal-pulse-rate", "cx-vocal-pulse-rate-value", "cx-vocal-irregularity", "cx-vocal-irregularity-value", "cx-vocal-event-count", "cx-vocal-event-count-value", "cx-vocal-identity-canvas", "cx-vocal-notation", "cx-vocal-identity-summary", "cx-vocal-scene-name",
   "cx-vocal-scene-condition", "cx-vocal-world-title", "cx-vocal-world-copy",
   "cx-vocal-received-label", "cx-vocal-level", "cx-vocal-duration",
   "cx-vocal-high", "cx-vocal-tail", "cx-vocal-arrival",
@@ -29,7 +29,7 @@ function makeCanvasContext() {
 function makeElement(id) {
   const listeners = {};
   const element = {
-    id, value: id.endsWith("frequency") ? "420" : id.endsWith("distance") ? "35" : id==="cx-lenia-kernel" ? "ring" : id==="cx-lenia-radius" ? "3.2" : id==="cx-lenia-centre" ? "0.18" : id==="cx-lenia-width" ? "0.065" : id==="cx-lenia-step" ? "0.12" : id==="cx-lenia-seed" ? "20261215" : id==="cx-groove-style" ? "broken" : id==="cx-groove-tempo" ? "100" : id==="cx-groove-swing" ? "18" : id==="cx-groove-rhyme" ? "72" : id==="cx-groove-density" ? "72" : "",
+    id, value: id.endsWith("frequency") ? "420" : id.endsWith("distance") ? "35" : id==="cx-lenia-kernel" ? "ring" : id==="cx-lenia-radius" ? "3.2" : id==="cx-lenia-centre" ? "0.18" : id==="cx-lenia-width" ? "0.065" : id==="cx-lenia-step" ? "0.12" : id==="cx-lenia-seed" ? "20261215" : id==="cx-vocal-behaviour" ? "pulse-train" : id==="cx-vocal-mechanism" ? "compound" : id==="cx-vocal-pulse-rate" ? "8" : id==="cx-vocal-irregularity" ? "28" : id==="cx-vocal-event-count" ? "5" : "",
     textContent: "", dataset: {}, attributes: {}, classList: { toggle() {} },
     addEventListener(type, callback) { listeners[type] = callback; },
     setAttribute(name, value) { this.attributes[name] = value; },
@@ -68,13 +68,14 @@ vm.runInNewContext(fs.readFileSync("docs/javascripts/vocalisation-lab.js", "utf8
 
 assert.match(elements["cx-vocal-notation"].textContent,/F0:420Hz/,"the source score must encode the selected fundamental");
 assert.match(elements["cx-vocal-notation"].textContent,/MODEL:LENIA-INSPIRED/,"the score must identify the Lenia-inspired source");
-assert.match(elements["cx-vocal-notation"].textContent,/KERNEL:/,"the score must encode the field kernel");
+assert.match(elements["cx-vocal-notation"].textContent,/BEHAVIOUR:PULSE-TRAIN/,"score encodes call behaviour");
+assert.match(elements["cx-vocal-notation"].textContent,/MECHANISM:COMPOUND/,"score encodes source mechanism");
 assert.ok(root._cxSource instanceof Float32Array || Object.prototype.toString.call(root._cxSource) === "[object Float32Array]");
 const sourceSamples=Array.from(root._cxSource);
 const uniqueSamples=new Set(sourceSamples.filter((_,i)=>i%97===0).map(v=>v.toFixed(5)));
-assert.ok(uniqueSamples.size>80,"the musical source must contain evolving, non-static structure");
+assert.ok(uniqueSamples.size>30,"the field-coupled source must contain evolving structure");
 const sourceRms=Math.sqrt(sourceSamples.reduce((sum,v)=>sum+v*v,0)/sourceSamples.length);
-assert.ok(sourceRms>0.015,"the musical source must have audible energy");
+assert.ok(sourceRms>0.015,"the field-coupled source must have audible energy");
 
 assert.match(elements["cx-vocal-identity-summary"].textContent,/not a validated model/,"the summary must state the model boundary");
 assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.call(root._cxReceived) === "[object Float32Array]");
@@ -166,4 +167,6 @@ assert.notEqual(elements["cx-vocal-notation"].textContent,firstProfile,"regenera
 assert.match(elements["cx-vocal-status"].textContent,/new Lenia-inspired field/,"regeneration status must describe the changed source");
 assert.ok(Number(elements["cx-vocal-high"].textContent.replace("%", "")) > forestHigh, "the open plain should retain more high-frequency energy than the forest model");
 
-console.log("Vocalisation laboratory smoke tests passed: variable regenerated source, environment transformation, distance delay and metrics.");
+assert.ok(root._cxSourceProfile.events.length>0,"Lenia field must generate vocal events");
+assert.match(elements["cx-vocal-identity-summary"].textContent,/vocal events/);
+console.log("Vocalisation laboratory smoke tests passed: Lenia-driven vocal events, regeneration, environment transformation, distance delay and metrics.");

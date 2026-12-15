@@ -53,170 +53,38 @@
     return data;
   }
   function makeLeniaSource(f0, options={}) {
-    // Lenia-inspired 2-D continuous cellular automaton; a generative analogy,
-    // not a validated model of biological vocal tissue.
-    const p={
-      call:++callNumber,model:"lenia",
-      seed:Math.abs(Math.trunc(Number(options.seed)||1))%2147483647,
-      kernelProfile:options.kernelProfile||"ring",
-      kernelRadius:clamp(Number(options.kernelRadius)||3.2,2,6),
-      growthCentre:clamp(Number(options.growthCentre)||0.18,0.05,0.35),
-      growthWidth:clamp(Number(options.growthWidth)||0.065,0.02,0.15),
-      timeStep:clamp(Number(options.timeStep)||0.12,0.02,0.2),
-      pitchRange:5.5,air:0.014,
-      tempo:clamp(Number(options.tempo)||100,70,160),
-      groove:options.groove||"broken",
-      swing:clamp(Number(options.swing)||0,0,0.45),
-      rhyme:clamp(Number(options.rhyme)||0.72,0,1),
-      beatDensity:clamp(Number(options.beatDensity)||0.72,0.2,1)
-    };
+    // Lenia-inspired morphodynamic field; not a biomechanical vocal-organ model.
+    const p={call:++callNumber,model:"lenia",seed:Math.abs(Math.trunc(Number(options.seed)||1))%2147483647,
+      kernelProfile:options.kernelProfile||"ring",kernelRadius:clamp(Number(options.kernelRadius)||3.2,2,6),
+      growthCentre:clamp(Number(options.growthCentre)||0.18,0.05,0.35),growthWidth:clamp(Number(options.growthWidth)||0.065,0.02,0.15),
+      timeStep:clamp(Number(options.timeStep)||0.12,0.02,0.2),behaviour:options.behaviour||"pulse-train",
+      mechanism:options.mechanism||"compound",pulseRate:clamp(Number(options.pulseRate)||8,1,32),
+      irregularity:clamp(Number(options.irregularity)||28,0,100)/100,eventCount:Math.round(clamp(Number(options.eventCount)||5,1,12))};
     const size=28,cells=size*size,frames=288,radius=Math.ceil(p.kernelRadius);
     let state=new Float32Array(cells),next=new Float32Array(cells),seed=p.seed>>>0;
     const random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
     const blobs=Array.from({length:3+Math.floor(random()*3)},()=>({x:random()*size,y:random()*size,r:2.2+random()*3.2,strength:0.48+random()*0.42}));
-    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-      let v=0;
-      for(const b of blobs){
-        const dx=Math.min(Math.abs(x-b.x),size-Math.abs(x-b.x)),dy=Math.min(Math.abs(y-b.y),size-Math.abs(y-b.y));
-        v=Math.max(v,b.strength*Math.exp(-(dx*dx+dy*dy)/(2*b.r*b.r)));
-      }
-      state[y*size+x]=v;
-    }
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){let v=0;for(const b of blobs){const dx=Math.min(Math.abs(x-b.x),size-Math.abs(x-b.x)),dy=Math.min(Math.abs(y-b.y),size-Math.abs(y-b.y));v=Math.max(v,b.strength*Math.exp(-(dx*dx+dy*dy)/(2*b.r*b.r)));}state[y*size+x]=v;}
     const kernel=[];
-    for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
-      const r=Math.hypot(dx,dy)/p.kernelRadius;
-      if(r>1)continue;
-      let weight;
-      if(p.kernelProfile==="gaussian")weight=Math.exp(-(r*r)/(2*0.34*0.34));
-      else if(p.kernelProfile==="disk")weight=1;
-      else weight=Math.exp(-Math.pow((r-0.55)/0.19,2));
-      kernel.push({dx,dy,weight});
-    }
-    const norm=kernel.reduce((a,k)=>a+k.weight,0);
-    kernel.forEach(k=>k.weight/=norm);
+    for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){const r=Math.hypot(dx,dy)/p.kernelRadius;if(r>1)continue;const weight=p.kernelProfile==="gaussian"?Math.exp(-(r*r)/(2*0.34*0.34)):p.kernelProfile==="disk"?1:Math.exp(-Math.pow((r-0.55)/0.19,2));kernel.push({dx,dy,weight});}
+    const norm=kernel.reduce((a,k)=>a+k.weight,0);kernel.forEach(k=>k.weight/=norm);
     const history=new Float32Array(frames*cells),activity=new Float32Array(frames),centroid=new Float32Array(frames),varianceSeries=new Float32Array(frames),harmonics=Array.from({length:4},()=>new Float32Array(frames));
-    for(let f=0;f<frames;f++){
-      for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-        const i=y*size+x;let perception=0;
-        for(const k of kernel)perception+=state[((y+k.dy+size)%size)*size+(x+k.dx+size)%size]*k.weight;
-        const z=(perception-p.growthCentre)/p.growthWidth;
-        next[i]=Math.max(0,Math.min(1,state[i]+p.timeStep*(2*Math.exp(-z*z)-1)));
-      }
-      const swap=state;state=next;next=swap;history.set(state,f*cells);
-      let mean=0,mx=0,energy=0;const sector=[0,0,0,0];
-      for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-        const v=state[y*size+x];mean+=v;energy+=v*v;mx+=x*v;
-        sector[Math.min(3,Math.floor(4*x/size))]+=v;
-      }
-      mean/=cells;activity[f]=mean;centroid[f]=mean>1e-5?mx/(mean*cells)/size:0.5;
-      const variance=Math.sqrt(Math.max(0,energy/cells-mean*mean));varianceSeries[f]=variance;
-      for(let h=0;h<4;h++)harmonics[h][f]=0.12+0.88*Math.min(1,sector[h]/(size*size/4)*2.4+variance*1.8);
-    }
-    // The field supplies melodic material and timbral motion; a compact
-    // two-bar sequencer supplies metre, groove, repetition and syncopation.
-    const data=new Float32Array(count);
-    const scale=[0,2,4,7,9,12,14,16,19,21,24];
+    for(let f=0;f<frames;f++){for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=y*size+x;let perception=0;for(const k of kernel)perception+=state[((y+k.dy+size)%size)*size+(x+k.dx+size)]*k.weight;const z=(perception-p.growthCentre)/p.growthWidth;next[i]=Math.max(0,Math.min(1,state[i]+p.timeStep*(2*Math.exp(-z*z)-1)));}const swap=state;state=next;next=swap;history.set(state,f*cells);let mean=0,mx=0,energy=0;const sector=[0,0,0,0];for(let y=0;y<size;y++)for(let x=0;x<size;x++){const v=state[y*size+x];mean+=v;energy+=v*v;mx+=x*v;sector[Math.min(3,Math.floor(4*x/size))]+=v;}mean/=cells;activity[f]=mean;centroid[f]=mean>1e-5?mx/(mean*cells)/size:0.5;const variance=Math.sqrt(Math.max(0,energy/cells-mean*mean));varianceSeries[f]=variance;for(let h=0;h<4;h++)harmonics[h][f]=0.12+0.88*Math.min(1,sector[h]/(size*size/4)*2.4+variance*1.8);}
     const interp=(series,t)=>{const fi=clamp(t/duration*(frames-1),0,frames-1),lo=Math.floor(fi),hi=Math.min(frames-1,lo+1),q=fi-lo;return series[lo]*(1-q)+series[hi]*q;};
-    const smooth=x=>x*x*(3-2*x);
-    let previousActivity=activity[0],lowNoise=0,midNoise=0,highNoise=0;
-    let rng=p.seed>>>0;const noise=()=>{rng=(1664525*rng+1013904223)>>>0;return rng/2147483648-1;};
-    const formants=[Math.max(420,f0*2.1),Math.max(1050,f0*4.7),Math.max(2200,f0*8.2)];
-    const formantGain=f=>0.32+0.68*Math.max(0,...formants.map((c,i)=>Math.exp(-Math.pow((f-c)/(c*(i===0?0.42:0.28)),2))));
-    const bodyEnv=(t)=>smooth(clamp(t/0.055,0,1))*smooth(clamp((duration-t)/0.28,0,1));
-    for(let i=0;i<count;i++){
-      const t=i/sampleRate,progress=t/duration;
-      const pulse=interp(activity,t),position=interp(centroid,t),rough=interp(varianceSeries,t);
-      const change=pulse-previousActivity;previousActivity=pulse;
-      const movement=interp(centroid,Math.min(duration,t+0.012))-position;
-      const phrase=0.76+0.24*Math.sin(2*Math.PI*(0.42+position*0.18)*t+position*3);
-      const degree=scale[Math.min(scale.length-1,Math.floor(clamp(position*0.72+pulse*1.8,0,0.999)*scale.length))];
-      const root=f0*Math.pow(2,(degree-12)/12);
-      let ensemble=0;
-      for(let v=0;v<3;v++){
-        const interval=[1,1.5,2][v],hz=root*interval*(1+movement*3.5);
-        const ph=2*Math.PI*hz*t+0.012*Math.sin(2*Math.PI*(0.16+v*0.05)*t+v);
-        const gate=0.22+0.78*clamp(pulse*3.4+rough*1.7,0,1);
-        const partials=Math.sin(ph)+0.34*Math.sin(2*ph+0.12)+(0.16+rough*0.2)*Math.sin(3*ph+0.31)+0.07*Math.sin(4*ph+0.47);
-        ensemble+=([0.28,0.16,0.10][v])*bodyEnv(t)*gate*phrase*partials*formantGain(hz);
-      }
-      const excitation=clamp(Math.abs(change)*26+rough*0.08,0,0.65);
-      const bell=Math.sin(2*Math.PI*(f0*2.76)*t)*0.55+Math.sin(2*Math.PI*(f0*4.08)*t+0.4)*0.29+Math.sin(2*Math.PI*(f0*6.31)*t+0.8)*0.16;
-      const n=noise();lowNoise+=0.035*(n-lowNoise);midNoise+=0.19*(n-midNoise);highNoise+=0.62*(n-highNoise);
-      const breath=(highNoise-midNoise)*0.025*(0.2+rough*2),grain=(midNoise-lowNoise)*0.035*(0.15+excitation);
-      data[i]=0.38*(ensemble+excitation*bell*0.12+breath+grain);
-    }
-    const beatSeconds=60/p.tempo,stepSeconds=beatSeconds/4,barSeconds=beatSeconds*4;
-    const patterns={
-      pulse:{kick:[0,8],snare:[4,12],hat:[0,4,8,12]},
-      broken:{kick:[0,6,8,11],snare:[4,12],hat:[2,6,10,14]},
-      shuffle:{kick:[0,7,8,14],snare:[4,12],hat:[0,3,6,8,11,14]},
-      glitch:{kick:[0,3,10,13],snare:[5,12,15],hat:[1,3,5,7,9,11,13,15]}
-    };
-    const pattern=patterns[p.groove]||patterns.broken;
-    const addEvent=(at,length,kind,velocity,frequencyHz)=>{
-      const first=Math.max(0,Math.floor(at*sampleRate)),last=Math.min(count,first+Math.ceil(length*sampleRate));
-      let local=0;
-      for(let i=first;i<last;i++){
-        const age=(i-first)/sampleRate;
-        if(kind==="kick"){
-          const env=Math.exp(-age*19),hz=48+72*Math.exp(-age*34);
-          data[i]+=velocity*0.72*env*Math.sin(2*Math.PI*hz*age);
-        }else if(kind==="snare"){
-          const env=Math.exp(-age*25),n=noise();
-          data[i]+=velocity*env*(0.22*Math.sin(2*Math.PI*185*age)+0.24*n);
-        }else if(kind==="hat"){
-          const env=Math.exp(-age*58),n=noise();
-          data[i]+=velocity*env*(0.12*n+0.025*Math.sin(2*Math.PI*7900*age));
-        }else{
-          const env=Math.exp(-age*(7.5+roughnessAt(at)*8));
-          const ph=2*Math.PI*frequencyHz*age;
-          data[i]+=velocity*env*(Math.sin(ph)+0.28*Math.sin(2*ph)+0.11*Math.sin(3*ph));
-        }
-      }
-    };
-    function roughnessAt(t){return interp(varianceSeries,t);}
-    const bars=Math.ceil(duration/barSeconds);
-    const motif=[];
-    for(let step=0;step<8;step++){
-      const t=(step/8)*barSeconds;
-      const fieldPosition=interp(centroid,t),fieldActivity=interp(activity,t);
-      const raw=Math.floor(clamp(fieldPosition*0.72+fieldActivity*1.8,0,0.999)*scale.length);
-      motif.push({degree:raw,velocity:0.42+fieldActivity*0.9});
-    }
-    for(let bar=0;bar<bars;bar++){
-      for(const step of pattern.kick){
-        if(p.beatDensity>0.36||step===0)addEvent(bar*barSeconds+step*stepSeconds,0.24,"kick",0.72*p.beatDensity);
-      }
-      for(const step of pattern.snare){
-        if(p.beatDensity>0.48)addEvent(bar*barSeconds+step*stepSeconds,0.19,"snare",0.58*p.beatDensity);
-      }
-      for(const step of pattern.hat){
-        if(p.beatDensity>0.28)addEvent(bar*barSeconds+step*stepSeconds*(1+(step%2)*p.swing*0.42),0.075,"hat",0.30*p.beatDensity);
-      }
-      for(let note=0;note<8;note++){
-        const step=note*2,base=motif[note];
-        const fieldTime=bar*barSeconds+step*stepSeconds;
-        const fresh=Math.floor(clamp(interp(centroid,Math.min(duration,fieldTime))*0.72+interp(activity,Math.min(duration,fieldTime))*1.8,0,0.999)*scale.length);
-        const degree=bar===0?base.degree:Math.round(base.degree*p.rhyme+fresh*(1-p.rhyme));
-        const velocity=base.velocity*(0.76+0.24*interp(activity,Math.min(duration,fieldTime)));
-        if(note%2===0||p.beatDensity>0.42){
-          const at=bar*barSeconds+step*stepSeconds+(step%2)*p.swing*stepSeconds*0.42;
-          const semitones=scale[degree%scale.length];
-          addEvent(at,0.34,"note",0.30*velocity, f0*Math.pow(2,(semitones-12)/12));
-        }
-      }
-    }
-    // Keep headroom after adding the percussive layer.
-    let peak=0;for(const value of data)peak=Math.max(peak,Math.abs(value));
-    if(peak>0.92){const gain=0.92/peak;for(let i=0;i<data.length;i++)data[i]*=gain;}
-    p.field={size,frames,history,activity,centroid,variance:varianceSeries,harmonics,kernelCount:kernel.length};
-    sourceProfile=p;return data;
+    const smooth=x=>x*x*(3-2*x),data=new Float32Array(count);let rng=p.seed>>>0;const noise=()=>{rng=(1664525*rng+1013904223)>>>0;return rng/2147483648-1;};
+    const events=[],spacing=1/p.pulseRate,start=p.behaviour==="isolated"?0.42:p.behaviour==="sustained"?0.12:0.22,total=p.behaviour==="isolated"?1:p.behaviour==="sustained"?1:p.eventCount;
+    let cursor=start;
+    for(let n=0;n<total;n++){const idx=clamp(Math.round(cursor/duration*(frames-1)),0,frames-1),fieldActivity=activity[idx],fieldRough=varianceSeries[idx],jitter=(random()-0.5)*2*spacing*p.irregularity*0.8,at=clamp(cursor+jitter,0,duration-0.12),width=p.behaviour==="trill"?0.045:p.behaviour==="click-train"?0.012:p.behaviour==="irregular-burst"?0.065:0.11+fieldActivity*0.08;events.push({at,duration:width,energy:0.35+fieldActivity*1.5,rough:fieldRough,index:n});if(p.behaviour==="sustained")break;cursor+=p.behaviour==="trill"?Math.max(0.055,spacing*0.42):p.behaviour==="click-train"?Math.max(0.035,spacing*0.55):spacing;if(p.behaviour==="irregular-burst")cursor+=random()*0.22;if(cursor>duration-0.15)break;}
+    const attack=p.behaviour==="sustained"?0.35:0.012,release=p.behaviour==="sustained"?0.65:0.08;
+    for(let i=0;i<count;i++){const t=i/sampleRate,activityNow=interp(activity,t),position=interp(centroid,t),rough=interp(varianceSeries,t),localChange=Math.abs(activityNow-interp(activity,Math.max(0,t-0.018)));let excitation=0,nearest=null;for(const event of events){const age=t-event.at;if(age>=0&&age<event.duration){nearest=event;excitation=Math.max(excitation,Math.sin(Math.PI*age/event.duration)*event.energy);}}
+      const globalEnvelope=smooth(clamp(t/attack,0,1))*smooth(clamp((duration-t)/release,0,1)),fieldGate=clamp(activityNow*3.8+rough*1.2,0.08,1.1),base=f0*(0.72+position*0.62+0.045*Math.sin(2*Math.PI*(0.3+rough)*t)),phase=2*Math.PI*base*t;
+      const harmonic=harmonics.reduce((sum,series,h)=>sum+interp(series,t)*Math.sin((h+1)*phase+h*0.23)/(h+1),0),n=noise(),turbulent=(noise()*0.7+n*0.3)*(0.08+rough*0.8),age=nearest?Math.max(0,t-nearest.at):0,click=nearest?Math.exp(-age*95)*Math.sin(2*Math.PI*(2600+position*4200)*age):0,nonlinear=Math.tanh(2.6*Math.sin(phase)+0.8*Math.sin(phase*1.47+rough*3));
+      let sample=p.mechanism==="oscillatory"?harmonic*0.62:p.mechanism==="turbulent"?turbulent*0.72:p.mechanism==="impulsive"?click*0.85+turbulent*0.08:p.mechanism==="nonlinear"?nonlinear*0.58:harmonic*0.43+turbulent*0.20+click*0.16+nonlinear*0.16;
+      const gate=p.behaviour==="sustained"?globalEnvelope:excitation>0?1:0;data[i]=0.52*(sample*gate*fieldGate+localChange*0.12);}
+    let peak=0;for(const value of data)peak=Math.max(peak,Math.abs(value));if(peak>0.92){const gain=0.92/peak;for(let i=0;i<data.length;i++)data[i]*=gain;}
+    p.events=events;p.eventCountActual=events.length;p.field={size,frames,history,activity,centroid,variance:varianceSeries,harmonics,kernelCount:kernel.length};sourceProfile=p;return data;
   }
-  function readLeniaControls(){
-    return {seed:Number($("cx-lenia-seed").value),tempo:Number($("cx-groove-tempo").value),groove:$("cx-groove-style").value,swing:Number($("cx-groove-swing").value)/100,rhyme:Number($("cx-groove-rhyme").value)/100,beatDensity:Number($("cx-groove-density").value)/100,kernelProfile:$("cx-lenia-kernel").value,
-      kernelRadius:Number($("cx-lenia-radius").value),growthCentre:Number($("cx-lenia-centre").value),
-      growthWidth:Number($("cx-lenia-width").value),timeStep:Number($("cx-lenia-step").value)};
-  }
+  function readLeniaControls(){return {seed:Number($("cx-lenia-seed").value),behaviour:$("cx-vocal-behaviour").value,mechanism:$("cx-vocal-mechanism").value,pulseRate:Number($("cx-vocal-pulse-rate").value),irregularity:Number($("cx-vocal-irregularity").value),eventCount:Number($("cx-vocal-event-count").value),kernelProfile:$("cx-lenia-kernel").value,kernelRadius:Number($("cx-lenia-radius").value),growthCentre:Number($("cx-lenia-centre").value),growthWidth:Number($("cx-lenia-width").value),timeStep:Number($("cx-lenia-step").value)};}
   function makeSource(f0){return makeLeniaSource(f0,readLeniaControls());}
   function processEnvironment(input, env, metres, reflectivityPercent, absorptionPercent) {
     // Interactive propagation approximation for air near 20 °C. Distance
@@ -398,6 +266,18 @@
     ctx.putImageData(image,0,0);ctx.fillStyle="#d5e8df";ctx.font="10px system-ui";ctx.fillText("FIELD ACTIVITY →",10,14);
   }
   function drawVocalIdentity(f0) {
+    const p=sourceProfile,canvas=$("cx-vocal-identity-canvas"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+    ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";ctx.fillText("FIELD-DERIVED SOURCE COMPONENTS · CALL "+p.call,18,19);
+    const amplitudes=p.field.harmonics.map(a=>a.reduce((sum,v)=>sum+v,0)/a.length),max=Math.max(...amplitudes),top=42,bottom=158,bw=68,gap=46,start=56;
+    for(let i=0;i<amplitudes.length;i++){const x=start+i*(bw+gap),bh=amplitudes[i]/max*(bottom-top);ctx.fillStyle=i===0?"#d59b7b":"#83cbd2";ctx.fillRect(x,bottom-bh,bw,bh);ctx.fillStyle="#e2ebe2";ctx.font="12px system-ui";ctx.fillText("C"+(i+1),x+bw/2-8,bottom+18);ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";ctx.fillText(Math.round(f0*(i+1))+" Hz",x+bw/2-22,bottom+34);}
+    ctx.strokeStyle="#ffffff25";ctx.beginPath();ctx.moveTo(30,bottom);ctx.lineTo(w-20,bottom);ctx.stroke();ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";ctx.fillText("Relative field-derived component strength; not measured formants",18,h-8);
+    drawLeniaField(p.field);const relative=amplitudes.map(v=>(v/max).toFixed(3)).join(",");
+    $("cx-vocal-notation").textContent="CALL#"+p.call+"{MODEL:LENIA-INSPIRED;F0:"+f0+"Hz;BEHAVIOUR:"+p.behaviour.toUpperCase()+";MECHANISM:"+p.mechanism.toUpperCase()+";EVENTS:"+p.eventCountActual+";PULSE_RATE:"+p.pulseRate+"Hz;IRREGULARITY:"+Math.round(p.irregularity*100)+"%;KERNEL:"+p.kernelRadius.toFixed(2)+";GROWTH:"+p.growthCentre.toFixed(3)+"±"+p.growthWidth.toFixed(3)+";COMPONENTS:["+relative+"]}";
+    $("cx-vocal-identity-summary").textContent="Call "+p.call+" · seed "+p.seed+". "+p.eventCountActual+" vocal events, "+p.behaviour.replace(/-/g," ")+", generated with a "+p.mechanism+" source mechanism. Field activity gates call energy; activity changes excite event onsets; spatial centroid modulates frequency; spatial variance contributes roughness; spatial-sector activity shapes source components. This is an exploratory Lenia-inspired sonification, not a validated model of biological vocal tissue or a species-specific call.";
+    $("cx-lenia-seed-value").textContent=String(p.seed);$("cx-lenia-kernel-value").textContent=p.kernelProfile;$("cx-lenia-radius-value").textContent=p.kernelRadius.toFixed(1);$("cx-lenia-centre-value").textContent=p.growthCentre.toFixed(3);$("cx-lenia-width-value").textContent=p.growthWidth.toFixed(3);$("cx-lenia-step-value").textContent=p.timeStep.toFixed(3);
+    $("cx-vocal-pulse-rate-value").textContent=p.pulseRate+" events/s";$("cx-vocal-irregularity-value").textContent=Math.round(p.irregularity*100)+"%";$("cx-vocal-event-count-value").textContent=String(p.eventCount);
+  }
+  function drawVocalIdentity(f0) {
     // Transcribe the actual parameter set used to synthesise this call.
     const p=sourceProfile;
     const canvas=$("cx-vocal-identity-canvas"),ctx=canvas.getContext("2d");
@@ -525,7 +405,7 @@
       $("cx-vocal-status").textContent="Playing "+label+". The displayed signal is the same buffer sent to the audio output.";
     }catch(error){$("cx-vocal-status").textContent="Audio could not start: "+error.message;}
   }
-  function regenerate(newSeed=false){if(newSeed)$("cx-lenia-seed").value=String(Math.floor(Math.random()*2147483646)+1);frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);root._cxSource=source;root._cxSourceProfile=sourceProfile;drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");drawVocalIdentity(frequency);renderSignals();$("cx-vocal-status").textContent="Generated call "+sourceProfile.call+". A new Lenia-inspired field has evolved into this source; its activity and spatial distribution shape the audible contour and timbre. This same call is retained while you compare environments.";}
+  function regenerate(newSeed=false){if(newSeed)$("cx-lenia-seed").value=String(Math.floor(Math.random()*2147483646)+1);frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);root._cxSource=source;root._cxSourceProfile=sourceProfile;drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");drawVocalIdentity(frequency);renderSignals();$("cx-vocal-status").textContent="Generated call "+sourceProfile.call+". A new Lenia-inspired field has evolved into this source. Activity gates vocal events, centroid movement modulates frequency, variance contributes roughness and spatial sectors shape source components. This same call is retained while you compare environments.";}
   root.querySelectorAll("[data-cx-world]").forEach(b=>b.addEventListener("click",()=>setEnvironment(b.dataset.cxWorld)));
   $("cx-vocal-frequency").addEventListener("input",e=>{$("cx-vocal-frequency-value").textContent=e.target.value+" Hz";frequency=Number(e.target.value);});
   $("cx-vocal-frequency").addEventListener("change",()=>regenerate());
@@ -542,15 +422,8 @@
   });
   $("cx-vocal-play-source").addEventListener("click",()=>play(source,"the emitted source call"));
   $("cx-vocal-play-received").addEventListener("click",()=>play(root._cxReceived||source,"the received call in "+names[selected]));
-  ["tempo","swing","rhyme","density"].forEach(key=>{
-    const control=$("cx-groove-"+key);
-    control.addEventListener("input",()=>{
-      const value=Number(control.value);
-      $("cx-groove-"+key+"-value").textContent=key==="tempo"?value+" BPM":value+"%";
-    });
-    control.addEventListener("change",()=>regenerate());
-  });
-  $("cx-groove-style").addEventListener("change",()=>regenerate());
+  ["pulse-rate","irregularity","event-count"].forEach(key=>{const control=$("cx-vocal-"+key);control.addEventListener("input",()=>{$("cx-vocal-"+key+"-value").textContent=key==="pulse-rate"?control.value+" events/s":control.value+(key==="irregularity"?"%":"");});control.addEventListener("change",()=>regenerate());});
+  ["behaviour","mechanism"].forEach(key=>$("cx-vocal-"+key).addEventListener("change",()=>regenerate()));
   ["kernel","radius","centre","width","step"].forEach(key=>{
     const control=$("cx-lenia-"+key);
     control.addEventListener("input",()=>{

@@ -42,21 +42,16 @@
         <div><span class="cx-vocal-kicker">WHAT THE WORLD DOES</span><h3 id="cx-vocal-world-title">A chamber that remembers.</h3></div>
         <p id="cx-vocal-world-copy">Hard enclosing surfaces return part of the sound to the chamber. Delayed reflections overlap the original call, extending its tail and creating a sense of space.</p>
       </div>
-      <section class="cx-vocal-groove" aria-labelledby="cx-vocal-groove-title">
-        <div class="cx-vocal-groove-head">
-          <div><span class="cx-vocal-kicker">PLAY THE ORGANISM</span><h3 id="cx-vocal-groove-title">Give the strange thing a <em>groove.</em></h3></div>
-          <p>The field invents the melodic material. You conduct its rhythm. Change the beat, tempo and repetition, then regenerate to hear a new phrase built from the same living process.</p>
-        </div>
+      <section class="cx-vocal-groove cx-vocal-behaviour" aria-labelledby="cx-vocal-behaviour-title">
+        <div class="cx-vocal-groove-head"><div><span class="cx-vocal-kicker">VOCAL BEHAVIOUR</span><h3 id="cx-vocal-behaviour-title">Give the organism a <em>voice.</em></h3></div><p>Choose how the call is produced and organised in time. These are acoustic behaviours—not musical patterns. The evolving Lenia field determines event activation, energy, spectral character and changing pitch.</p></div>
         <div class="cx-vocal-groove-console">
-          <label class="cx-groove-style">Choose a rhythm
-            <select id="cx-groove-style"><option value="broken" selected>Broken beat · skittering</option><option value="pulse">Heartbeat · steady</option><option value="shuffle">Shuffle · loping</option><option value="glitch">Glitch · fractured</option></select>
-          </label>
-          <label>Tempo <output id="cx-groove-tempo-value">100 BPM</output><input id="cx-groove-tempo" type="range" min="70" max="160" step="1" value="100"><small>How quickly the phrase moves.</small></label>
-          <label>Swing <output id="cx-groove-swing-value">18%</output><input id="cx-groove-swing" type="range" min="0" max="45" step="1" value="18"><small>Delay alternate subdivisions for a lilt.</small></label>
-          <label>Motif rhyme <output id="cx-groove-rhyme-value">72%</output><input id="cx-groove-rhyme" type="range" min="0" max="100" step="1" value="72"><small>How closely the second phrase echoes the first.</small></label>
-          <label>Beat density <output id="cx-groove-density-value">72%</output><input id="cx-groove-density" type="range" min="20" max="100" step="1" value="72"><small>From spacious pulse to busy percussion.</small></label>
+          <label>Call behaviour<select id="cx-vocal-behaviour"><option value="isolated">Isolated call</option><option value="pulse-train" selected>Repeated pulse train</option><option value="trill">Rapid tremulation / trill</option><option value="click-train">Click sequence</option><option value="irregular-burst">Irregular burst call</option><option value="sustained">Sustained vocalisation</option></select><small>Temporal organisation of the emitted call.</small></label>
+          <label>Source mechanism<select id="cx-vocal-mechanism"><option value="compound" selected>Compound source</option><option value="oscillatory">Oscillatory / harmonic</option><option value="turbulent">Turbulent airflow</option><option value="impulsive">Impulsive / click-like</option><option value="nonlinear">Nonlinear / rough oscillator</option></select><small>Abstract acoustic source mechanism.</small></label>
+          <label>Pulse rate <output id="cx-vocal-pulse-rate-value">8 events/s</output><input id="cx-vocal-pulse-rate" type="range" min="1" max="32" step="1" value="8"><small>Nominal event rate; the field and timing irregularity alter realised events.</small></label>
+          <label>Timing irregularity <output id="cx-vocal-irregularity-value">28%</output><input id="cx-vocal-irregularity" type="range" min="0" max="100" step="1" value="28"><small>Variation in inter-event intervals.</small></label>
+          <label>Event count <output id="cx-vocal-event-count-value">5</output><input id="cx-vocal-event-count" type="range" min="1" max="12" step="1" value="5"><small>Requested number of events in a call group.</small></label>
         </div>
-        <div class="cx-vocal-groove-foot"><span>2-BAR PHRASE · FIELD-DERIVED MELODY · PROCEDURAL DRUMS</span><span>Adjust a control, then listen again.</span></div>
+        <div class="cx-vocal-groove-foot"><span>CALL MORPHOLOGY · EVENT TIMING · SOURCE MECHANISM</span><span>Regenerate to evolve a new field and call.</span></div>
       </section>
       <div class="cx-vocal-controls">
         <div class="cx-vocal-source-control">
@@ -93,12 +88,12 @@
         <div class="cx-vocal-identity-score">
           <span class="cx-vocal-kicker">SYMBOLIC SOURCE SCORE</span>
           <pre id="cx-vocal-notation" aria-live="polite">CALL{F0:420Hz; HARM:[1×, 2×, 3×, 4×]; VIB:5.1Hz ±1.2%; ENV:55ms attack / 420ms release; AIR:1.73kHz + 2.31kHz}</pre>
-          <p id="cx-vocal-identity-summary" aria-live="polite">A sustained, voiced-like synthetic call with a harmonic body, gentle pitch modulation and a faint high-frequency breath-like component.</p>
+          <p id="cx-vocal-identity-summary" aria-live="polite">An abstract, field-coupled vocalisation assembled from source mechanisms and temporal behaviours. Its structure changes with the selected call morphology and Lenia field.</p>
           <p class="cx-vocal-identity-caveat">This is a transcription of the current procedural generator—not IPA, speech recognition, a decoded message or a claim about what a real organism intends.</p>
         </div>
         <div class="cx-vocal-identity-spectrum">
-          <span class="cx-vocal-kicker">HARMONIC FINGERPRINT</span>
-          <canvas id="cx-vocal-identity-canvas" width="640" height="210" role="img" aria-label="Relative amplitudes of the four harmonics in the generated source call"></canvas>
+          <span class="cx-vocal-kicker">SOURCE COMPONENT PROFILE</span>
+          <canvas id="cx-vocal-identity-canvas" width="640" height="210" role="img" aria-label="Relative strengths of four field-derived source components"></canvas>
           <div class="cx-vocal-identity-key"><span><i></i> Fundamental</span><span><i></i> Upper harmonics</span></div>
         </div>
       </div>
@@ -114,9 +109,9 @@
         </div>
         <div class="cx-lenia-actions"><button type="button" class="cx-vocal-button primary" id="cx-lenia-new-seed">New seed · evolve another field</button><span>Or retain the seed and adjust parameters to isolate their effects.</span></div>
       </div>
-      <div class="cx-vocal-field-panel"><span class="cx-vocal-kicker">MORPHODYNAMIC SOURCE · SPACE–TIME FIELD</span><canvas id="cx-vocal-field" width="640" height="180" role="img" aria-label="Space-time visualisation of the evolving Lenia-inspired source field"></canvas><p>Horizontal: simulated time. Vertical: a sampled transect through the evolving field. Brighter regions indicate greater local activity. The same evolving field drives a musical sonification: its spatial position selects a pentatonic-derived melodic contour, activity shapes the ensemble envelope, and changing activity excites short inharmonic resonances. Four interwoven voices, shaped partials and breath-like texture make the source more than a single modulated oscillator. This is musical interpretation of field dynamics, not a biological vocal model.</p></div>
-      <div class="cx-vocal-gesture-line" aria-label="Vocal gesture sequence">
-        <span><b>01</b> ONSET · 55 ms</span><span><b>02</b> HARMONIC BODY · sustained</span><span><b>03</b> PITCH MODULATION · 5.1 Hz</span><span><b>04</b> RELEASE · 420 ms</span>
+      <div class="cx-vocal-field-panel"><span class="cx-vocal-kicker">MORPHODYNAMIC SOURCE · SPACE–TIME FIELD</span><canvas id="cx-vocal-field" width="640" height="180" role="img" aria-label="Space-time visualisation of the evolving Lenia-inspired source field"></canvas><p>Horizontal: simulated time. Vertical: a sampled transect through the evolving field. Brighter regions indicate greater local activity. The field drives the emitted call: mean activity gates vocal energy; activity changes excite event onsets; centroid movement modulates frequency; spatial variance contributes roughness; and activity in four spatial sectors shapes relative source components. This is an exploratory sonification, not a validated vocal-organ model.</p></div>
+      <div class="cx-vocal-gesture-line" aria-label="Vocal event sequence">
+        <span><b>01</b> ONSET · 55 ms</span><span><b>02</b> EVENT BODY · variable</span><span><b>03</b> FIELD MODULATION · dynamic</span><span><b>04</b> CALL RELEASE · variable</span>
       </div>
     </section>
 
