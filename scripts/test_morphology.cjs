@@ -68,7 +68,7 @@ console.log("Environmental flow-field checks passed.");
 const trace = window.CXMorphology.traceStreamline;
 const streamline = trace(30, 140, 1.4, fieldArgs, 5, 60, { width: 720, height: 280 });
 assert.ok(streamline.length > 2, "a streamline should integrate multiple connected points");
-assert.deepEqual(Array.from(streamline[0]), [30, 140], "a streamline should preserve its seed");
+assert.ok(streamline.some(([x, y]) => Math.hypot(x - 30, y - 140) < 1e-9), "a bidirectional streamline should contain its seed");
 for (let i = 1; i < streamline.length; i++) {
   const [x0, y0] = streamline[i - 1], [x1, y1] = streamline[i];
   assert.ok(Math.hypot(x1 - x0, y1 - y0) <= 5 + 1e-8, "streamline steps should remain bounded");
@@ -76,3 +76,12 @@ for (let i = 1; i < streamline.length; i++) {
 }
 assert.throws(() => trace(0, 0, 0, {}, 0, 10), error => error.name === "TypeError");
 console.log("Environmental streamline checks passed.");
+
+const advect = window.CXMorphology.advectFlowPoint;
+const stationary = advect(12, 34, 1, 0, fieldArgs);
+assert.deepEqual({ ...stationary }, { x: 12, y: 34 }, "zero-duration advection should preserve position");
+const advected = advect(123, 87, 1.4, 0.08, fieldArgs);
+assert.ok(Math.hypot(advected.x - 123, advected.y - 87) > 0, "flow should advect suspended tracers");
+assert.ok(Number.isFinite(advected.x) && Number.isFinite(advected.y), "advected positions should remain finite");
+assert.throws(() => advect(0, 0, 0, -1, fieldArgs), error => error.name === "TypeError");
+console.log("Flow-advection checks passed.");
