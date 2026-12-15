@@ -67,7 +67,7 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js
   - javascripts/cx.js
   - javascripts/cx-morphology.js
-  - javascripts/locomotion-lab.js
+  - javascripts/locomotion-lab.js?v=20261215-2
 
 plugins:
   - search
