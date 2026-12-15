@@ -130,6 +130,7 @@ elements["cx-lenia-radius"].value="4.2";
 elements["cx-lenia-centre"].value="0.28";
 elements["cx-lenia-width"].value="0.11";
 elements["cx-lenia-step"].value="0.18";
+elements["cx-lenia-seed"].value="123456";
 for(const key of ["kernel","radius","centre","width","step"])elements["cx-lenia-"+key].dispatch("input");
 elements["cx-lenia-step"].dispatch("change");
 assert.equal(root._cxSourceProfile.kernelProfile,"gaussian","kernel profile must reach the simulation");
