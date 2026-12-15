@@ -322,3 +322,10 @@ The laboratory now exposes a source-identity instrument alongside its waveform a
 ## Corrective milestone — non-identical regenerated calls
 
 The original source generator was entirely deterministic: every press of Regenerate reconstructed the same waveform. It now draws a fresh vocal-gesture profile on each regeneration while retaining the frequency slider as the nominal fundamental. Varied dimensions include pitch glide, vibrato rate/depth, upper-harmonic amplitudes, onset/release timing and the two breath-like spectral components. The symbolic score and harmonic fingerprint are transcribed from that exact profile. The selected source buffer remains fixed when switching propagation environments, preserving controlled comparisons. Tests now assert that regeneration changes both the sample buffer and symbolic score.
+
+
+## Milestone — Lenia-inspired morphodynamic vocal source
+
+The source generator now includes a two-dimensional continuous cellular-automaton field inspired by Lenia. A normalised ring-shaped neighbourhood kernel computes local perception; a bell-shaped growth function updates a toroidal 28 × 28 field over 288 time slices. The evolving field's activity and spatial distribution modulate the generated call's amplitude, pitch contour and harmonic balance. A space–time transect visualisation and symbolic score expose the model's parameters. Regeneration uses a new seed; environmental comparisons continue to hold the generated source buffer fixed.
+
+**Interpretation boundary:** this is a Lenia-inspired generative sound model, not a validated simulation of vocal tissue, a specific animal organ or a complete Lenia organism. Its field-to-acoustics mapping is an exploratory coupling chosen for audible, inspectable variation. The next step is to expose growth/kernel parameters and compare distinct dynamical regimes, then evaluate richer field-to-sound mappings.

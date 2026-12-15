@@ -9,7 +9,7 @@ const ids = [
   "cx-vocal-frequency", "cx-vocal-frequency-value", "cx-vocal-distance",
   "cx-vocal-distance-value", "cx-vocal-reflectivity", "cx-vocal-reflectivity-value",
   "cx-vocal-absorption", "cx-vocal-absorption-value", "cx-vocal-play-source", "cx-vocal-play-received",
-  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-identity-canvas", "cx-vocal-notation", "cx-vocal-identity-summary", "cx-vocal-scene-name",
+  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-field", "cx-vocal-identity-canvas", "cx-vocal-notation", "cx-vocal-identity-summary", "cx-vocal-scene-name",
   "cx-vocal-scene-condition", "cx-vocal-world-title", "cx-vocal-world-copy",
   "cx-vocal-received-label", "cx-vocal-level", "cx-vocal-duration",
   "cx-vocal-high", "cx-vocal-tail", "cx-vocal-arrival",
@@ -21,7 +21,8 @@ function makeCanvasContext() {
     fillRect() {}, clearRect() {}, beginPath() {}, moveTo() {}, lineTo() {},
     stroke() {}, fill() {}, arc() {}, ellipse() {}, quadraticCurveTo() {},
     setLineDash() {}, fillText() {}, strokeRect() {}, save() {}, restore() {},
-    createLinearGradient() { return { addColorStop() {} }; }
+    createLinearGradient() { return { addColorStop() {} }; },
+    createImageData(w,h) { return {data:new Uint8ClampedArray(w*h*4),width:w,height:h}; }, putImageData() {}
   };
 }
 
@@ -66,10 +67,10 @@ vm.runInNewContext(fs.readFileSync("docs/javascripts/vocalisation-lab.js", "utf8
 });
 
 assert.match(elements["cx-vocal-notation"].textContent,/F0:420Hz/,"the source score must encode the selected fundamental");
-assert.match(elements["cx-vocal-notation"].textContent,/VIB:\d+\.\dHz/,"the source score must encode the generated vibrato");
-assert.match(elements["cx-vocal-notation"].textContent,/GLIDE:/,"the source score must encode its pitch contour");
+assert.match(elements["cx-vocal-notation"].textContent,/MODEL:LENIA-INSPIRED/,"the score must identify the Lenia-inspired source");
+assert.match(elements["cx-vocal-notation"].textContent,/KERNEL:/,"the score must encode the field kernel");
 assert.ok(root._cxSource instanceof Float32Array || Object.prototype.toString.call(root._cxSource) === "[object Float32Array]");
-assert.match(elements["cx-vocal-identity-summary"].textContent,/not decoded language/,"the score must distinguish signal structure from semantic interpretation");
+assert.match(elements["cx-vocal-identity-summary"].textContent,/not a validated model/,"the summary must state the model boundary");
 assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.call(root._cxReceived) === "[object Float32Array]");
 assert.ok(root._cxImpulseResponse instanceof Float32Array || Object.prototype.toString.call(root._cxImpulseResponse) === "[object Float32Array]");
 assert.match(elements["cx-vocal-arrival"].textContent, /^102 ms$/);

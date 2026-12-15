@@ -20,7 +20,7 @@
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
   let callNumber = 0, sourceProfile = null;
   const between = (min,max) => min + Math.random() * (max-min);
-  function makeSource(f0) {
+  function makeHarmonicSource(f0) {
     // Each regeneration draws a new, audible vocal gesture. The requested
     // fundamental remains the anchor; contour, timbre, modulation and envelope vary.
     const profile = {
@@ -52,6 +52,29 @@
     }
     return data;
   }
+  function makeLeniaSource(f0) {
+    // Lenia-inspired 2-D continuous cellular automaton; a generative analogy,
+    // not a validated model of biological vocal tissue.
+    const p={call:++callNumber,model:"lenia",seed:Math.floor(Math.random()*0x7fffffff),kernelRadius:between(2.5,3.7),growthCentre:between(0.13,0.22),growthWidth:between(0.045,0.085),timeStep:0.12,pitchRange:between(2.5,7.5),air:between(0.006,0.025)};
+    const size=28,cells=size*size,frames=288,radius=Math.ceil(p.kernelRadius);let state=new Float32Array(cells),next=new Float32Array(cells),seed=p.seed>>>0;
+    const random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
+    const blobs=Array.from({length:3+Math.floor(random()*3)},()=>({x:random()*size,y:random()*size,r:2.2+random()*3.2,strength:0.48+random()*0.42}));
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){let v=0;for(const b of blobs){const dx=Math.min(Math.abs(x-b.x),size-Math.abs(x-b.x)),dy=Math.min(Math.abs(y-b.y),size-Math.abs(y-b.y));v=Math.max(v,b.strength*Math.exp(-(dx*dx+dy*dy)/(2*b.r*b.r)));}state[y*size+x]=v;}
+    const kernel=[];for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){const r=Math.hypot(dx,dy)/p.kernelRadius;if(r<=1)kernel.push({dx,dy,weight:Math.exp(-Math.pow((r-0.55)/0.19,2))});}
+    const norm=kernel.reduce((a,k)=>a+k.weight,0);kernel.forEach(k=>k.weight/=norm);
+    const history=new Float32Array(frames*cells),activity=new Float32Array(frames),centroid=new Float32Array(frames),harmonics=Array.from({length:4},()=>new Float32Array(frames));
+    for(let f=0;f<frames;f++){
+      for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=y*size+x;let perception=0;for(const k of kernel)perception+=state[((y+k.dy+size)%size)*size+(x+k.dx+size)%size]*k.weight;const z=(perception-p.growthCentre)/p.growthWidth;next[i]=Math.max(0,Math.min(1,state[i]+p.timeStep*(2*Math.exp(-z*z)-1)));}
+      const swap=state;state=next;next=swap;history.set(state,f*cells);let mean=0,mx=0,energy=0;const sector=[0,0,0,0];
+      for(let y=0;y<size;y++)for(let x=0;x<size;x++){const v=state[y*size+x];mean+=v;energy+=v*v;mx+=x*v;sector[Math.min(3,Math.floor(4*x/size))]+=v;}
+      mean/=cells;activity[f]=mean;centroid[f]=mean>1e-5?mx/(mean*cells)/size:0.5;const variance=Math.sqrt(Math.max(0,energy/cells-mean*mean));
+      for(let h=0;h<4;h++)harmonics[h][f]=0.12+0.88*Math.min(1,sector[h]/(size*size/4)*2.4+variance*1.8);
+    }
+    const data=new Float32Array(count);
+    for(let i=0;i<count;i++){const t=i/sampleRate,fi=Math.min(frames-1,t/duration*(frames-1)),a=Math.floor(fi),b=Math.min(frames-1,a+1),q=fi-a,at=v=>v[a]*(1-q)+v[b]*q,pulse=at(activity),position=at(centroid),env=Math.min(1,t/0.045)*Math.min(1,(duration-t)/0.32),phase=2*Math.PI*f0*t*Math.pow(2,((position-0.5)*p.pitchRange)/12);let tone=0;for(let h=0;h<4;h++)tone+=at(harmonics[h])*Math.sin((h+1)*phase+h*0.2);data[i]=0.68*env*(0.38+Math.min(0.62,pulse*2.2))*(tone+p.air*Math.sin(2*Math.PI*(1450+position*900)*t));}
+    p.field={size,frames,history,activity,centroid,harmonics,kernelCount:kernel.length};sourceProfile=p;return data;
+  }
+  function makeSource(f0){return makeLeniaSource(f0);}
   function processEnvironment(input, env, metres, reflectivityPercent, absorptionPercent) {
     // Interactive propagation approximation for air near 20 °C. Distance
     // attenuation uses free-field pressure spreading (1/r, relative to 1 m).
@@ -225,6 +248,12 @@
     for(let x=0;x<w;x++){const y=h/2-data[Math.min(data.length-1,x*step)]*h*.42;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}
     ctx.stroke();
   }
+  function drawLeniaField(field){
+    const canvas=$("cx-vocal-field"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height,{size,frames,history}=field;
+    ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);const image=ctx.createImageData(w,h),pixels=image.data;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const f=Math.min(frames-1,Math.floor(x/w*(frames-1))),r=Math.min(size-1,Math.floor(y/h*size)),v=history[f*size*size+r*size+Math.floor(size/2)],q=Math.max(0,Math.min(1,v*1.6)),i=(y*w+x)*4;pixels[i]=18+q*95;pixels[i+1]=42+q*150;pixels[i+2]=54+q*170;pixels[i+3]=255;}
+    ctx.putImageData(image,0,0);ctx.fillStyle="#d5e8df";ctx.font="10px system-ui";ctx.fillText("FIELD ACTIVITY →",10,14);
+  }
   function drawVocalIdentity(f0) {
     // Transcribe the actual parameter set used to synthesise this call.
     const p=sourceProfile;
@@ -232,8 +261,8 @@
     const w=canvas.width,h=canvas.height;
     ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
     ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";
-    ctx.fillText("RELATIVE HARMONIC AMPLITUDE · CALL "+p.call,18,19);
-    const amplitudes=p.harmonics,max=amplitudes[0];
+    ctx.fillText("LENIA FIELD HARMONIC PROJECTION · CALL "+p.call,18,19);
+    const amplitudes=p.field.harmonics.map(a=>a.reduce((sum,v)=>sum+v,0)/a.length),max=Math.max(...amplitudes);
     const plotTop=42,plotBottom=158,barWidth=68,gap=46,start=56;
     for(let i=0;i<amplitudes.length;i++){
       const x=start+i*(barWidth+gap),barHeight=amplitudes[i]/max*(plotBottom-plotTop);
@@ -247,10 +276,11 @@
     ctx.strokeStyle="#ffffff25";ctx.beginPath();ctx.moveTo(30,plotBottom);ctx.lineTo(w-20,plotBottom);ctx.stroke();
     ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";
     ctx.fillText("Harmonics are integer multiples of the nominal fundamental",18,h-8);
+    drawLeniaField(p.field);
     const relative=amplitudes.map(value=>(value/max).toFixed(3)).join(", ");
-    const sweep=(p.sweepSemitones>=0?"+":"")+p.sweepSemitones.toFixed(1);
-    $("cx-vocal-notation").textContent="CALL#"+p.call+"{F0:"+f0+"Hz; GLIDE:"+sweep+"st; HARM:[1×, 2×, 3×, 4×]; AMP:["+relative+"]; VIB:"+p.vibratoRate.toFixed(1)+"Hz ±"+(p.vibratoDepth*100).toFixed(2)+"%; ENV:"+(p.attack*1000).toFixed(0)+"ms attack / "+(p.release*1000).toFixed(0)+"ms release; AIR:"+p.air1+"Hz + "+p.air2+"Hz}";
-    $("cx-vocal-identity-summary").textContent="Call "+p.call+" is a newly generated voiced-like synthetic gesture: nominal fundamental "+f0+" Hz, pitch glide "+sweep+" semitones, "+p.vibratoRate.toFixed(1)+" Hz vibrato, a newly drawn harmonic balance, "+(p.attack*1000).toFixed(0)+" ms onset and "+(p.release*1000).toFixed(0)+" ms release. Its two breath-like components are centred at "+p.air1+" Hz and "+p.air2+" Hz. Regenerate to hear a different call; this is not decoded language or a biological species model.";
+    const sweep="emergent";
+    $("cx-vocal-notation").textContent="CALL#"+p.call+"{MODEL:LENIA-INSPIRED; F0:"+f0+"Hz; FIELD:28×28; KERNEL:"+p.kernelRadius.toFixed(2)+"; GROWTH:"+p.growthCentre.toFixed(3)+"±"+p.growthWidth.toFixed(3)+"; HARM:[1×,2×,3×,4×]; AMP:["+relative+"]}";
+    $("cx-vocal-identity-summary").textContent="Call "+p.call+" is driven by a 28×28 continuous field. A ring-shaped neighbourhood kernel and nonlinear growth rule evolve the field; changing activity and spatial distribution modulate pitch contour, amplitude and harmonic balance. Kernel radius "+p.kernelRadius.toFixed(2)+", growth centre "+p.growthCentre.toFixed(3)+" and width "+p.growthWidth.toFixed(3)+". This is a Lenia-inspired generative source, not a validated model of biological vocal tissue or decoded language.";
   }
   function renderSignals() {
     if(!source)return;

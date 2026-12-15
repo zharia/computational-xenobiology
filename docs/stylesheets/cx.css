@@ -304,3 +304,8 @@
 .cx-vocal-gesture-line b{display:block;margin-bottom:7px;color:#b27e61;font:italic 19px Georgia}
 @media(max-width:760px){.cx-vocal-identity{padding:58px 18px}.cx-vocal-identity-head,.cx-vocal-identity-grid{grid-template-columns:1fr;gap:18px}.cx-vocal-gesture-line{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.cx-vocal-gesture-line{grid-template-columns:1fr}}
+
+/* Lenia-inspired vocal source field */
+.cx-vocal-field-panel{margin:1.5rem 0;padding:1.1rem 1.25rem;background:rgba(9,28,38,.72);border:1px solid rgba(131,203,210,.2)}
+.cx-vocal-field-panel canvas{display:block;width:100%;height:auto;margin:.8rem 0;background:#10232d}
+.cx-vocal-field-panel p{margin:.4rem 0 0;color:var(--cx-muted,#a9bfbe);font-size:.88rem;line-height:1.55}
