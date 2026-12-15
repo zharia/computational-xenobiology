@@ -8,23 +8,6 @@ Here are six small worlds to explore. Change one thing, watch what happens, and 
 
 <div class="cx-lab cx-motion-garden" id="cx-locomotion-lab">
   <p class="cx-lab-intro">Six little experiments in the art of getting somewhere.</p>
-  <section class="cx-lab-investigation" aria-labelledby="cx-investigation-title">
-    <div><span class="cx-investigation-kicker">A LITTLE SCIENCE, TOO</span><h2 id="cx-investigation-title">Make a prediction. Then take a look.</h2>
-      <p>Choose a creature, change just one thing, and watch what follows. Before revealing the clue, see whether you can predict the result.</p></div>
-    <div class="cx-investigation-action">
-      <label for="cx-investigation-subject">I want to investigate</label>
-      <select id="cx-investigation-subject">
-        <option value="walk">Springing across solid ground</option>
-        <option value="squirmer">Swimming through water</option>
-        <option value="granular">Burrowing through grains</option>
-        <option value="glide">Gliding through air</option>
-        <option value="jet">Jetting through water</option>
-        <option value="swarm">Moving together as a group</option>
-      </select>
-      <button type="button" data-cx-action="investigation-clue" aria-controls="cx-investigation-clue">Reveal a clue</button>
-    </div>
-    <p class="cx-investigation-clue" id="cx-investigation-clue" role="status" aria-live="polite">A good experiment changes one thing at a time. The sliders above are your starting point.</p>
-  </section>
   <section class="cx-lab-panel" aria-labelledby="cx-lab-terrestrial-title">
     <div class="cx-lab-heading"><span>01 · SOLID GROUND</span><h2 id="cx-lab-terrestrial-title">A spring in its step</h2></div>
     <p>Imagine a creature whose legs behave like springs. It compresses, pushes against the ground, then sails through the air. How lively can its leap become?</p>
