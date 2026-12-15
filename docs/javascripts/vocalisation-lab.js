@@ -278,7 +278,6 @@
     ctx.fillText("Harmonics are integer multiples of the nominal fundamental",18,h-8);
     drawLeniaField(p.field);
     const relative=amplitudes.map(value=>(value/max).toFixed(3)).join(", ");
-    const sweep="emergent";
     $("cx-vocal-notation").textContent="CALL#"+p.call+"{MODEL:LENIA-INSPIRED; F0:"+f0+"Hz; FIELD:28×28; KERNEL:"+p.kernelRadius.toFixed(2)+"; GROWTH:"+p.growthCentre.toFixed(3)+"±"+p.growthWidth.toFixed(3)+"; HARM:[1×,2×,3×,4×]; AMP:["+relative+"]}";
     $("cx-vocal-identity-summary").textContent="Call "+p.call+" is driven by a 28×28 continuous field. A ring-shaped neighbourhood kernel and nonlinear growth rule evolve the field; changing activity and spatial distribution modulate pitch contour, amplitude and harmonic balance. Kernel radius "+p.kernelRadius.toFixed(2)+", growth centre "+p.growthCentre.toFixed(3)+" and width "+p.growthWidth.toFixed(3)+". This is a Lenia-inspired generative source, not a validated model of biological vocal tissue or decoded language.";
   }
@@ -373,7 +372,7 @@
       $("cx-vocal-status").textContent="Playing "+label+". The displayed signal is the same buffer sent to the audio output.";
     }catch(error){$("cx-vocal-status").textContent="Audio could not start: "+error.message;}
   }
-  function regenerate(){frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);root._cxSource=source;root._cxSourceProfile=sourceProfile;drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");drawVocalIdentity(frequency);renderSignals();$("cx-vocal-status").textContent="Generated call "+sourceProfile.call+". Its pitch contour, harmonic balance, vibrato, envelope and breath components have been newly varied. This same call is retained while you compare environments.";}
+  function regenerate(){frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);root._cxSource=source;root._cxSourceProfile=sourceProfile;drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");drawVocalIdentity(frequency);renderSignals();$("cx-vocal-status").textContent="Generated call "+sourceProfile.call+". A new Lenia-inspired field has evolved into this source; its activity and spatial distribution shape the audible contour and timbre. This same call is retained while you compare environments.";}
   root.querySelectorAll("[data-cx-world]").forEach(b=>b.addEventListener("click",()=>setEnvironment(b.dataset.cxWorld)));
   $("cx-vocal-frequency").addEventListener("input",e=>{$("cx-vocal-frequency-value").textContent=e.target.value+" Hz";frequency=Number(e.target.value);});
   $("cx-vocal-frequency").addEventListener("change",regenerate);
