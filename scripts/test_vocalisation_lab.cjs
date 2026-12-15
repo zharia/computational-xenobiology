@@ -152,7 +152,6 @@ assert.equal(root._cxSourceProfile.seed,123456,"the editable seed must reach the
 const reproducible=Array.from(root._cxSource);
 elements["cx-lenia-seed"].dispatch("change");
 assert.deepEqual(Array.from(root._cxSource),reproducible,"same seed and parameters must reproduce the same source");
-const firstCall=Array.from(root._cxSource);
 const grooveBaseline=Array.from(root._cxSource);
 elements["cx-groove-tempo"].value="132";elements["cx-groove-tempo"].dispatch("change");
 assert.equal(root._cxSourceProfile.tempo,132,"tempo must alter the generated musical source");
