@@ -81,6 +81,15 @@
     const backward=trace(-1).reverse(),forward=trace(1);
     return Object.freeze(backward.concat(forward.slice(1)).map(point=>Object.freeze(point)));
   }
+  // Advance a suspended tracer through a time-varying flow field (pathline).
+  // Midpoint integration samples both space and time along the trajectory.
+  function advectFlowPoint(x,y,time,dt,options={}){
+    if(![x,y,time,dt].every(Number.isFinite)||dt<0)throw new TypeError("Invalid flow-advection inputs.");
+    if(dt===0)return Object.freeze({x,y});
+    const first=sampleFlowField(x,y,time,options);
+    const middle=sampleFlowField(x+first.x*dt*.5,y+first.y*dt*.5,time+dt*.5,options);
+    return Object.freeze({x:x+middle.x*dt,y:y+middle.y*dt});
+  }
   // Local grain response driven by the burrower's travelling body wave.
   // Returns displacement components in the supplied tangent/normal frame.
   function granularGrainResponse({distance,side,tangentX,tangentY,along,amplitude,time}){
@@ -98,5 +107,5 @@
       pressure,shear
     });
   }
-  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain,sampleFlowField,traceStreamline,granularGrainResponse});
+  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain,sampleFlowField,traceStreamline,advectFlowPoint,granularGrainResponse});
 })();
