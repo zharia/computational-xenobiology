@@ -146,7 +146,7 @@ elements["cx-lenia-step"].value="0.18";
 elements["cx-lenia-step"].dispatch("change");
 assert.equal(root._cxSourceProfile.timeStep,0.18);
 const reproducible=Array.from(root._cxSource);
-elements["cx-vocal-regenerate"].dispatch("click");
+elements["cx-lenia-seed"].dispatch("change");
 assert.deepEqual(Array.from(root._cxSource),reproducible,"same seed and parameters must reproduce the same source");
 elements["cx-lenia-seed"].value="123456";
 elements["cx-lenia-seed"].dispatch("change");

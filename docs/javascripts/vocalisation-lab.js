@@ -429,7 +429,7 @@
       $("cx-vocal-status").textContent="Playing "+label+". The displayed signal is the same buffer sent to the audio output.";
     }catch(error){$("cx-vocal-status").textContent="Audio could not start: "+error.message;}
   }
-  function regenerate(){frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);root._cxSource=source;root._cxSourceProfile=sourceProfile;drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");drawVocalIdentity(frequency);renderSignals();$("cx-vocal-status").textContent="Generated call "+sourceProfile.call+". A new Lenia-inspired field has evolved into this source; its activity and spatial distribution shape the audible contour and timbre. This same call is retained while you compare environments.";}
+  function regenerate(newSeed=false){if(newSeed)$("cx-lenia-seed").value=String(Math.floor(Math.random()*2147483646)+1);frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);root._cxSource=source;root._cxSourceProfile=sourceProfile;drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");drawVocalIdentity(frequency);renderSignals();$("cx-vocal-status").textContent="Generated call "+sourceProfile.call+". A new Lenia-inspired field has evolved into this source; its activity and spatial distribution shape the audible contour and timbre. This same call is retained while you compare environments.";}
   root.querySelectorAll("[data-cx-world]").forEach(b=>b.addEventListener("click",()=>setEnvironment(b.dataset.cxWorld)));
   $("cx-vocal-frequency").addEventListener("input",e=>{$("cx-vocal-frequency-value").textContent=e.target.value+" Hz";frequency=Number(e.target.value);});
   $("cx-vocal-frequency").addEventListener("change",regenerate);
@@ -460,7 +460,7 @@
     $("cx-lenia-seed").value=String(Math.floor(Math.random()*2147483646)+1);
     regenerate();
   });
-  $("cx-vocal-regenerate").addEventListener("click",regenerate);
+  $("cx-vocal-regenerate").addEventListener("click",()=>regenerate(true));
   regenerate();setEnvironment("cavern");cancelAnimationFrame(animation);animation=requestAnimationFrame(frame);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(animation);else{lastFrame=0;animation=requestAnimationFrame(frame);}});
 })();
