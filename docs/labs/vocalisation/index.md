@@ -68,6 +68,29 @@
       </div>
     </div>
 
+    <section class="cx-vocal-identity" aria-labelledby="cx-vocal-identity-title">
+      <div class="cx-vocal-identity-head">
+        <div><span class="cx-vocal-kicker">VOCALISATION IDENTITY · SOURCE TRANSCRIPTION</span><h2 id="cx-vocal-identity-title">What, precisely,<br><em>is being vocalised?</em></h2></div>
+        <p>The spectrogram shows where energy occurs. This instrument goes one step further: it writes down the structure used to synthesise the call, so its pitch, harmonic body, modulation and envelope can be read as well as heard.</p>
+      </div>
+      <div class="cx-vocal-identity-grid">
+        <div class="cx-vocal-identity-score">
+          <span class="cx-vocal-kicker">SYMBOLIC SOURCE SCORE</span>
+          <pre id="cx-vocal-notation" aria-live="polite">CALL{F0:420Hz; HARM:[1×, 2×, 3×, 4×]; VIB:5.1Hz ±1.2%; ENV:55ms attack / 420ms release; AIR:1.73kHz + 2.31kHz}</pre>
+          <p id="cx-vocal-identity-summary" aria-live="polite">A sustained, voiced-like synthetic call with a harmonic body, gentle pitch modulation and a faint high-frequency breath-like component.</p>
+          <p class="cx-vocal-identity-caveat">This is a transcription of the current procedural generator—not IPA, speech recognition, a decoded message or a claim about what a real organism intends.</p>
+        </div>
+        <div class="cx-vocal-identity-spectrum">
+          <span class="cx-vocal-kicker">HARMONIC FINGERPRINT</span>
+          <canvas id="cx-vocal-identity-canvas" width="640" height="210" role="img" aria-label="Relative amplitudes of the four harmonics in the generated source call"></canvas>
+          <div class="cx-vocal-identity-key"><span><i></i> Fundamental</span><span><i></i> Upper harmonics</span></div>
+        </div>
+      </div>
+      <div class="cx-vocal-gesture-line" aria-label="Vocal gesture sequence">
+        <span><b>01</b> ONSET · 55 ms</span><span><b>02</b> HARMONIC BODY · sustained</span><span><b>03</b> PITCH MODULATION · 5.1 Hz</span><span><b>04</b> RELEASE · 420 ms</span>
+      </div>
+    </section>
+
     <div class="cx-vocal-comparison">
       <div class="cx-vocal-comparison-head"><div><span class="cx-vocal-kicker">THE RECEIVED SIGNAL</span><h2>See what the world changed.</h2></div><p>The emitted signal stays fixed while the selected environment transforms it. Compare the two spectrograms: brighter regions indicate stronger energy at that frequency and time.</p></div>
       <div class="cx-vocal-signal-grid">

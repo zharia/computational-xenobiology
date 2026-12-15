@@ -9,7 +9,7 @@ const ids = [
   "cx-vocal-frequency", "cx-vocal-frequency-value", "cx-vocal-distance",
   "cx-vocal-distance-value", "cx-vocal-reflectivity", "cx-vocal-reflectivity-value",
   "cx-vocal-absorption", "cx-vocal-absorption-value", "cx-vocal-play-source", "cx-vocal-play-received",
-  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-scene-name",
+  "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-identity-canvas", "cx-vocal-notation", "cx-vocal-identity-summary", "cx-vocal-scene-name",
   "cx-vocal-scene-condition", "cx-vocal-world-title", "cx-vocal-world-copy",
   "cx-vocal-received-label", "cx-vocal-level", "cx-vocal-duration",
   "cx-vocal-high", "cx-vocal-tail", "cx-vocal-arrival",
@@ -65,6 +65,9 @@ vm.runInNewContext(fs.readFileSync("docs/javascripts/vocalisation-lab.js", "utf8
   filename: "vocalisation-lab.js"
 });
 
+assert.match(elements["cx-vocal-notation"].textContent,/F0:420Hz/,"the source score must encode the selected fundamental");
+assert.match(elements["cx-vocal-notation"].textContent,/VIB:5\.1Hz/,"the source score must encode the generated vibrato");
+assert.match(elements["cx-vocal-identity-summary"].textContent,/does not identify a word/,"the score must distinguish signal structure from semantic interpretation");
 assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.call(root._cxReceived) === "[object Float32Array]");
 assert.ok(root._cxImpulseResponse instanceof Float32Array || Object.prototype.toString.call(root._cxImpulseResponse) === "[object Float32Array]");
 assert.match(elements["cx-vocal-arrival"].textContent, /^102 ms$/);
@@ -114,6 +117,9 @@ assert.equal(elements["cx-vocal-world-title"].textContent, "A call without a cha
 assert.equal(elements["cx-vocal-tail"].textContent, "Minimal");
 assert.ok(elements["cx-vocal-level"].textContent.endsWith(" dB"));
 assert.ok(elements["cx-vocal-high"].textContent.endsWith("%"));
+elements["cx-vocal-frequency"].dispatch("input", { target: { value: "600" } });
+elements["cx-vocal-frequency"].dispatch("change", { target: { value: "600" } });
+assert.match(elements["cx-vocal-notation"].textContent,/F0:600Hz/,"changing the source fundamental must update its symbolic score");
 assert.ok(Number(elements["cx-vocal-high"].textContent.replace("%", "")) > forestHigh, "the open plain should retain more high-frequency energy than the forest model");
 
 console.log("Vocalisation laboratory smoke tests passed: deterministic source, environment transformation, distance delay and metrics.");

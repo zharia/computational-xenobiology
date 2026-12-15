@@ -204,6 +204,32 @@
     for(let x=0;x<w;x++){const y=h/2-data[Math.min(data.length-1,x*step)]*h*.42;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}
     ctx.stroke();
   }
+  function drawVocalIdentity(f0) {
+    // This score describes the actual synthesis recipe used by makeSource().
+    // It is deliberately a model transcription, not inferred language or IPA.
+    const canvas=$("cx-vocal-identity-canvas"),ctx=canvas.getContext("2d");
+    const w=canvas.width,h=canvas.height;
+    ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
+    ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";
+    ctx.fillText("RELATIVE HARMONIC AMPLITUDE",18,19);
+    const amplitudes=[0.68,0.24,0.12,0.065], max=amplitudes[0];
+    const plotTop=42,plotBottom=158,barWidth=68,gap=46,start=56;
+    for(let i=0;i<amplitudes.length;i++){
+      const x=start+i*(barWidth+gap),barHeight=amplitudes[i]/max*(plotBottom-plotTop);
+      ctx.fillStyle=i===0?"#d59b7b":"#83cbd2";
+      ctx.fillRect(x,plotBottom-barHeight,barWidth,barHeight);
+      ctx.fillStyle="#e2ebe2";ctx.font="12px system-ui";
+      ctx.fillText("H"+(i+1),x+barWidth/2-8,plotBottom+18);
+      ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";
+      ctx.fillText(Math.round(f0*(i+1))+" Hz",x+barWidth/2-22,plotBottom+34);
+    }
+    ctx.strokeStyle="#ffffff25";ctx.beginPath();ctx.moveTo(30,plotBottom);ctx.lineTo(w-20,plotBottom);ctx.stroke();
+    ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";
+    ctx.fillText("Harmonics are integer multiples of the fundamental",18,h-8);
+    const relative=amplitudes.map(value=>(value/max).toFixed(3)).join(", ");
+    $("cx-vocal-notation").textContent="CALL{F0:"+f0+"Hz; HARM:[1×, 2×, 3×, 4×]; AMP:[1.000, "+relative.split(", ").slice(1).join(", ")+"]; VIB:5.1Hz ±1.2%; ENV:55ms attack / 420ms release; AIR:1.73kHz + 2.31kHz}";
+    $("cx-vocal-identity-summary").textContent="A single sustained, voiced-like synthetic call: a "+f0+" Hz fundamental with three weaker harmonics, a 5.1 Hz pitch oscillation (±1.2%), a 55 ms onset and a 420 ms release. A faint two-tone, breath-like component is mixed into the signal. This describes the synthesiser's construction; it does not identify a word, phoneme or biological species.";
+  }
   function renderSignals() {
     if(!source)return;
     const result=processEnvironment(source,selected,distance,reflectivity,absorption);
@@ -295,7 +321,7 @@
       $("cx-vocal-status").textContent="Playing "+label+". The displayed signal is the same buffer sent to the audio output.";
     }catch(error){$("cx-vocal-status").textContent="Audio could not start: "+error.message;}
   }
-  function regenerate(){frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");renderSignals();$("cx-vocal-status").textContent="A new source call has been generated. It will remain identical across all environments until regenerated.";}
+  function regenerate(){frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");drawVocalIdentity(frequency);renderSignals();$("cx-vocal-status").textContent="A new source call has been generated. It will remain identical across all environments until regenerated.";}
   root.querySelectorAll("[data-cx-world]").forEach(b=>b.addEventListener("click",()=>setEnvironment(b.dataset.cxWorld)));
   $("cx-vocal-frequency").addEventListener("input",e=>{$("cx-vocal-frequency-value").textContent=e.target.value+" Hz";frequency=Number(e.target.value);});
   $("cx-vocal-frequency").addEventListener("change",regenerate);

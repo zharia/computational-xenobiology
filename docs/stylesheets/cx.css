@@ -283,3 +283,24 @@
 
 /* Vocalisation laboratory — geometric path readout */
 .cx-vocal-path-summary{grid-column:1/-1;margin:12px 0 0;padding:12px 15px;border-left:2px solid #83cbd2;background:#10232d;color:#b7cbc4;font:11px/1.8 ui-monospace,SFMono-Regular,monospace;letter-spacing:.015em}.cx-vocal-ir-panel .cx-vocal-path-summary{max-width:100%}
+
+/* Vocalisation identity — readable source score and harmonic fingerprint */
+.cx-vocal-identity{padding:72px clamp(20px,6vw,82px);background:#e7ede8;color:#263e44}
+.cx-vocal-identity-head{display:grid;grid-template-columns:1fr .8fr;gap:6vw;align-items:end;margin-bottom:28px}
+.cx-vocal-identity-head h2{font-size:clamp(36px,4.6vw,57px);margin:12px 0 0}
+.cx-vocal-identity-head>p{font-size:12px;line-height:1.85;color:#667770;max-width:560px;margin:0}
+.cx-vocal-identity-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cx-vocal-identity-score,.cx-vocal-identity-spectrum{min-width:0;padding:24px;background:#132d38;color:#e9efe7}
+.cx-vocal-identity-score pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0;padding:18px;border-left:2px solid #d59b7b;background:#0d222c;color:#b9d9d1;font:11px/2 ui-monospace,SFMono-Regular,monospace}
+.cx-vocal-identity-score>p{font-size:11px;line-height:1.8;color:#c0d0c8}
+.cx-vocal-identity-score .cx-vocal-identity-caveat{border-top:1px solid #ffffff22;padding-top:14px;color:#92aaa2;font-size:10px}
+.cx-vocal-identity-spectrum canvas{display:block;width:100%;height:auto;margin-top:12px;aspect-ratio:640/210}
+.cx-vocal-identity-key{display:flex;gap:20px;flex-wrap:wrap;color:#a9beb5;font-size:9px}
+.cx-vocal-identity-key span{display:flex;align-items:center;gap:7px}
+.cx-vocal-identity-key i{display:inline-block;width:9px;height:9px;background:#d59b7b}
+.cx-vocal-identity-key span+span i{background:#83cbd2}
+.cx-vocal-gesture-line{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:16px;background:#cbd8d0}
+.cx-vocal-gesture-line span{padding:17px 14px;background:#f4f6f1;color:#51665f;font-size:9px;letter-spacing:.04em}
+.cx-vocal-gesture-line b{display:block;margin-bottom:7px;color:#b27e61;font:italic 19px Georgia}
+@media(max-width:760px){.cx-vocal-identity{padding:58px 18px}.cx-vocal-identity-head,.cx-vocal-identity-grid{grid-template-columns:1fr;gap:18px}.cx-vocal-gesture-line{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.cx-vocal-gesture-line{grid-template-columns:1fr}}
