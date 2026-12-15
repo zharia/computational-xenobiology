@@ -39,23 +39,32 @@
     const out=new Float32Array(input.length+tail);
     const cutoff=env === "forest" ? 1450 : env === "cavern" ? 5100 : 11000;
     const alpha=1-Math.exp(-2*Math.PI*cutoff/sampleRate);
-    let low=0, inputHigh=0, outputHigh=0, inputEnergy=0, outputEnergy=0;
+    let low=0, sourceLow=0, receivedLow=0, inputHighEnergy=0, outputHighEnergy=0, inputEnergy=0, outputEnergy=0;
+    const highPassAlpha=1-Math.exp(-2*Math.PI*1500/sampleRate);
     for(let i=0;i<out.length;i++){
       let v=i<input.length?input[i]:0;
       for(const [d,gain] of delays)if(i>=d&&i-d<input.length)v+=input[i-d]*gain;
       low+=alpha*(v-low);
-      const high=v-low;
-      if(i<input.length) inputEnergy+=input[i]*input[i];
+      if(i<input.length){
+        inputEnergy+=input[i]*input[i];
+        sourceLow+=highPassAlpha*(input[i]-sourceLow);
+        const sourceHigh=input[i]-sourceLow;
+        inputHighEnergy+=sourceHigh*sourceHigh;
+      }
       let shaped=env === "forest" ? low : env === "cavern" ? .76*v + .24*low : v;
       shaped*=distanceGain*(env === "forest" ? .82 : env === "cavern" ? .92 : 1);
       out[i]=shaped;
       outputEnergy+=shaped*shaped;
-      outputHigh+=high*high;
+      receivedLow+=highPassAlpha*(shaped-receivedLow);
+      const receivedHigh=shaped-receivedLow;
+      outputHighEnergy+=receivedHigh*receivedHigh;
     }
-    const inRms=Math.sqrt(inputEnergy/input.length);
-    const outRms=Math.sqrt(outputEnergy/out.length);
-    const highRatio=Math.sqrt(outputHigh/Math.max(1,out.length))/Math.max(1e-9,inRms);
-    return {data:out,level:20*Math.log10(Math.max(1e-8,outRms/inRms)),duration:out.length/sampleRate,high:highRatio,tail:tail/sampleRate};
+    // Energy ratio includes the complete reflected tail; unlike an RMS comparison,
+    // it does not make a longer impulse response appear quieter merely because it
+    // occupies more samples.
+    const level=10*Math.log10(Math.max(1e-12,outputEnergy/inputEnergy));
+    const highRatio=100*Math.sqrt(outputHighEnergy/Math.max(1e-12,inputHighEnergy));
+    return {data:out,level,duration:out.length/sampleRate,high:highRatio,tail:tail/sampleRate};
   }
   function spectrogram(data,ctx,canvas) {
     const w=canvas.width,h=canvas.height;ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
