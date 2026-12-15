@@ -110,7 +110,10 @@
       if(!Number.isFinite(dt)||dt<0||!Number.isFinite(time)||typeof flow!=="function")throw new TypeError("Invalid wake timestep.");
       const h=Math.min(dt,.04),retention=Math.exp(-decay*h);
       vortices=vortices.map(v=>{
-        const first=flow(v.x,v.y,time),middle=flow(v.x+first.x*h*.5,v.y+first.y*h*.5,time+h*.5);
+        const first=flow(v.x,v.y,time);
+        if(!first||!Number.isFinite(first.x)||!Number.isFinite(first.y))throw new TypeError("Wake flow must return finite velocity components.");
+        const middle=flow(v.x+first.x*h*.5,v.y+first.y*h*.5,time+h*.5);
+        if(!middle||!Number.isFinite(middle.x)||!Number.isFinite(middle.y))throw new TypeError("Wake midpoint flow must return finite velocity components.");
         return {...v,x:v.x+middle.x*h,y:v.y+middle.y*h,
           radius:Math.sqrt(v.radius*v.radius+2*diffusion*h),circulation:v.circulation*retention,
           shear:v.shear*retention,age:v.age+h};
