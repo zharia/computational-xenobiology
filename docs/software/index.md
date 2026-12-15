@@ -9,9 +9,13 @@ Catalogue each project's purpose, research questions supported, maturity, mainta
 CX draws on a wider scientific software ecosystem rather than presuming that one simulator can represent every scale or process. The projects below are independently maintained and are included as research references: their methods, architecture and limitations can inform CX investigations.
 
 <div class="cx-software-index-feature">
-  <div><span>ILLUSTRATED COLLECTION / 001</span><h2>Research software atlas</h2><p>Explore the research software atlas spanning planetary climate, multicellular organisation, agent-based systems, vocal biomechanics, animal hearing, bioacoustics, communication analysis, molecular simulation and numerical methods. Each entry introduces the scientific problem, the project's distinctive contribution and its relevance to CX.</p><a href="related-research-software/">Enter the research software gallery ↗</a></div>
+  <div><span>ILLUSTRATED COLLECTION / 001</span><h2>Research software atlas</h2><p>Explore the research software atlas spanning planetary climate, multicellular organisation, gene regulation, morphogenesis, evolutionary history, agent-based systems, vocal biomechanics, animal hearing, bioacoustics, communication analysis, molecular simulation and numerical methods. Each entry introduces the scientific problem, the project's distinctive contribution and its relevance to CX.</p><a href="related-research-software/">Enter the research software gallery ↗</a></div>
   <div class="cx-software-index-mark" aria-hidden="true"><i></i><b></b><em></em></div>
 </div>
+
+### Developmental genetics, morphology and phenotype
+
+- [Research software for genetic networks, development, morphology and phenotype](developmental-genetics-and-phenotype.md) — comparative guide to gene-regulatory network modelling and inference, morphogenesis, cell lineage, population genetics, genealogical simulation and phylogenetic reconstruction.
 
 ### Life history, mortality and death
 
