@@ -138,7 +138,7 @@
         phases[v]+=2*Math.PI*hz/sampleRate;
         const beat=0.5+0.5*Math.sin(2*Math.PI*(1.1+v*0.31)*t+v*1.7+position*4);
         const fieldGate=0.18+0.82*clamp(pulse*3.4+rough*1.7,0,1);
-        const attack=0.18+0.82*Math.exp(-((progress*2.1-(0.12+v*0.09))/0.12)**2);
+        const attack=0.18+0.82*Math.exp(-1*Math.pow((progress*2.1-(0.12+v*0.09))/0.12,2));
         const decay=0.58+0.42*Math.exp(-progress*(1.1+v*0.6));
         const voiceEnv=bodyEnv*fieldGate*phrase*decay*(0.72+0.28*beat)*(0.76+0.24*attack);
         const ph=phases[v];
