@@ -1,7 +1,7 @@
 ---
 id: WS-VOC
 title: Vocalisation laboratory
-status: proposed
+status: in-progress
 lead: unassigned
 ---
 
@@ -287,4 +287,4 @@ It is an integrated research demonstration, not a claim that all hypothetical or
 
 ## Status
 
-Proposed. The first implementation milestone is the end-to-end three-environment causal experiment.
+In progress. The first milestone has an initial browser implementation: a deterministic procedural harmonic call is held constant while three environment-specific sample transformations generate distinct received signals. The page includes an animated schematic propagation scene and computed source/received spectrograms. Browser validation and CI/deployment verification remain outstanding; do not mark the milestone complete until those checks pass.
