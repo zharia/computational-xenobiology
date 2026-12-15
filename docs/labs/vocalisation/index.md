@@ -74,6 +74,10 @@
         <article class="cx-vocal-signal-card"><div class="cx-vocal-signal-title"><span>01 / SOURCE</span><strong>What was emitted</strong></div><canvas id="cx-vocal-source-spec" width="640" height="210" role="img" aria-label="Spectrogram of the emitted vocalisation"></canvas><div class="cx-vocal-signal-foot"><span>TIME · <span id="cx-vocal-received-time">—</span></span><span>FREQUENCY ↑</span></div></article>
         <article class="cx-vocal-signal-card received"><div class="cx-vocal-signal-title"><span>02 / RECEIVER</span><strong id="cx-vocal-received-label">After the cavern</strong></div><canvas id="cx-vocal-received-spec" width="640" height="210" role="img" aria-label="Spectrogram of the vocalisation after environmental propagation"></canvas><div class="cx-vocal-signal-foot"><span>TIME →</span><span>FREQUENCY ↑</span></div></article>
       </div>
+      <section class="cx-vocal-ir-panel" aria-labelledby="cx-vocal-ir-title">
+        <div><span class="cx-vocal-kicker">ENVIRONMENTAL RESPONSE</span><h3 id="cx-vocal-ir-title">The world’s acoustic fingerprint.</h3><p>This is the model’s response to a unit impulse: the direct arrival and the delayed, filtered contributions of its propagation paths. The vertical scale is relative to the strongest response sample.</p></div>
+        <canvas id="cx-vocal-ir" width="640" height="170" role="img" aria-label="Computed impulse response of the selected propagation model, shown in decibels relative to its strongest sample"></canvas>
+      </section>
       <div class="cx-vocal-metrics" aria-live="polite">
         <div><span>Received energy</span><strong id="cx-vocal-level">—</strong><small>Integrated energy relative to source</small></div>
         <div><span>Signal duration</span><strong id="cx-vocal-duration">—</strong><small>Including travel time and reflections</small></div>
@@ -84,9 +88,9 @@
       <p class="cx-vocal-interpretation" id="cx-vocal-interpretation">Select an environment to inspect its effect on the call.</p>
       <details class="cx-vocal-model-notes">
         <summary>How this propagation model works</summary>
-        <p>The received signal is the sum of a direct path and a small set of delayed reflected paths. Each path has its own gain and one-pole low-pass filter. Its cutoff decreases with path length according to an environment-specific heuristic, making frequency loss depend on both distance and the selected world. The boundary-reflectivity control scales reflected-path gains independently of the medium-absorption control, which scales the frequency-loss heuristic.</p>
+        <p>The received signal is the sum of a direct path and a small set of delayed reflected paths. The impulse-response display is generated from those same path delays, gains and one-pole low-pass filters: it is the discrete response of this model to a unit impulse. Each path has its own gain and one-pole low-pass filter. Its cutoff decreases with path length according to an environment-specific heuristic, making frequency loss depend on both distance and the selected world. The boundary-reflectivity control scales reflected-path gains independently of the medium-absorption control, which scales the frequency-loss heuristic.</p>
         <p>Amplitude spreading follows a free-field 1/r relationship relative to a one-metre reference. The cavern and forest use discrete reflection paths; the open expanse has no added reflections. Travel time assumes air at approximately 20 °C (343 m/s).</p>
-        <p><strong>Model boundary:</strong> these are deliberately simple, illustrative parameters—not measured absorption coefficients, calibrated sound-pressure levels, a geometrically solved room impulse response or a full acoustic wave simulation. The high-frequency figure is the received-to-emitted energy ratio above a 1.5 kHz high-pass boundary.</p>
+        <p><strong>Model boundary:</strong> these are deliberately simple, illustrative parameters—not measured absorption coefficients, calibrated sound-pressure levels, a geometrically derived or measured room impulse response, or a full acoustic wave simulation. The impulse-response plot is exact for this simplified digital path network, but its path delays and gains remain heuristic. The high-frequency figure is the received-to-emitted energy ratio above a 1.5 kHz high-pass boundary.</p>
       </details>
     </div>
   </section>
