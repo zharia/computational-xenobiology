@@ -84,6 +84,7 @@ assert.equal(elements["cx-vocal-world-title"].textContent, "A call without a cha
 assert.equal(elements["cx-vocal-tail"].textContent, "Minimal");
 assert.ok(elements["cx-vocal-level"].textContent.endsWith(" dB"));
 assert.ok(elements["cx-vocal-high"].textContent.endsWith("%"));
+console.log("High-frequency energy ratios: forest="+forestHigh+"%, plain="+elements["cx-vocal-high"].textContent);
 assert.ok(Number(elements["cx-vocal-high"].textContent.replace("%", "")) > forestHigh, "the open plain should retain more high-frequency energy than the forest model");
 
 console.log("Vocalisation laboratory smoke tests passed: deterministic source, environment transformation, distance delay and metrics.");
