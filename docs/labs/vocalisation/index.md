@@ -1,0 +1,96 @@
+<div class="cx-vocal-lab" id="cx-vocal-lab">
+  <header class="cx-vocal-hero">
+    <div class="cx-vocal-hero-copy">
+      <span class="cx-vocal-eyebrow">CX FIELD LABORATORY · ACOUSTIC ECOLOGY</span>
+      <h1>Sound has a <em>world</em>.</h1>
+      <p class="cx-vocal-standfirst">A creature calls. The world gets in the way. Discover how the same sound becomes something different as it travels through unfamiliar places.</p>
+      <a href="#cx-vocal-experiment" class="cx-vocal-hero-link">Enter the experiment <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="cx-vocal-hero-art" aria-hidden="true">
+      <div class="cx-vocal-orbit orbit-a"></div><div class="cx-vocal-orbit orbit-b"></div><div class="cx-vocal-orbit orbit-c"></div>
+      <div class="cx-vocal-source-mark"></div>
+      <div class="cx-vocal-wave wave-a"></div><div class="cx-vocal-wave wave-b"></div><div class="cx-vocal-wave wave-c"></div>
+      <span class="cx-vocal-art-label label-source">SOURCE</span><span class="cx-vocal-art-label label-world">ENVIRONMENT</span><span class="cx-vocal-art-label label-listener">RECEIVER</span>
+    </div>
+    <div class="cx-vocal-hero-foot"><span>01 / PRODUCTION</span><span>02 / PROPAGATION</span><span>03 / RECEPTION</span></div>
+  </header>
+
+  <section class="cx-vocal-intro">
+    <span class="cx-vocal-kicker">THE CENTRAL QUESTION</span>
+    <p>What does an organism sound like <em>in this world</em>, to another organism listening from <em>over there</em>?</p>
+    <div><p>Sound is not simply emitted and heard. It is shaped by the medium, filtered by distance, reflected by surfaces and interrupted by obstacles. Here, you can hold the call constant and change the world around it.</p><p class="cx-vocal-note">This first experiment isolates environmental transformation. The source is generated once; each environment receives the same digital signal.</p></div>
+  </section>
+
+  <section class="cx-vocal-experiment" id="cx-vocal-experiment">
+    <div class="cx-vocal-section-head">
+      <div><span class="cx-vocal-kicker">EXPERIMENT 01 · CONTROLLED COMPARISON</span><h2>One call.<br><em>Three worlds.</em></h2></div>
+      <p>Listen to a single, procedurally generated call as it travels through a reflective cavern, a dense forest and an open plain. Select a world to inspect its acoustic character.</p>
+    </div>
+
+    <div class="cx-vocal-console">
+      <div class="cx-vocal-console-top"><span>LIVE EXPERIMENT</span><span class="cx-vocal-model-tag">MODEL TIER 01 · INTERACTIVE APPROXIMATION</span></div>
+      <div class="cx-vocal-world-tabs" role="group" aria-label="Choose propagation environment">
+        <button type="button" class="is-active" data-cx-world="cavern" aria-pressed="true"><span>01</span> Resonant cavern</button>
+        <button type="button" data-cx-world="forest" aria-pressed="false"><span>02</span> Living forest</button>
+        <button type="button" data-cx-world="plain" aria-pressed="false"><span>03</span> Open expanse</button>
+      </div>
+      <div class="cx-vocal-scene-wrap">
+        <canvas id="cx-vocal-scene" width="1100" height="390" role="img" aria-label="Animated schematic showing a sound source, environmental obstacles, travelling wavefronts and a receiver"></canvas>
+        <div class="cx-vocal-scene-caption"><span id="cx-vocal-scene-name">THE RESONANT CAVERN</span><span id="cx-vocal-scene-condition">REFLECTIVE BOUNDARIES · MULTIPLE ECHOES</span></div>
+      </div>
+      <div class="cx-vocal-world-description">
+        <div><span class="cx-vocal-kicker">WHAT THE WORLD DOES</span><h3 id="cx-vocal-world-title">A chamber that remembers.</h3></div>
+        <p id="cx-vocal-world-copy">Hard enclosing surfaces return part of the sound to the chamber. Delayed reflections overlap the original call, extending its tail and creating a sense of space.</p>
+      </div>
+      <div class="cx-vocal-controls">
+        <div class="cx-vocal-source-control">
+          <label for="cx-vocal-frequency">Source fundamental <output id="cx-vocal-frequency-value">420 Hz</output></label>
+          <input id="cx-vocal-frequency" type="range" min="180" max="720" step="10" value="420">
+          <small>Change the organism's call, then compare all three worlds again.</small>
+        </div>
+        <div class="cx-vocal-distance-control">
+          <label for="cx-vocal-distance">Source–receiver distance <output id="cx-vocal-distance-value">35 m</output></label>
+          <input id="cx-vocal-distance" type="range" min="5" max="100" step="5" value="35">
+          <small>Distance changes propagation loss and arrival delay.</small>
+        </div>
+        <div class="cx-vocal-actions"><button type="button" class="cx-vocal-button primary" id="cx-vocal-play-source">▶ Hear the emitted call</button><button type="button" class="cx-vocal-button" id="cx-vocal-play-received">▶ Hear the received call</button><button type="button" class="cx-vocal-button quiet" id="cx-vocal-regenerate">Regenerate source ↻</button></div>
+        <p class="cx-vocal-status" id="cx-vocal-status" role="status" aria-live="polite">The source is ready. Choose a world and listen.</p>
+      </div>
+    </div>
+
+    <div class="cx-vocal-comparison">
+      <div class="cx-vocal-comparison-head"><div><span class="cx-vocal-kicker">THE RECEIVED SIGNAL</span><h2>See what the world changed.</h2></div><p>The emitted signal stays fixed while the selected environment transforms it. Compare the two spectrograms: brighter regions indicate stronger energy at that frequency and time.</p></div>
+      <div class="cx-vocal-signal-grid">
+        <article class="cx-vocal-signal-card"><div class="cx-vocal-signal-title"><span>01 / SOURCE</span><strong>What was emitted</strong></div><canvas id="cx-vocal-source-spec" width="640" height="210" role="img" aria-label="Spectrogram of the emitted vocalisation"></canvas><div class="cx-vocal-signal-foot"><span>TIME →</span><span>FREQUENCY ↑</span></div></article>
+        <article class="cx-vocal-signal-card received"><div class="cx-vocal-signal-title"><span>02 / RECEIVER</span><strong id="cx-vocal-received-label">After the cavern</strong></div><canvas id="cx-vocal-received-spec" width="640" height="210" role="img" aria-label="Spectrogram of the vocalisation after environmental propagation"></canvas><div class="cx-vocal-signal-foot"><span>TIME →</span><span>FREQUENCY ↑</span></div></article>
+      </div>
+      <div class="cx-vocal-metrics" aria-live="polite">
+        <div><span>Received level</span><strong id="cx-vocal-level">—</strong><small>Relative signal level</small></div>
+        <div><span>Signal duration</span><strong id="cx-vocal-duration">—</strong><small>Including modelled reflections</small></div>
+        <div><span>High-frequency energy</span><strong id="cx-vocal-high">—</strong><small>Relative to emitted signal</small></div>
+        <div><span>Modelled echo tail</span><strong id="cx-vocal-tail">—</strong><small>Approximate delay span</small></div>
+      </div>
+      <p class="cx-vocal-interpretation" id="cx-vocal-interpretation">Select an environment to inspect its effect on the call.</p>
+    </div>
+  </section>
+
+  <section class="cx-vocal-world-gallery">
+    <div class="cx-vocal-section-head"><div><span class="cx-vocal-kicker">THREE ENVIRONMENTS · THREE ACOUSTIC STORIES</span><h2>The world is part<br><em>of the instrument.</em></h2></div><p>These simplified worlds isolate distinct propagation behaviours. They are experimental models, not complete reconstructions of real habitats.</p></div>
+    <div class="cx-vocal-gallery-grid">
+      <article><div class="cx-vocal-gallery-art cavern-art"><span>01</span><i></i></div><h3>The resonant cavern</h3><p>Hard boundaries return sound. Delayed copies overlap, adding echoes and a lingering reverberant tail.</p><small>REFLECTION · DELAY · REVERBERATION</small></article>
+      <article><div class="cx-vocal-gallery-art forest-art"><span>02</span><i></i></div><h3>The living forest</h3><p>Absorptive foliage and irregular obstructions reduce energy, especially in the higher-frequency components of this model.</p><small>ABSORPTION · FILTERING · SCATTERING PROXY</small></article>
+      <article><div class="cx-vocal-gallery-art plain-art"><span>03</span><i></i></div><h3>The open expanse</h3><p>With few nearby reflecting boundaries, the call travels without a strong reverberant tail. Distance still reduces its level.</p><small>SPREADING · DISTANCE · LOW REVERBERATION</small></article>
+    </div>
+  </section>
+
+  <section class="cx-vocal-method">
+    <div><span class="cx-vocal-kicker">HOW THIS MODEL WORKS</span><h2>A transparent<br><em>first approximation.</em></h2></div>
+    <div class="cx-vocal-method-copy">
+      <p>The emitted call is a deterministic, procedurally generated harmonic signal with a shaped amplitude envelope. It is generated once and retained as the source recording for the experiment.</p>
+      <p>Each environment applies a different sample-level transformation: distance-dependent gain, frequency-dependent filtering and delayed reflections. The received waveform and spectrogram are computed from that transformed signal—not painted onto the display.</p>
+      <div class="cx-vocal-equation"><span>RECEIVED SIGNAL</span><strong>y(t) = x(t) * h(t)</strong><small>A useful linear, time-invariant model: source convolved with an environmental impulse response.</small></div>
+      <p class="cx-vocal-caveat"><strong>Scientific boundary.</strong> This is an interactive approximation, not a full solution of the acoustic wave equation. The forest's absorption and the cavern's echoes are deliberately simplified. The visual wavefronts are schematic; the audio transformations and displayed spectrograms are computed from the generated samples.</p>
+    </div>
+  </section>
+  <footer class="cx-vocal-footer"><span>COMPUTATIONAL XENOBIOLOGY · CX-ENV / CX-LIF / CX-EXP / CX-MOD</span><a href="../../library/vocalisation-simulation/">Explore the research behind the laboratory ↗</a></footer>
+</div>
