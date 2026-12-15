@@ -117,6 +117,7 @@
     $("cx-vocal-duration").textContent=result.duration.toFixed(2)+" s";
     $("cx-vocal-high").textContent=Math.round(result.high*100)+"%";
     $("cx-vocal-tail").textContent=result.tail?Math.round(result.tail*1000)+" ms":"Minimal";
+    $("cx-vocal-arrival").textContent=Math.round(result.arrival*1000)+" ms";
     $("cx-vocal-interpretation").textContent=descriptions[selected].interpretation;
     root._cxReceived=result.data;
   }
