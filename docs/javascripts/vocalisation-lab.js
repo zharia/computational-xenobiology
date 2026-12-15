@@ -13,7 +13,7 @@
     forest:{title:"A world that softens the call.",copy:"This simplified forest model absorbs high-frequency energy and adds weak, diffuse short delays to represent a cluttered, scattering environment.",condition:"ABSORPTIVE FOLIAGE · HIGH-FREQUENCY LOSS",interpretation:"The forest model removes proportionally more high-frequency energy. The received call sounds darker and less sharply defined."},
     plain:{title:"A call without a chamber.",copy:"The open expanse has no strong nearby reflecting surfaces in this model. The sound loses level with distance, but keeps most of its spectral character.",condition:"OPEN PROPAGATION · LITTLE REVERBERATION",interpretation:"The open environment adds almost no echo. The main change is reduced level with distance, rather than a long reflected tail."}
   };
-  let frequency = 420, distance = 35, source = null, selected = "cavern", audioContext = null, animation = 0, phase = 0, lastFrame = 0, playing = null;
+  let frequency = 420, distance = 35, reflectivity = 100, absorption = 100, source = null, selected = "cavern", audioContext = null, animation = 0, phase = 0, lastFrame = 0, playing = null;
   const scene = $("cx-vocal-scene"), sceneCtx = scene.getContext("2d");
   const sourceSpec = $("cx-vocal-source-spec"), receivedSpec = $("cx-vocal-received-spec");
   const sourceCtx = sourceSpec.getContext("2d"), receivedCtx = receivedSpec.getContext("2d");
@@ -31,7 +31,7 @@
     }
     return data;
   }
-  function processEnvironment(input, env, metres) {
+  function processEnvironment(input, env, metres, reflectivityPercent, absorptionPercent) {
     // Interactive propagation approximation for air near 20 °C. Distance
     // attenuation uses free-field pressure spreading (1/r, relative to 1 m).
     // Frequency-dependent loss is represented by a distance-dependent one-pole
@@ -55,7 +55,7 @@
     const directDelay=Math.round((metres/world.speed)*sampleRate);
     const distanceGain=1/Math.max(1,metres);
     const paths=[{delay:0,gain:1,extraMetres:0}].concat(
-      world.reflections.map(([seconds,gain])=>({
+      (reflectivityPercent>0?world.reflections:[]).map(([seconds,gain])=>({
         delay:Math.floor(seconds*sampleRate),
         gain,
         extraMetres:seconds*world.speed
@@ -74,11 +74,11 @@
     const states=paths.map(path=>{
       const pathLength=metres+path.extraMetres;
       const cutoff=Math.max(350,Math.min(sampleRate*.45,
-        world.baseCutoff*Math.exp(-world.absorptionPerMetre*pathLength)));
+        world.baseCutoff*Math.exp(-world.absorptionPerMetre*pathLength*(absorptionPercent/100))));
       return {
         ...path,
         alpha:1-Math.exp(-2*Math.PI*cutoff/sampleRate),
-        gain:path.gain*(metres/pathLength),
+        gain:path.gain*(metres/pathLength)*(path.delay===0?1:reflectivityPercent/100),
         low:0
       };
     });
@@ -145,7 +145,7 @@
   }
   function renderSignals() {
     if(!source)return;
-    const result=processEnvironment(source,selected,distance);
+    const result=processEnvironment(source,selected,distance,reflectivity,absorption);
     spectrogram(source,sourceCtx,sourceSpec);
     spectrogram(result.data,receivedCtx,receivedSpec);
     $("cx-vocal-received-label").textContent="After "+names[selected];
@@ -209,6 +209,16 @@
   $("cx-vocal-frequency").addEventListener("input",e=>{$("cx-vocal-frequency-value").textContent=e.target.value+" Hz";frequency=Number(e.target.value);});
   $("cx-vocal-frequency").addEventListener("change",regenerate);
   $("cx-vocal-distance").addEventListener("input",e=>{$("cx-vocal-distance-value").textContent=e.target.value+" m";distance=Number(e.target.value);renderSignals();});
+  $("cx-vocal-reflectivity").addEventListener("input",e=>{
+    reflectivity=Number(e.target.value);
+    $("cx-vocal-reflectivity-value").textContent=reflectivity+"%";
+    renderSignals();
+  });
+  $("cx-vocal-absorption").addEventListener("input",e=>{
+    absorption=Number(e.target.value);
+    $("cx-vocal-absorption-value").textContent=absorption+"%";
+    renderSignals();
+  });
   $("cx-vocal-play-source").addEventListener("click",()=>play(source,"the emitted source call"));
   $("cx-vocal-play-received").addEventListener("click",()=>play(root._cxReceived||source,"the received call in "+names[selected]));
   $("cx-vocal-regenerate").addEventListener("click",regenerate);
