@@ -107,7 +107,7 @@
       if(vortices.length>maxVortices)vortices=vortices.slice(-maxVortices);
     }
     function step(dt,time,flow,limit={width:720,height:280}){
-      if(!Number.isFinite(dt)||dt<0||!Number.isFinite(time)||!flow||typeof flow!=="object")throw new TypeError("Invalid wake timestep.");
+      if(!Number.isFinite(dt)||dt<0||!Number.isFinite(time)||typeof flow!=="function")throw new TypeError("Invalid wake timestep.");
       const h=Math.min(dt,.04),retention=Math.exp(-decay*h);
       vortices=vortices.map(v=>{
         const first=flow(v.x,v.y,time),middle=flow(v.x+first.x*h*.5,v.y+first.y*h*.5,time+h*.5);
