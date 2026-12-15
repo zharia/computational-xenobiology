@@ -117,6 +117,7 @@ assert.equal(elements["cx-vocal-world-title"].textContent, "A call without a cha
 assert.equal(elements["cx-vocal-tail"].textContent, "Minimal");
 assert.ok(elements["cx-vocal-level"].textContent.endsWith(" dB"));
 assert.ok(elements["cx-vocal-high"].textContent.endsWith("%"));
+elements["cx-vocal-frequency"].value = "600";
 elements["cx-vocal-frequency"].dispatch("input", { target: { value: "600" } });
 elements["cx-vocal-frequency"].dispatch("change", { target: { value: "600" } });
 assert.match(elements["cx-vocal-notation"].textContent,/F0:600Hz/,"changing the source fundamental must update its symbolic score");
