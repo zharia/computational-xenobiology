@@ -84,6 +84,8 @@ A creature's surroundings shape the way it travels. A strategy that works beauti
 
 That is one of the central curiosities of computational xenobiology: **if the world changes, what new forms of life and movement become possible?**
 
-If you'd like to wander further, explore the [research behind locomotion](../../library/simulated-locomotion.md), or visit the [research laboratory notes](../../laboratory/index.md).
+If you'd like to wander further, explore the [research behind locomotion](../../library/simulated-locomotion.md), the [methods of adaptive control and learning](../../methods/adaptive-control-learning-feedback.md), or visit the [research laboratory notes](../../laboratory/index.md).
+
+For a related research implementation, see [CerebRL](../../software/cerebrl.md), which explores cerebellar-inspired reinforcement learning and predictive action refinement. It is a separate research prototype, not the controller behind these demonstrations.
 
 <small>These are playful, simplified illustrations inspired by real scientific ideas. They are designed to make unfamiliar forms of movement intuitive, not to reproduce complete physical environments.</small>
