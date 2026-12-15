@@ -18,15 +18,36 @@
   const sourceSpec = $("cx-vocal-source-spec"), receivedSpec = $("cx-vocal-received-spec");
   const sourceCtx = sourceSpec.getContext("2d"), receivedCtx = receivedSpec.getContext("2d");
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+  let callNumber = 0, sourceProfile = null;
+  const between = (min,max) => min + Math.random() * (max-min);
   function makeSource(f0) {
+    // Each regeneration draws a new, audible vocal gesture. The requested
+    // fundamental remains the anchor; contour, timbre, modulation and envelope vary.
+    const profile = {
+      call: ++callNumber,
+      sweepSemitones: between(-3.5,3.5),
+      vibratoRate: between(3.2,7.8),
+      vibratoDepth: between(0.004,0.026),
+      harmonics: [0.68,between(0.12,0.34),between(0.045,0.19),between(0.018,0.11)],
+      attack: between(0.025,0.12),
+      release: between(0.22,0.78),
+      air1: Math.round(between(1150,2050)),
+      air2: Math.round(between(2250,3900)),
+      breath: between(0.008,0.04)
+    };
+    sourceProfile = profile;
     const data = new Float32Array(count);
+    const sweepRatio=Math.pow(2,profile.sweepSemitones/12);
     for (let i=0;i<count;i++) {
-      const t=i/sampleRate, attack=Math.min(1,t/0.055), release=Math.min(1,Math.max(0,(duration-t)/0.42));
-      const envelope=attack*release*(0.78+0.22*Math.sin(Math.PI*Math.min(1,t/duration)));
-      const vibrato=1+0.012*Math.sin(2*Math.PI*5.1*t);
-      const p=2*Math.PI*f0*vibrato*t;
-      const pulse=0.68*Math.sin(p)+0.24*Math.sin(2*p+0.18)+0.12*Math.sin(3*p+0.36)+0.065*Math.sin(4*p+0.52);
-      const breath=0.018*(Math.sin(2*Math.PI*1730*t)+0.45*Math.sin(2*Math.PI*2310*t));
+      const t=i/sampleRate, progress=t/duration;
+      const attack=Math.min(1,t/profile.attack), release=Math.min(1,Math.max(0,(duration-t)/profile.release));
+      const envelope=attack*release*(0.78+0.22*Math.sin(Math.PI*Math.min(1,progress)));
+      const vibrato=profile.vibratoDepth*Math.sin(2*Math.PI*profile.vibratoRate*t);
+      // Integrate a linear frequency glide so the phase remains continuous.
+      const glidePhase=2*Math.PI*f0*(t+(sweepRatio-1)*t*progress/2);
+      const p=glidePhase+2*Math.PI*f0*vibrato/profile.vibratoRate;
+      const pulse=profile.harmonics.reduce((sum,amplitude,index)=>sum+amplitude*Math.sin((index+1)*p+index*0.18),0);
+      const breath=profile.breath*(Math.sin(2*Math.PI*profile.air1*t)+0.45*Math.sin(2*Math.PI*profile.air2*t));
       data[i]=0.72*envelope*(pulse+breath);
     }
     return data;
@@ -205,14 +226,14 @@
     ctx.stroke();
   }
   function drawVocalIdentity(f0) {
-    // This score describes the actual synthesis recipe used by makeSource().
-    // It is deliberately a model transcription, not inferred language or IPA.
+    // Transcribe the actual parameter set used to synthesise this call.
+    const p=sourceProfile;
     const canvas=$("cx-vocal-identity-canvas"),ctx=canvas.getContext("2d");
     const w=canvas.width,h=canvas.height;
     ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
     ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";
-    ctx.fillText("RELATIVE HARMONIC AMPLITUDE",18,19);
-    const amplitudes=[0.68,0.24,0.12,0.065], max=amplitudes[0];
+    ctx.fillText("RELATIVE HARMONIC AMPLITUDE · CALL "+p.call,18,19);
+    const amplitudes=p.harmonics,max=amplitudes[0];
     const plotTop=42,plotBottom=158,barWidth=68,gap=46,start=56;
     for(let i=0;i<amplitudes.length;i++){
       const x=start+i*(barWidth+gap),barHeight=amplitudes[i]/max*(plotBottom-plotTop);
@@ -225,10 +246,11 @@
     }
     ctx.strokeStyle="#ffffff25";ctx.beginPath();ctx.moveTo(30,plotBottom);ctx.lineTo(w-20,plotBottom);ctx.stroke();
     ctx.fillStyle="#9bbab5";ctx.font="10px system-ui";
-    ctx.fillText("Harmonics are integer multiples of the fundamental",18,h-8);
+    ctx.fillText("Harmonics are integer multiples of the nominal fundamental",18,h-8);
     const relative=amplitudes.map(value=>(value/max).toFixed(3)).join(", ");
-    $("cx-vocal-notation").textContent="CALL{F0:"+f0+"Hz; HARM:[1×, 2×, 3×, 4×]; AMP:[1.000, "+relative.split(", ").slice(1).join(", ")+"]; VIB:5.1Hz ±1.2%; ENV:55ms attack / 420ms release; AIR:1.73kHz + 2.31kHz}";
-    $("cx-vocal-identity-summary").textContent="A single sustained, voiced-like synthetic call: a "+f0+" Hz fundamental with three weaker harmonics, a 5.1 Hz pitch oscillation (±1.2%), a 55 ms onset and a 420 ms release. A faint two-tone, breath-like component is mixed into the signal. This describes the synthesiser's construction; it does not identify a word, phoneme or biological species.";
+    const sweep=(p.sweepSemitones>=0?"+":"")+p.sweepSemitones.toFixed(1);
+    $("cx-vocal-notation").textContent="CALL#"+p.call+"{F0:"+f0+"Hz; GLIDE:"+sweep+"st; HARM:[1×, 2×, 3×, 4×]; AMP:["+relative+"]; VIB:"+p.vibratoRate.toFixed(1)+"Hz ±"+(p.vibratoDepth*100).toFixed(2)+"%; ENV:"+(p.attack*1000).toFixed(0)+"ms attack / "+(p.release*1000).toFixed(0)+"ms release; AIR:"+p.air1+"Hz + "+p.air2+"Hz}";
+    $("cx-vocal-identity-summary").textContent="Call "+p.call+" is a newly generated voiced-like synthetic gesture: nominal fundamental "+f0+" Hz, pitch glide "+sweep+" semitones, "+p.vibratoRate.toFixed(1)+" Hz vibrato, a newly drawn harmonic balance, "+(p.attack*1000).toFixed(0)+" ms onset and "+(p.release*1000).toFixed(0)+" ms release. Its two breath-like components are centred at "+p.air1+" Hz and "+p.air2+" Hz. Regenerate to hear a different call; this is not decoded language or a biological species model.";
   }
   function renderSignals() {
     if(!source)return;
@@ -321,7 +343,7 @@
       $("cx-vocal-status").textContent="Playing "+label+". The displayed signal is the same buffer sent to the audio output.";
     }catch(error){$("cx-vocal-status").textContent="Audio could not start: "+error.message;}
   }
-  function regenerate(){frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");drawVocalIdentity(frequency);renderSignals();$("cx-vocal-status").textContent="A new source call has been generated. It will remain identical across all environments until regenerated.";}
+  function regenerate(){frequency=Number($("cx-vocal-frequency").value);source=makeSource(frequency);root._cxSource=source;root._cxSourceProfile=sourceProfile;drawWave(sourceCtx,source,sourceSpec.width,sourceSpec.height,"#8ac5cf");drawVocalIdentity(frequency);renderSignals();$("cx-vocal-status").textContent="Generated call "+sourceProfile.call+". Its pitch contour, harmonic balance, vibrato, envelope and breath components have been newly varied. This same call is retained while you compare environments.";}
   root.querySelectorAll("[data-cx-world]").forEach(b=>b.addEventListener("click",()=>setEnvironment(b.dataset.cxWorld)));
   $("cx-vocal-frequency").addEventListener("input",e=>{$("cx-vocal-frequency-value").textContent=e.target.value+" Hz";frequency=Number(e.target.value);});
   $("cx-vocal-frequency").addEventListener("change",regenerate);
