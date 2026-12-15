@@ -82,6 +82,18 @@
         low:0
       };
     });
+    // Construct the exact discrete impulse response of the same path/filter
+    // network. Each first-order low-pass path contributes an exponential tail.
+    // This is a model response, not a measured or geometry-derived room response.
+    const impulseLength=Math.min(Math.round(sampleRate*1.5),Math.max(Math.round(sampleRate*.25),tail+Math.round(sampleRate*.65)));
+    const impulseResponse=new Float32Array(impulseLength);
+    for(const path of states){
+      let low=0;
+      for(let i=0;i<impulseLength-path.delay;i++){
+        low+=path.alpha*((i===0?1:0)-low);
+        impulseResponse[path.delay+i]+=path.gain*distanceGain*low;
+      }
+    }
     let receivedLow=0,outputHighEnergy=0,outputEnergy=0;
     for(let i=0;i<out.length;i++){
       const sourceIndex=i-directDelay;
@@ -106,7 +118,7 @@
     return {
       data:out,level,duration:out.length/sampleRate,high:highRatio,
       tail:tail/sampleRate,arrival:directDelay/sampleRate,
-      distanceGain,model:"air-one-pole-paths"
+      distanceGain,impulseResponse,impulseDuration:impulseLength/sampleRate,model:"air-one-pole-paths"
     };
   }
   function spectrogram(data,ctx,canvas) {
@@ -135,6 +147,27 @@
     ctx.strokeStyle="#d4e4dc55";ctx.lineWidth=1;
     for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke();}
   }
+  function drawImpulseResponse(data,ctx,canvas) {
+    const w=canvas.width,h=canvas.height;
+    ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
+    const peak=Math.max(1e-9,...Array.from(data,Math.abs));
+    ctx.strokeStyle="#ffffff24";ctx.lineWidth=1;
+    for(let db=0;db>=-60;db-=20){
+      const y=(Math.abs(db)/60)*(h-30)+8;
+      ctx.beginPath();ctx.moveTo(34,y);ctx.lineTo(w-8,y);ctx.stroke();
+      ctx.fillStyle="#9bb3ad";ctx.font="10px system-ui";ctx.fillText(db+" dB",5,y+3);
+    }
+    ctx.strokeStyle="#83c5cc";ctx.lineWidth=1.5;ctx.beginPath();
+    for(let x=0;x<w-42;x++){
+      const index=Math.min(data.length-1,Math.floor(x/(w-43)*(data.length-1)));
+      const db=20*Math.log10(Math.max(1e-6,Math.abs(data[index])/peak));
+      const y=8+(Math.min(60,-db)/60)*(h-30);
+      x?ctx.lineTo(34+x,y):ctx.moveTo(34+x,y);
+    }
+    ctx.stroke();
+    ctx.fillStyle="#8ea9a3";ctx.font="10px system-ui";
+    ctx.fillText("0 s",34,h-5);ctx.fillText((data.length/sampleRate).toFixed(2)+" s",w-48,h-5);
+  }
   function drawWave(ctx,data,w,h,color) {
     ctx.clearRect(0,0,w,h);ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
     ctx.strokeStyle="#ffffff20";ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
@@ -148,6 +181,7 @@
     const result=processEnvironment(source,selected,distance,reflectivity,absorption);
     spectrogram(source,sourceCtx,sourceSpec);
     spectrogram(result.data,receivedCtx,receivedSpec);
+    drawImpulseResponse(result.impulseResponse,$("cx-vocal-ir").getContext("2d"),$("cx-vocal-ir"));
     $("cx-vocal-received-label").textContent="After "+names[selected];
     $("cx-vocal-level").textContent=(result.level<0?"":"+")+result.level.toFixed(1)+" dB";
     $("cx-vocal-duration").textContent=result.duration.toFixed(2)+" s";
@@ -157,6 +191,7 @@
     $("cx-vocal-arrival").textContent=Math.round(result.arrival*1000)+" ms";
     $("cx-vocal-interpretation").textContent=descriptions[selected].interpretation;
     root._cxReceived=result.data;
+    root._cxImpulseResponse=result.impulseResponse;
   }
   function setEnvironment(env) {
     selected=env;
