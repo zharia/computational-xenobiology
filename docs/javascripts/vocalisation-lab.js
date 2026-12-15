@@ -102,7 +102,7 @@
     // Integrated energy includes the complete reflected tail. The high-frequency
     // figure is a ratio (not a percentage); the UI converts it to percent.
     const level=10*Math.log10(Math.max(1e-12,outputEnergy/inputEnergy));
-    const highRatio=Math.sqrt(outputHighEnergy/Math.max(1e-12,inputHighEnergy));
+    const highRatio=outputHighEnergy/Math.max(1e-12,inputHighEnergy);
     return {
       data:out,level,duration:out.length/sampleRate,high:highRatio,
       tail:tail/sampleRate,arrival:directDelay/sampleRate,
