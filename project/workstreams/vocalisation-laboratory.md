@@ -291,14 +291,21 @@ Implemented and deployed as an instrument for the existing propagation network. 
 
 **Interpretation boundary:** this is an impulse response of the current simplified digital path network. It is not yet derived from explicit reflecting-surface geometry, nor validated against measured room responses. It makes the current model inspectable; it does not upgrade the physical fidelity of its heuristic path definitions.
 
-## Next milestone — geometry-derived early reflections
+## Milestone 3 — geometry-derived first-order cavern reflections
 
-- Replace fixed reflection-delay/gain lists with explicit source, receiver and boundary geometry for the cavern case.
-- Derive direct and first-order specular reflection path lengths using the image-source construction for a bounded rectangular chamber.
-- Calculate arrival delays from path length and the configured sound speed; derive reflection gains from path spreading and per-surface reflection coefficients.
-- Keep material absorption frequency-dependent and separate from geometric path length and boundary reflection.
-- Add analytical tests for direct and image-source path lengths, arrival times and limiting cases (zero reflectivity and receiver/source symmetry).
-- Retain forest scattering as a separately labelled approximation until a defensible foliage-scattering model is selected.
+Implemented in the current increment. The cavern now uses a 120 m × 30 m two-dimensional rectangular chamber. The source is fixed 10 m from the west wall on the centreline; the receiver moves along that centreline according to the source–receiver distance control. Four mirrored source positions generate the first-order west, east, south and north wall reflection paths. Their Euclidean path lengths determine excess delays; a documented illustrative pressure-reflection coefficient and path-length spreading determine gains. The same paths drive the received audio, impulse response and on-page path summary.
+
+Automated checks cover the expected west-wall path length, the symmetry of north/south paths, the four wall identities and the presence of the direct path. Zero reflectivity removes the reflected paths. The forest's short delayed paths remain an explicitly labelled scattering approximation; the open expanse remains reflection-free.
+
+**Interpretation boundary:** this is analytical first-order image-source geometry for an idealised 2-D rectangle, not a complete room-acoustics solver. It omits higher-order reflections, diffraction, modal behaviour, 3-D geometry and frequency-dependent surface impedance. The single wall coefficient and absorption filter remain illustrative.
+
+## Next milestone — material and frequency-dependent boundaries
+
+- Replace the single illustrative wall coefficient with per-surface material parameters.
+- Define frequency-dependent absorption and reflection consistently, avoiding double-counting energy loss.
+- Add user-selectable chamber dimensions and source/receiver positions while enforcing valid in-room coordinates.
+- Validate energy partition and reflection gains against simple analytical limiting cases.
+- Consider second-order image sources only after first-order behaviour and material semantics are stable.
 
 ## Status
 
