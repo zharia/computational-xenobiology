@@ -13,6 +13,10 @@ The methods layer now defines three complementary contracts:
 
 The knowledge model describes scientific records; the computational model specification describes the models those records may reference; the units standard governs the meaning and interoperability of numerical quantities. None mandates a particular database, simulator or programming language.
 
+## Control, learning and feedback
+
+- [Adaptive control, learning and feedback](adaptive-control-learning-feedback.md) — closed-loop behaviour, predictive correction, reinforcement learning, biological inspiration and validation requirements.
+
 ## Computational methods
 
 - [Computational methods](computational-methods.md)
