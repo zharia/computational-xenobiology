@@ -43,6 +43,17 @@
     }
     return Object.freeze({step,particles,restLengths:Object.freeze(restLengths.slice())});
   }
+  // Analytic incompressible flow field shared by water and air scenes.
+  // It is a coherent visual field, not a fluid-dynamics solver.
+  function sampleFlowField(x,y,time,options={}){
+    const scale=options.scale??240,strength=options.strength??1,speed=options.speed??1,phase=options.phase??0;
+    if(![x,y,time,scale,strength,speed,phase].every(Number.isFinite)||scale<=0||strength<0)throw new TypeError("Invalid environmental flow inputs.");
+    const k=Math.PI*2/scale,p1=k*x+speed*time+phase,p2=.72*k*y-.65*speed*time;
+    const p3=.55*k*x-.48*speed*time+phase*.7,p4=1.25*k*y+.85*speed*time;
+    const u=strength*(.72*k*Math.sin(p1)*Math.cos(p2)+.32*1.25*k*Math.sin(p3)*Math.cos(p4));
+    const v=-strength*(k*Math.cos(p1)*Math.sin(p2)+.32*.55*k*Math.cos(p3)*Math.sin(p4));
+    return Object.freeze({x:u,y:v});
+  }
   // Local grain response driven by the burrower's travelling body wave.
   // Returns displacement components in the supplied tangent/normal frame.
   function granularGrainResponse({distance,side,tangentX,tangentY,along,amplitude,time}){
@@ -60,5 +71,5 @@
       pressure,shear
     });
   }
-  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain,granularGrainResponse});
+  window.CXMorphology=Object.freeze({radialBody,membrane,segmentedBody,createSoftChain,sampleFlowField,granularGrainResponse});
 })();
