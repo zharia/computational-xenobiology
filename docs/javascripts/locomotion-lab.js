@@ -366,6 +366,19 @@
     function frame(ts){if(!running){raf=0;return;}const dt=Math.min(.04,(ts-last)/1000||0);last=ts;Object.keys(clocks).forEach(key=>{clocks[key]+=dt;});render(dt);raf=requestAnimationFrame(frame);}
     function start(){if(running&&!raf){last=0;raf=requestAnimationFrame(frame);}}
     root.querySelectorAll('input[type="range"]').forEach(el=>el.addEventListener("input",labels));
+    const investigationClues={
+      walk:"Try increasing the leg springiness. Watch the height and rhythm of the hops. In this sketch, a springier leg changes the bounce; a real runner also depends on muscle control, timing and contact with the ground.",
+      squirmer:"Turn up the ripples. Look for the body wave and the water tracers together. This is a simplified swimmer in a prescribed flow, not a microscopic fluid simulation.",
+      granular:"Increase the body wave gently. Watch grains nearest the body move aside and slide along it. The grains respond to the burrower's shape and wave, but they do not yet collide or form a fully simulated granular material.",
+      glide:"Strengthen the breeze. Follow the air streamlines and the glider's changing path. This sketch illustrates the influence of moving air; it does not calculate aerodynamic lift from first principles.",
+      jet:"Increase the pulse. Watch the bell contract and the plume stream away as the swimmer moves in the opposite direction. The reaction is illustrative rather than a resolved fluid-structure simulation.",
+      swarm:"Increase how closely neighbours follow. Look for changes in group coherence and turning. No creature receives instructions from a leader; the pattern comes from local rules in this simplified flock."
+    };
+    root.querySelector('[data-cx-action="investigation-clue"]')?.addEventListener("click",()=>{
+      const subject=$("cx-investigation-subject")?.value;
+      const clue=$("cx-investigation-clue");
+      if(clue&&investigationClues[subject])clue.textContent=investigationClues[subject];
+    });
     root.querySelector('[data-cx-action="walk-toggle"]').addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause all":"Resume all";start();});
     const resets={"walk-reset":()=>{clocks.walk=0;kick=0;},"squirmer-reset":()=>{clocks.squirmer=0;squirmerPosition={x:360,y:137};squirmerWake.clear();wakeEmit.squirmer=0;waterParticles=[];waterSpawnAccumulator=0;$("cx-squirmer-b1").value=1;},"granular-reset":()=>{clocks.granular=0;$("cx-granular-amplitude").value=.2;granularChain=null;granularParticles=null;},"glide-reset":()=>{clocks.glide=0;glidePosition={x:355,y:126};airWake.clear();wakeEmit.air=0;$("cx-glide-breeze").value=1;},"jet-reset":()=>{clocks.jet=0;jetPosition={x:380,y:137};jetWake.clear();wakeEmit.jet=0;jetParticles=[];jetSpawnAccumulator=0;jetSpawnIndex=0;jetPreviousContraction=0;$("cx-jet-pulse").value=1;},"swarm-reset":()=>resetSwarm()};
     Object.entries(resets).forEach(([action,fn])=>root.querySelector('[data-cx-action="'+action+'"]')?.addEventListener("click",()=>{fn();labels();}));
