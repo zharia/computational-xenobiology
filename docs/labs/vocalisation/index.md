@@ -44,7 +44,18 @@
         <p id="cx-vocal-world-copy">Hard enclosing surfaces return part of the sound to the chamber. Delayed reflections overlap the original call, extending its tail and creating a sense of space.</p>
       </div>
       <div class="cx-vocal-scene-note"><span>LIVE PROPAGATION SCHEMATIC</span><span>Source → environment → receiver</span></div>
-      <section class="cx-vocal-behaviour" aria-labelledby="cx-vocal-behaviour-title">
+      <section class="cx-vocal-environment-controls" aria-labelledby="cx-vocal-environment-controls-title">
+        <div class="cx-vocal-table-heading"><div><span class="cx-vocal-kicker">PROPAGATION PARAMETERS</span><h3 id="cx-vocal-environment-controls-title">Tune the listening world.</h3></div><p>These parameters act on the environment after the source has been generated. Changing them never silently rewrites the emitted call.</p></div>
+        <table class="cx-parameter-table cx-parameter-table-environment" aria-label="Sound environment parameters">
+          <thead><tr><th scope="col">Parameter</th><th scope="col">Setting</th><th scope="col">What it changes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><label for="cx-vocal-distance">Source–receiver distance</label></th><td><output id="cx-vocal-distance-value">35 m</output><input id="cx-vocal-distance" type="range" min="5" max="100" step="5" value="35"></td><td>Free-field level loss and direct-arrival delay at 343 m/s.</td></tr>
+            <tr><th scope="row"><label for="cx-vocal-reflectivity">Boundary reflectivity</label></th><td><output id="cx-vocal-reflectivity-value">100%</output><input id="cx-vocal-reflectivity" type="range" min="0" max="100" step="5" value="100"></td><td>Scales energy returned by modelled reflecting paths. Zero removes those paths.</td></tr>
+            <tr><th scope="row"><label for="cx-vocal-absorption">Medium absorption</label></th><td><output id="cx-vocal-absorption-value">100%</output><input id="cx-vocal-absorption" type="range" min="0" max="200" step="5" value="100"></td><td>Scales the environment's frequency-dependent attenuation heuristic.</td></tr>
+          </tbody>
+        </table>
+      </section>
+        <section class="cx-vocal-behaviour" aria-labelledby="cx-vocal-behaviour-title">
         <div class="cx-vocal-groove-head"><div><span class="cx-vocal-kicker">VOCAL BEHAVIOUR</span><h3 id="cx-vocal-behaviour-title">Give the organism a <em>voice.</em></h3></div><p>Choose how the call is produced and organised in time. These are acoustic behaviours—not musical patterns. The evolving Lenia field determines event activation, energy, spectral character and changing pitch.</p></div>
         <div class="cx-vocal-groove-console">
           <table class="cx-parameter-table" aria-label="Vocal behaviour parameters">
@@ -61,17 +72,7 @@
         </div>
         <div class="cx-vocal-groove-foot"><span>CALL MORPHOLOGY · EVENT TIMING · SOURCE MECHANISM</span><span>Regenerate to evolve a new field and call.</span></div>
       </section>
-      <section class="cx-vocal-environment-controls" aria-labelledby="cx-vocal-environment-controls-title">
-        <div class="cx-vocal-table-heading"><div><span class="cx-vocal-kicker">PROPAGATION PARAMETERS</span><h3 id="cx-vocal-environment-controls-title">Tune the listening world.</h3></div><p>These parameters act on the environment after the source has been generated. Changing them never silently rewrites the emitted call.</p></div>
-        <table class="cx-parameter-table cx-parameter-table-environment" aria-label="Sound environment parameters">
-          <thead><tr><th scope="col">Parameter</th><th scope="col">Setting</th><th scope="col">What it changes</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><label for="cx-vocal-distance">Source–receiver distance</label></th><td><output id="cx-vocal-distance-value">35 m</output><input id="cx-vocal-distance" type="range" min="5" max="100" step="5" value="35"></td><td>Free-field level loss and direct-arrival delay at 343 m/s.</td></tr>
-            <tr><th scope="row"><label for="cx-vocal-reflectivity">Boundary reflectivity</label></th><td><output id="cx-vocal-reflectivity-value">100%</output><input id="cx-vocal-reflectivity" type="range" min="0" max="100" step="5" value="100"></td><td>Scales energy returned by modelled reflecting paths. Zero removes those paths.</td></tr>
-            <tr><th scope="row"><label for="cx-vocal-absorption">Medium absorption</label></th><td><output id="cx-vocal-absorption-value">100%</output><input id="cx-vocal-absorption" type="range" min="0" max="200" step="5" value="100"></td><td>Scales the environment's frequency-dependent attenuation heuristic.</td></tr>
-          </tbody>
-        </table>
-      </section>
+      <div class="cx-vocal-controls">
         <div class="cx-vocal-actions"><button type="button" class="cx-vocal-button primary" id="cx-vocal-play-source">▶ Hear the emitted call</button><button type="button" class="cx-vocal-button" id="cx-vocal-play-received">▶ Hear the received call</button><button type="button" class="cx-vocal-button quiet" id="cx-vocal-regenerate">Regenerate source ↻</button></div>
         <p class="cx-vocal-status" id="cx-vocal-status" role="status" aria-live="polite">The source is ready. Choose a world and listen.</p>
       </div>
