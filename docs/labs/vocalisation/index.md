@@ -61,12 +61,12 @@
     <div class="cx-vocal-comparison">
       <div class="cx-vocal-comparison-head"><div><span class="cx-vocal-kicker">THE RECEIVED SIGNAL</span><h2>See what the world changed.</h2></div><p>The emitted signal stays fixed while the selected environment transforms it. Compare the two spectrograms: brighter regions indicate stronger energy at that frequency and time.</p></div>
       <div class="cx-vocal-signal-grid">
-        <article class="cx-vocal-signal-card"><div class="cx-vocal-signal-title"><span>01 / SOURCE</span><strong>What was emitted</strong></div><canvas id="cx-vocal-source-spec" width="640" height="210" role="img" aria-label="Spectrogram of the emitted vocalisation"></canvas><div class="cx-vocal-signal-foot"><span>TIME →</span><span>FREQUENCY ↑</span></div></article>
+        <article class="cx-vocal-signal-card"><div class="cx-vocal-signal-title"><span>01 / SOURCE</span><strong>What was emitted</strong></div><canvas id="cx-vocal-source-spec" width="640" height="210" role="img" aria-label="Spectrogram of the emitted vocalisation"></canvas><div class="cx-vocal-signal-foot"><span>TIME · <span id="cx-vocal-received-time">—</span></span><span>FREQUENCY ↑</span></div></article>
         <article class="cx-vocal-signal-card received"><div class="cx-vocal-signal-title"><span>02 / RECEIVER</span><strong id="cx-vocal-received-label">After the cavern</strong></div><canvas id="cx-vocal-received-spec" width="640" height="210" role="img" aria-label="Spectrogram of the vocalisation after environmental propagation"></canvas><div class="cx-vocal-signal-foot"><span>TIME →</span><span>FREQUENCY ↑</span></div></article>
       </div>
       <div class="cx-vocal-metrics" aria-live="polite">
         <div><span>Received energy</span><strong id="cx-vocal-level">—</strong><small>Integrated energy relative to source</small></div>
-        <div><span>Signal duration</span><strong id="cx-vocal-duration">—</strong><small>Including modelled reflections</small></div>
+        <div><span>Signal duration</span><strong id="cx-vocal-duration">—</strong><small>Including travel time and reflections</small></div>
         <div><span>High-frequency energy</span><strong id="cx-vocal-high">—</strong><small>High-pass energy ratio vs source</small></div>
         <div><span>Modelled echo tail</span><strong id="cx-vocal-tail">—</strong><small>Approximate delay span</small></div>
         <div><span>Travel time</span><strong id="cx-vocal-arrival">—</strong><small>Assumed sound speed: 343 m/s</small></div>
