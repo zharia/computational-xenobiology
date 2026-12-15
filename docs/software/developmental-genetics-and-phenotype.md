@@ -13,6 +13,7 @@ These are related but distinct tasks. A gene regulatory network (GRN) is not a g
 | How do cells and tissues acquire shape? | [Morpheus](https://github.com/morpheus-project/morpheus), [VirtualLeaf](https://github.com/VirtualLeaf/VirtualLeaf), [Artistoo](https://github.com/ingewortel/artistoo), [tyssue](https://github.com/DamCB/tyssue) | Multiscale, cellular-Potts and vertex-based morphogenesis |
 | How can cell ancestry be represented? | [Morpheus](https://morpheus.gitlab.io/), [tskit](https://github.com/tskit-dev/tskit) | Cell-division histories in tissue models; compact genealogical tree sequences |
 | How do populations evolve and generate genealogies? | [msprime](https://github.com/tskit-dev/msprime), [SLiM](https://github.com/MesserLab/SLiM) | Coalescent and forward-time population-genetic simulation |
+| How can quantitative traits be simulated on genealogies? | [tstrait](https://github.com/tskit-dev/tstrait) | Quantitative-trait simulation over tree sequences |
 | How are evolutionary trees inferred? | [IQ-TREE](https://github.com/iqtree/iqtree2), [BEAST 2](https://github.com/CompEvol/beast2) | Maximum-likelihood phylogenetics and Bayesian evolutionary inference |
 | How can regulatory states affect cell phenotype? | [PhysiBoSS](https://github.com/PhysiBoSS/PhysiBoSS), [PhysiCell](https://github.com/MathCancer/PhysiCell) | Intracellular signalling coupled to spatial cell behaviours |
 
@@ -122,11 +123,11 @@ The word *genealogy* is used at several levels in biology. A cell lineage record
 
 ### tskit and msprime — genealogies and ancestral recombination graphs
 
-Repositories: [tskit](https://github.com/tskit-dev/tskit) · [msprime](https://github.com/tskit-dev/msprime).
+Repositories: [tskit](https://github.com/tskit-dev/tskit) · [msprime](https://github.com/tskit-dev/msprime) · [tstrait](https://github.com/tskit-dev/tstrait).
 
-tskit provides data structures and algorithms for tree sequences: compact representations of correlated genealogical trees along a genome. msprime simulates ancestry and genetic variation under population-genetic models, including recombination, migration and demographic change.
+tskit provides data structures and algorithms for tree sequences: compact representations of correlated genealogical trees along a genome. msprime simulates ancestry and genetic variation under population-genetic models, including recombination, migration and demographic change. tstrait simulates quantitative traits on tree sequences, providing a useful bridge from inherited genealogical structure to trait variation.
 
-**CX relevance:** simulate inherited variation, population divergence, gene genealogies, recombination and the genomic consequences of demographic histories. Tree sequences can represent large populations efficiently and support downstream population-genetic analysis.
+**CX relevance:** simulate inherited variation, population divergence, gene genealogies, recombination and the genomic consequences of demographic histories. Tree sequences can represent large populations efficiently and support downstream population-genetic analysis; tstrait can add quantitative-trait simulations over these genealogies.
 
 **Limit:** these are population-genetic abstractions, not cell-lineage or developmental simulators. Their conclusions depend on demographic, recombination, mutation and selection assumptions.
 
@@ -169,7 +170,7 @@ No single package in this list provides a universal genotype-to-phenotype engine
 3. **Cell state and behaviour:** map regulatory states to proliferation, differentiation, motility, secretion, adhesion, stress response or death. PhysiBoSS demonstrates one existing bridge between intracellular networks and cell agents.
 4. **Tissue formation:** represent cell geometry, mechanics, division and local fields using Morpheus, VirtualLeaf, Artistoo, tyssue, CompuCell3D or Chaste.
 5. **Organismal phenotype:** define measurable traits—shape, size, locomotion, sensory performance, metabolism, reproductive output or survival—and specify how they emerge from lower-level states.
-6. **Evolution across generations:** pass heritable variation and fitness consequences into forward-time or population-genetic models such as SLiM and msprime, while keeping the mapping between organismal phenotype and reproductive success explicit.
+6. **Evolution across generations:** pass heritable variation and fitness consequences into forward-time or population-genetic models such as SLiM and msprime; use tstrait for quantitative-trait simulations on tree sequences, while keeping the mapping between organismal phenotype and reproductive success explicit.
 
 The interfaces between these layers are the hard part. A gene expression value is not a phenotype; a regulon score is not a causal mechanism; a cell shape is not an organismal morphology; and a fitness value is not an explanation of the traits that produced it.
 
