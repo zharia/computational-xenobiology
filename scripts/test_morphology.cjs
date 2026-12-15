@@ -47,3 +47,19 @@ assert.ok(Math.abs(gentle.x) > 0 && Number.isFinite(gentle.y), "grain response s
 assert.throws(() => response({ ...grainArgs, distance: -1 }), error => error.name === "TypeError");
 console.log("Granular interaction checks passed.");
 
+const flow = window.CXMorphology.sampleFlowField;
+const fieldArgs = { scale: 240, strength: 70, speed: 0.8, phase: 0.3 };
+const point = { x: 123, y: 87, time: 1.4 };
+const flowA = flow(point.x, point.y, point.time, fieldArgs);
+const flowB = flow(point.x, point.y, point.time, fieldArgs);
+assert.deepEqual(flowA, flowB, "the environmental field should be deterministic at a given point and time");
+assert.ok(Math.hypot(flowA.x, flowA.y) > 0, "the environmental field should produce movement");
+const later = flow(point.x, point.y, point.time + 0.7, fieldArgs);
+assert.ok(Math.hypot(flowA.x - later.x, flowA.y - later.y) > 1e-5, "the environmental field should evolve over time");
+const epsilon = 1e-3;
+const dUdx = (flow(point.x + epsilon, point.y, point.time, fieldArgs).x - flow(point.x - epsilon, point.y, point.time, fieldArgs).x) / (2 * epsilon);
+const dVdy = (flow(point.x, point.y + epsilon, point.time, fieldArgs).y - flow(point.x, point.y - epsilon, point.time, fieldArgs).y) / (2 * epsilon);
+assert.ok(Math.abs(dUdx + dVdy) < 1e-7, "the stream-function field should be approximately divergence-free");
+assert.throws(() => flow(0, 0, 0, { scale: 0 }), error => error.name === "TypeError");
+console.log("Environmental flow-field checks passed.");
+
