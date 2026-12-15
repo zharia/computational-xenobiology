@@ -2,6 +2,9 @@
 "use strict";
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function randomFrom(seed){let s=(Number(seed)>>>0)||1;return()=>{s=(1664525*s+1013904223)>>>0;return s/4294967296;};}
+function cellHazard(age,damage,stress,lifespan,postmortem=0){const ratio=age/lifespan;return .0008+.018*Math.exp(clamp((ratio-.64)*3,-5,2))+damage*.018+stress*.008+postmortem;}
+function organismHazard(age,condition,energy,stress,lifespan){return .00025+.022*Math.exp(clamp((age/lifespan-.70)*3,-5,2))+condition*.012+stress*.006+Math.max(0,.35-energy)*.035;}
+function damageIncrement(stress,repair,noise=0){return stress*.0018+noise*.0007-repair*.0022;}
 function simulate(options={}){
  const p={seed:(Math.abs(Math.trunc(Number(options.seed)||20261215))>>>0),days:Math.round(clamp(Number(options.days)||540,30,2000)),initialPopulation:Math.round(clamp(Number(options.initialPopulation)||36,4,120)),cellLifespan:clamp(Number(options.cellLifespan)||100,20,500),organismLifespan:clamp(Number(options.organismLifespan)||360,60,1800),stress:clamp(Number(options.stress??.3),0,1),repair:clamp(Number(options.repair??.55),0,1),fertility:clamp(Number(options.fertility??.55),0,1),nutrient:clamp(Number(options.nutrient??.72),.05,1),maxPopulation:160,maxCells:64};
  const rng=randomFrom(p.seed);let id=0,resource=p.nutrient;
@@ -20,18 +23,18 @@ function simulate(options={}){
  for(let day=1;day<=p.days;day++){let born=0,died=0,lysed=0,decayed=0;
   for(const o of population){
    if(o.alive){o.age++;o.energy=clamp(o.energy+resource*.0032-(.0021+p.stress*.0028),0,1);o.condition=clamp(o.condition+p.stress*.0014+rng()*.0005-p.repair*.0017,0,1);
-    const hazard=clamp(.00025+.022*Math.exp(clamp((o.age/p.organismLifespan-.70)*3,-5,2))+o.condition*.012+p.stress*.006+Math.max(0,.35-o.energy)*.035,0,.65);
-    if(o.condition<.045||rng()<hazard){o.alive=false;o.corpseAge=0;died++;deathsTotal++;}
+    const hazard=organismHazard(o.age,o.condition,o.energy,p.stress,p.organismLifespan);
+    if(o.condition<.045||rng()<1-Math.exp(-hazard)){o.alive=false;o.corpseAge=0;died++;deathsTotal++;}
     else if(o.age>p.organismLifespan*.2&&o.condition>.28&&population.length<p.maxPopulation&&rng()<.006*p.fertility*resource){population.push(make(0));born++;birthsTotal++;}
    }else{o.corpseAge++;if(o.corpseAge===65)decayed++;}
    for(const c of o.cells){
     if(c.state==="apoptotic"||c.state==="necrotic"){if(++c.post>=2)c.state="decomposing";continue;}
     if(c.state==="decomposing"){if(++c.post>=20){c.state="lysed";lysed++;lysis++;}continue;}
     if(c.state==="lysed")continue;
-    c.age++;c.damage=clamp(c.damage+(o.alive?p.stress*.0018:.025)+rng()*.0007-(o.alive?p.repair*.0022:0),0,1);
+    c.age++;c.damage=clamp(c.damage+(o.alive?damageIncrement(p.stress,p.repair,rng()):.025+rng()*.0007),0,1);
     if(c.age>p.cellLifespan*.62||c.damage>.48)c.state="senescent";
-    const hazard=clamp(.0008+.018*Math.exp(clamp((c.age/p.cellLifespan-.64)*3,-5,2))+c.damage*.018+p.stress*.008+(o.alive?0:.14),0,.9);
-    if(rng()<hazard){c.state=c.damage>.7?"necrotic":"apoptotic";c.post=0;if(c.state==="necrotic")necrosis++;else apoptosis++;}
+    const hazard=cellHazard(c.age,c.damage,p.stress,p.cellLifespan,o.alive?0:.14);
+    if(rng()<1-Math.exp(-hazard)){c.state=c.damage>.7?"necrotic":"apoptotic";c.post=0;if(c.state==="necrotic")necrosis++;else apoptosis++;}
     else if(o.alive&&o.cells.length<p.maxCells&&c.state==="viable"&&rng()<.0025*resource)o.cells.push({age:0,damage:0,state:"viable",post:0});
    }
   }
@@ -39,7 +42,7 @@ function simulate(options={}){
  }
  const last=h.day.length-1;return Object.freeze({parameters:Object.freeze(p),history:h,summary:Object.freeze({initialPopulation:p.initialPopulation,finalLiving:h.living[last],finalCorpses:h.corpses[last],births:birthsTotal,deaths:deathsTotal,apoptosis,necrosis,lysedCells:lysis,decomposedOrganisms:decomposed,finalResource:resource})});
 }
-const api=Object.freeze({simulate,randomFrom});if(typeof window!=="undefined")window.CXLifeHistoryModel=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
+const api=Object.freeze({simulate,randomFrom,cellHazard,organismHazard,damageIncrement});if(typeof window!=="undefined")window.CXLifeHistoryModel=api;if(typeof module!=="undefined"&&module.exports)module.exports=api;
 const root=typeof document!=="undefined"?document.getElementById("cx-life-history-lab"):null;if(!root||root.dataset.initialised)return;root.dataset.initialised="true";
 const $=id=>root.querySelector("#"+id),ids=["cx-life-cells","cx-life-organism","cx-life-population"],els=Object.fromEntries(ids.map(id=>[id,$(id)]));if(ids.some(id=>!els[id]?.getContext))return;
 const ctx=Object.fromEntries(ids.map(id=>[id,els[id].getContext("2d")])),C={bg:"#102632",grid:"#294652",text:"#dce8e3",muted:"#8ea6a4",live:"#8fc8b0",sen:"#d7bd79",apop:"#c58e9e",nec:"#cf795f",decay:"#9d8b78",lysed:"#526b70"};

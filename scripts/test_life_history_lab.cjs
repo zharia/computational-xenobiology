@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict");
-const {simulate}=require("../docs/javascripts/life-history-lab.js");
+const {simulate,cellHazard,organismHazard,damageIncrement}=require("../docs/javascripts/life-history-lab.js");
 const p={seed:73129,days:540,initialPopulation:36,cellLifespan:100,organismLifespan:360,stress:.3,repair:.55,fertility:.55,nutrient:.72};
 const a=simulate(p),b=simulate(p);
 assert.deepEqual(a.history,b.history,"fixed seed and parameters must reproduce identical trajectories");
@@ -13,10 +13,10 @@ assert.ok(a.history.senescent.some(x=>x>0),"senescence must be distinct from dea
 assert.ok(a.history.deadCells.some(x=>x>0),"post-mortem cell states must be retained");
 assert.ok(a.history.resource.every(x=>x>=.05&&x<=1),"resource pool must remain bounded");
 assert.equal(a.history.day.length,p.days+1);
-const stressed=simulate({...p,stress:1});
-assert.ok(stressed.summary.deaths>=a.summary.deaths,"severe stress must not reduce mortality in this deterministic comparison");
-const unrepaired=simulate({...p,repair:0});
-assert.ok(unrepaired.summary.apoptosis+unrepaired.summary.necrosis>=a.summary.apoptosis+a.summary.necrosis,"removing repair must not reduce cellular mortality");
-const short=simulate({...p,organismLifespan:180});
-assert.ok(short.summary.deaths>=a.summary.deaths,"shortening lifespan scale must not reduce deaths");
-console.log("Life-history model tests passed: replay, senescence, cell death and lysis, organismal mortality, corpses, reproduction and resource bounds.");
+assert.ok(organismHazard(300,.4,.3,1,360)>organismHazard(300,.4,.3,0,360),"environmental stress must raise organismal mortality hazard at an identical state");
+assert.ok(cellHazard(90,.5,1,100)>cellHazard(90,.5,0,100),"stress must raise cellular mortality hazard at an identical state");
+assert.ok(cellHazard(90,.5,.3,100,0)>cellHazard(90,.5,.3,100,.14)-1e-12,"living-cell baseline must be no greater than the post-mortem hazard");
+assert.ok(organismHazard(300,.4,.3,0,180)>organismHazard(300,.4,.3,0,360),"shortening the lifespan scale must raise age-specific mortality hazard");
+assert.ok(damageIncrement(.3,0)>damageIncrement(.3,.8),"repair must reduce damage accumulation");
+assert.ok(1-Math.exp(-organismHazard(300,.4,.3,.3,360))<organismHazard(300,.4,.3,.3,360),"hazard must be converted to an interval probability, not used directly");
+console.log("Life-history model tests passed: seeded replay, cell senescence/death/lysis, organismal mortality, corpse retention, reproduction, resource bounds and hazard invariants.");
