@@ -9,6 +9,7 @@ It is deliberately broader than a conventional astrobiology reading list. CX is 
 ## Browse the collection
 
 - [Foundational literature: annotated guide](foundational-literature.md) — authors, works, intellectual contributions, CX relevance and evidential cautions.
+- [Interactive science and model-based learning](interactive-science-and-model-based-learning.md) — design principles from PEEBEDU and primary literature on model-based instruction, interactivity, accessibility and critical model evaluation.
 - [Simulated locomotion across modalities](simulated-locomotion.md) — mechanics, body plans, propulsion, control, energetics, computational methods and validation across terrestrial, aquatic, aerial, granular, interfacial, microbial and collective movement.
 - [CX Locomotion Laboratory](../laboratory/index.md) — comparative computational experiments across substrate, viscous-fluid and granular locomotion, with a shared scientific description.
 - [Locomotion experiment contract](../laboratory/experimental-contract.md) — the minimum model, numerical, validation and provenance record required for each laboratory experiment.
