@@ -7,7 +7,8 @@ const vm = require("node:vm");
 const ids = [
   "cx-vocal-scene", "cx-vocal-source-spec", "cx-vocal-received-spec",
   "cx-vocal-frequency", "cx-vocal-frequency-value", "cx-vocal-distance",
-  "cx-vocal-distance-value", "cx-vocal-play-source", "cx-vocal-play-received",
+  "cx-vocal-distance-value", "cx-vocal-reflectivity", "cx-vocal-reflectivity-value",
+  "cx-vocal-absorption", "cx-vocal-absorption-value", "cx-vocal-play-source", "cx-vocal-play-received",
   "cx-vocal-regenerate", "cx-vocal-status", "cx-vocal-scene-name",
   "cx-vocal-scene-condition", "cx-vocal-world-title", "cx-vocal-world-copy",
   "cx-vocal-received-label", "cx-vocal-level", "cx-vocal-duration",
@@ -68,6 +69,12 @@ assert.ok(root._cxReceived instanceof Float32Array || Object.prototype.toString.
 assert.match(elements["cx-vocal-arrival"].textContent, /^102 ms$/);
 assert.match(elements["cx-vocal-received-time"].textContent, /^0–3\.39 s$/);
 const cavern = root._cxReceived.slice();
+assert.equal(elements["cx-vocal-tail"].textContent, "890 ms");
+elements["cx-vocal-reflectivity"].dispatch("input", { target: { value: "0" } });
+assert.equal(elements["cx-vocal-tail"].textContent, "Minimal", "zero reflectivity removes reflected paths");
+assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.50 s$/);
+elements["cx-vocal-reflectivity"].dispatch("input", { target: { value: "100" } });
+assert.equal(elements["cx-vocal-tail"].textContent, "890 ms");
 
 worlds.find(button => button.dataset.cxWorld === "forest").dispatch("click");
 assert.equal(elements["cx-vocal-world-title"].textContent, "A world that softens the call.");
@@ -78,6 +85,10 @@ elements["cx-vocal-distance"].dispatch("input", { target: { value: "100" } });
 assert.equal(elements["cx-vocal-arrival"].textContent, "292 ms");
 assert.match(elements["cx-vocal-received-time"].textContent, /^0–2\.80 s$/);
 const forestHigh = Number(elements["cx-vocal-high"].textContent.replace("%", ""));
+elements["cx-vocal-absorption"].dispatch("input", { target: { value: "200" } });
+const strongerAbsorptionHigh = Number(elements["cx-vocal-high"].textContent.replace("%", ""));
+assert.ok(strongerAbsorptionHigh < forestHigh, "increased medium absorption must reduce received high-frequency energy");
+elements["cx-vocal-absorption"].dispatch("input", { target: { value: "100" } });
 
 worlds.find(button => button.dataset.cxWorld === "plain").dispatch("click");
 assert.equal(elements["cx-vocal-world-title"].textContent, "A call without a chamber.");
