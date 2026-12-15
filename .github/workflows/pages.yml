@@ -50,6 +50,7 @@ jobs:
         run: |
           node --check docs/javascripts/cx-morphology.js
           node --check docs/javascripts/locomotion-lab.js
+          node --check docs/javascripts/vocalisation-lab.js
       - name: Test morphology solver
         run: node scripts/test_morphology.cjs
       - name: Validate repository-native work records
