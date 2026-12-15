@@ -132,60 +132,6 @@
     function clear(){vortices=[];}
     return Object.freeze({deposit,step,sample,snapshot,clear});
   }
-  // Bounded coarse-grid momentum wake for the air and water sketches.
-  // This is an interaction field for visual exploration, not a turbulence solver.
-  function createWakeField(options={}) {
-    const width=options.width??720,height=options.height??280,columns=options.columns??37,rows=options.rows??15;
-    const diffusion=options.diffusion??.22,decay=options.decay??.72,maxSpeed=options.maxSpeed??34;
-    if(![width,height,diffusion,decay,maxSpeed].every(Number.isFinite)||width<=0||height<=0||
-      !Number.isInteger(columns)||columns<2||!Number.isInteger(rows)||rows<2||diffusion<0||decay<0||maxSpeed<=0)
-      throw new TypeError("Invalid wake-field configuration.");
-    const count=columns*rows,dx=width/(columns-1),dy=height/(rows-1);
-    let u=new Float32Array(count),v=new Float32Array(count);
-    const index=(x,y)=>y*columns+x;
-    function sampleArrays(a,b,x,y){
-      const gx=Math.max(0,Math.min(columns-1,x/dx)),gy=Math.max(0,Math.min(rows-1,y/dy));
-      const x0=Math.floor(gx),y0=Math.floor(gy),x1=Math.min(columns-1,x0+1),y1=Math.min(rows-1,y0+1);
-      const tx=gx-x0,ty=gy-y0;
-      const blend=arr=>arr[index(x0,y0)]*(1-tx)*(1-ty)+arr[index(x1,y0)]*tx*(1-ty)+arr[index(x0,y1)]*(1-tx)*ty+arr[index(x1,y1)]*tx*ty;
-      return {x:blend(a),y:blend(b)};
-    }
-    function sample(x,y){
-      if(!Number.isFinite(x)||!Number.isFinite(y))throw new TypeError("Wake sample coordinates must be finite.");
-      return Object.freeze(sampleArrays(u,v,x,y));
-    }
-    function deposit(x,y,vx,vy,radius=28){
-      if(![x,y,vx,vy,radius].every(Number.isFinite)||radius<=0)throw new TypeError("Invalid wake impulse.");
-      const reach=radius*2.5,minX=Math.max(0,Math.floor((x-reach)/dx)),maxX=Math.min(columns-1,Math.ceil((x+reach)/dx));
-      const minY=Math.max(0,Math.floor((y-reach)/dy)),maxY=Math.min(rows-1,Math.ceil((y+reach)/dy));
-      for(let gy=minY;gy<=maxY;gy++)for(let gx=minX;gx<=maxX;gx++){
-        const px=gx*dx-x,py=gy*dy-y,weight=Math.exp(-(px*px+py*py)/(2*radius*radius)),i=index(gx,gy);
-        u[i]+=vx*weight;v[i]+=vy*weight;
-        const speed=Math.hypot(u[i],v[i]);if(speed>maxSpeed){u[i]*=maxSpeed/speed;v[i]*=maxSpeed/speed;}
-      }
-    }
-    function step(dt,ambientFlow){
-      if(!Number.isFinite(dt)||dt<0)throw new TypeError("Wake timestep must be finite and non-negative.");
-      if(dt===0)return;
-      const h=Math.min(dt,.04),advU=new Float32Array(count),advV=new Float32Array(count);
-      for(let gy=0;gy<rows;gy++)for(let gx=0;gx<columns;gx++){
-        const x=gx*dx,y=gy*dy,flow=typeof ambientFlow==="function"?ambientFlow(x,y):{x:0,y:0};
-        if(!flow||!Number.isFinite(flow.x)||!Number.isFinite(flow.y))throw new TypeError("Ambient wake flow must return finite velocity components.");
-        const back=sampleArrays(u,v,x-flow.x*h,y-flow.y*h),i=index(gx,gy);
-        advU[i]=back.x;advV[i]=back.y;
-      }
-      const alpha=Math.min(.22,diffusion*h*3),fade=Math.exp(-decay*h),nextU=new Float32Array(count),nextV=new Float32Array(count);
-      for(let gy=0;gy<rows;gy++)for(let gx=0;gx<columns;gx++){
-        const i=index(gx,gy),l=index(Math.max(0,gx-1),gy),r=index(Math.min(columns-1,gx+1),gy);
-        const up=index(gx,Math.max(0,gy-1)),down=index(gx,Math.min(rows-1,gy+1));
-        const lap=arr=>(arr[l]+arr[r]+arr[up]+arr[down])*.25-arr[i];
-        nextU[i]=(advU[i]+alpha*lap(advU))*fade;nextV[i]=(advV[i]+alpha*lap(advV))*fade;
-      }
-      u=nextU;v=nextV;
-    }
-    function clear(){u.fill(0);v.fill(0);}
-    return Object.freeze({deposit,sample,step,clear});
-  }
   // Local grain response driven by the burrower's travelling body wave.
   // Returns displacement components in the supplied tangent/normal frame.
   function granularGrainResponse({distance,side,tangentX,tangentY,along,amplitude,time}){
