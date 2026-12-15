@@ -51,7 +51,7 @@
         <div class="cx-vocal-distance-control">
           <label for="cx-vocal-distance">Source–receiver distance <output id="cx-vocal-distance-value">35 m</output></label>
           <input id="cx-vocal-distance" type="range" min="5" max="100" step="5" value="35">
-          <small>Distance changes propagation loss and arrival delay.</small>
+          <small>Distance changes free-field loss and the direct arrival delay, using an air sound speed of 343 m/s.</small>
         </div>
         <div class="cx-vocal-actions"><button type="button" class="cx-vocal-button primary" id="cx-vocal-play-source">▶ Hear the emitted call</button><button type="button" class="cx-vocal-button" id="cx-vocal-play-received">▶ Hear the received call</button><button type="button" class="cx-vocal-button quiet" id="cx-vocal-regenerate">Regenerate source ↻</button></div>
         <p class="cx-vocal-status" id="cx-vocal-status" role="status" aria-live="polite">The source is ready. Choose a world and listen.</p>
@@ -69,6 +69,7 @@
         <div><span>Signal duration</span><strong id="cx-vocal-duration">—</strong><small>Including modelled reflections</small></div>
         <div><span>High-frequency energy</span><strong id="cx-vocal-high">—</strong><small>High-pass energy ratio vs source</small></div>
         <div><span>Modelled echo tail</span><strong id="cx-vocal-tail">—</strong><small>Approximate delay span</small></div>
+        <div><span>Travel time</span><strong id="cx-vocal-arrival">—</strong><small>Assumed sound speed: 343 m/s</small></div>
       </div>
       <p class="cx-vocal-interpretation" id="cx-vocal-interpretation">Select an environment to inspect its effect on the call.</p>
     </div>
@@ -89,7 +90,7 @@
       <p>The emitted call is a deterministic, procedurally generated harmonic signal with a shaped amplitude envelope. It is generated once and retained as the source recording for the experiment.</p>
       <p>Each environment applies a different sample-level transformation: distance-dependent gain, frequency-dependent filtering and delayed reflections. The received waveform and spectrogram are computed from that transformed signal—not painted onto the display.</p>
       <div class="cx-vocal-equation"><span>RECEIVED SIGNAL</span><strong>y(t) = x(t) * h(t)</strong><small>A useful linear, time-invariant model: source convolved with an environmental impulse response.</small></div>
-      <p class="cx-vocal-caveat"><strong>Scientific boundary.</strong> This is an interactive approximation, not a full solution of the acoustic wave equation. The forest's absorption and the cavern's echoes are deliberately simplified. The visual wavefronts are schematic; the audio transformations and displayed spectrograms are computed from the generated samples.</p>
+      <p class="cx-vocal-caveat"><strong>Scientific boundary.</strong> This is an interactive approximation, not a full solution of the acoustic wave equation. The forest's absorption and the cavern's echoes are deliberately simplified. Travel time assumes air at approximately 20 °C (343 m/s), and distance loss uses a simplified amplitude law. The visual wavefronts are schematic; the audio transformations and displayed spectrograms are computed from the generated samples.</p>
     </div>
   </section>
   <footer class="cx-vocal-footer"><span>COMPUTATIONAL XENOBIOLOGY · CX-ENV / CX-LIF / CX-EXP / CX-MOD</span><a href="../../library/vocalisation-simulation/">Explore the research behind the laboratory ↗</a></footer>
