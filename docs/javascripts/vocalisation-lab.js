@@ -32,25 +32,33 @@
     return data;
   }
   function processEnvironment(input, env, metres) {
+    // The current medium is air at approximately 20 °C (343 m/s). Distance
+    // therefore changes both free-field amplitude and the direct arrival time.
+    const directDelay=Math.round((metres/343)*sampleRate);
     const distanceGain=1/(1+metres/19);
     const taps=env==="cavern"?[[.115,.48],[.238,.31],[.405,.19],[.63,.105],[.89,.055]]:env==="forest"?[[.027,.10],[.061,.065],[.104,.035]]:[];
     const delays=taps.map(([seconds,gain])=>[Math.floor(seconds*sampleRate),gain]);
     const tail=delays.length?Math.max(...delays.map(t=>t[0])):0;
-    const out=new Float32Array(input.length+tail);
+    const out=new Float32Array(input.length+directDelay+tail);
     const cutoff=env === "forest" ? 1450 : env === "cavern" ? 5100 : 11000;
     const alpha=1-Math.exp(-2*Math.PI*cutoff/sampleRate);
-    let low=0, sourceLow=0, receivedLow=0, inputHighEnergy=0, outputHighEnergy=0, inputEnergy=0, outputEnergy=0;
     const highPassAlpha=1-Math.exp(-2*Math.PI*1500/sampleRate);
+    let sourceLow=0,inputHighEnergy=0,inputEnergy=0;
+    for(let i=0;i<input.length;i++){
+      inputEnergy+=input[i]*input[i];
+      sourceLow+=highPassAlpha*(input[i]-sourceLow);
+      const sourceHigh=input[i]-sourceLow;
+      inputHighEnergy+=sourceHigh*sourceHigh;
+    }
+    let low=0,receivedLow=0,outputHighEnergy=0,outputEnergy=0;
     for(let i=0;i<out.length;i++){
-      let v=i<input.length?input[i]:0;
-      for(const [d,gain] of delays)if(i>=d&&i-d<input.length)v+=input[i-d]*gain;
-      low+=alpha*(v-low);
-      if(i<input.length){
-        inputEnergy+=input[i]*input[i];
-        sourceLow+=highPassAlpha*(input[i]-sourceLow);
-        const sourceHigh=input[i]-sourceLow;
-        inputHighEnergy+=sourceHigh*sourceHigh;
+      const sourceIndex=i-directDelay;
+      let v=sourceIndex>=0&&sourceIndex<input.length?input[sourceIndex]:0;
+      for(const [d,gain] of delays){
+        const reflectedIndex=sourceIndex-d;
+        if(reflectedIndex>=0&&reflectedIndex<input.length)v+=input[reflectedIndex]*gain;
       }
+      low+=alpha*(v-low);
       let shaped=env === "forest" ? low : env === "cavern" ? .76*v + .24*low : v;
       shaped*=distanceGain*(env === "forest" ? .82 : env === "cavern" ? .92 : 1);
       out[i]=shaped;
@@ -59,12 +67,11 @@
       const receivedHigh=shaped-receivedLow;
       outputHighEnergy+=receivedHigh*receivedHigh;
     }
-    // Energy ratio includes the complete reflected tail; unlike an RMS comparison,
-    // it does not make a longer impulse response appear quieter merely because it
-    // occupies more samples.
+    // Integrated energy includes the complete reflected tail. Travel-time silence
+    // is retained in the buffer but contributes no energy.
     const level=10*Math.log10(Math.max(1e-12,outputEnergy/inputEnergy));
     const highRatio=100*Math.sqrt(outputHighEnergy/Math.max(1e-12,inputHighEnergy));
-    return {data:out,level,duration:out.length/sampleRate,high:highRatio,tail:tail/sampleRate};
+    return {data:out,level,duration:out.length/sampleRate,high:highRatio,tail:tail/sampleRate,arrival:directDelay/sampleRate};
   }
   function spectrogram(data,ctx,canvas) {
     const w=canvas.width,h=canvas.height;ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
