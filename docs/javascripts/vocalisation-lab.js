@@ -37,7 +37,7 @@
     const delays=taps.map(([seconds,gain])=>[Math.floor(seconds*sampleRate),gain]);
     const tail=delays.length?Math.max(...delays.map(t=>t[0])):0;
     const out=new Float32Array(input.length+tail);
-    const cutoff=env==="forest"?1450:env==="cavern"?5100:11000;
+    const cutoff=env === "forest" ? 1450 : env === "cavern" ? 5100 : 11000;
     const alpha=1-Math.exp(-2*Math.PI*cutoff/sampleRate);
     let low=0, inputHigh=0, outputHigh=0, inputEnergy=0, outputEnergy=0;
     for(let i=0;i<out.length;i++){
@@ -45,9 +45,9 @@
       for(const [d,gain] of delays)if(i>=d&&i-d<input.length)v+=input[i-d]*gain;
       low+=alpha*(v-low);
       const high=v-low;
-      if(i<input.length){inputEnergy+=input[i]*input[i];const originalLow=0;inputHigh+=input[i]*input[i];}
-      let shaped=env==="forest"?low:env==="cavern"?.76*v+.24*low:v;
-      shaped*=distanceGain*(env==="forest"?.82:env==="cavern"?.92:1);
+      if(i<input.length) inputEnergy+=input[i]*input[i];
+      let shaped=env === "forest" ? low : env === "cavern" ? .76*v + .24*low : v;
+      shaped*=distanceGain*(env === "forest" ? .82 : env === "cavern" ? .92 : 1);
       out[i]=shaped;
       outputEnergy+=shaped*shaped;
       outputHigh+=high*high;
@@ -59,7 +59,7 @@
   }
   function spectrogram(data,ctx,canvas) {
     const w=canvas.width,h=canvas.height;ctx.fillStyle="#10232d";ctx.fillRect(0,0,w,h);
-    const frames=150, bins=88, windowSize=512;
+    const frames=96, bins=64, windowSize=256;
     const palette=(v)=>{const q=clamp(v,0,1);return q<.5?[Math.round(15+q*70),Math.round(35+q*125),Math.round(47+q*145)]:[Math.round(50+(q-.5)*390),Math.round(160-(q-.5)*125),Math.round(192-(q-.5)*280)];};
     for(let x=0;x<frames;x++){
       const centre=Math.floor(x/(frames-1)*(data.length-1));
