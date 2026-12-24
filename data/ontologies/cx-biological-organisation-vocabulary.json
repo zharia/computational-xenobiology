@@ -1,35 +1,423 @@
 {
- "ontology_id":"cx:biological-organisation","version":"1.0.0","status":"provisional-interchange-vocabulary",
- "description":"Stable concept identifiers and minimal relation signatures for CX computational biological organisation instances.",
- "concepts":[
-  {"id":"cx:identity","label":"Identity","definition":"Declared criterion for treating configurations at different times or events as the same system."},
-  {"id":"cx:persistence","label":"Persistence","definition":"Continuation of declared identity or organisational equivalence over an interval."},
-  {"id":"cx:boundary","label":"Boundary","definition":"Rule or structure distinguishing membership, access, exchange or coupling."},
-  {"id":"cx:maintenance","label":"Self-maintenance","definition":"Processes causally organised by a system contribute to preserving a declared organisation."},
-  {"id":"cx:viability","label":"Viability","definition":"Capacity or probability of remaining within a declared viable region under specified transitions and disturbances."},
-  {"id":"cx:resource","label":"Resource","definition":"Model-defined quantity, capability or condition affecting admissible processes or persistence."},
-  {"id":"cx:reproduction","label":"Reproduction","definition":"Construction of successor systems satisfying a declared successor criterion."},
-  {"id":"cx:heredity","label":"Heredity","definition":"Transmission of organisation or features through a declared predecessor-successor relation."},
-  {"id":"cx:lineage","label":"Lineage","definition":"Continuity structure connecting predecessor and successor systems."},
-  {"id":"cx:variation","label":"Variation","definition":"Differences in a declared feature across systems or successor events."},
-  {"id":"cx:selection","label":"Selection","definition":"Differential contribution to successors under declared conditions; not necessarily intentional or optimal."},
-  {"id":"cx:evolution","label":"Evolution","definition":"Change in the distribution of heritable variation in a population across successor events."},
-  {"id":"cx:collective","label":"Collective organisation","definition":"Coupled components or systems treated as a higher-order organisation."}
- ],
- "relations":[
-  {"id":"partOf","domain":["Component"],"range":["System"]},
-  {"id":"inEnvironment","domain":["System"],"range":["Environment"]},
-  {"id":"hasState","domain":["System"],"range":["State"]},
-  {"id":"hasResource","domain":["System"],"range":["Resource"]},
-  {"id":"transforms","domain":["Process"],"range":["Resource"]},
-  {"id":"interacts","domain":["System","Component","Collective"],"range":["System","Component","Collective"]},
-  {"id":"boundedBy","domain":["System"],"range":["Boundary"]},
-  {"id":"maintains","domain":["System"],"range":["Process"]},
-  {"id":"produces","domain":["System"],"range":["System"]},
-  {"id":"inherits","domain":["System"],"range":["System"]},
-  {"id":"varies","domain":["System"],"range":["InformationStructure"]},
-  {"id":"selectedBy","domain":["System"],"range":["Constraint"]},
-  {"id":"memberOf","domain":["System"],"range":["Population"]},
-  {"id":"observedBy","domain":["System","Process","Population"],"range":["Observation"]}
- ]
+  "ontology_id": "cx:biological-organisation",
+  "version": "1.1.0",
+  "status": "provisional-interchange-vocabulary",
+  "description": "Stable concept identifiers and minimal relation signatures for CX computational biological organisation and communication instances.",
+  "concepts": [
+    {
+      "id": "cx:identity",
+      "label": "Identity",
+      "definition": "Declared criterion for treating configurations at different times or events as the same system."
+    },
+    {
+      "id": "cx:persistence",
+      "label": "Persistence",
+      "definition": "Continuation of declared identity or organisational equivalence over an interval."
+    },
+    {
+      "id": "cx:boundary",
+      "label": "Boundary",
+      "definition": "Rule or structure distinguishing membership, access, exchange or coupling."
+    },
+    {
+      "id": "cx:maintenance",
+      "label": "Self-maintenance",
+      "definition": "Processes causally organised by a system contribute to preserving a declared organisation."
+    },
+    {
+      "id": "cx:viability",
+      "label": "Viability",
+      "definition": "Capacity or probability of remaining within a declared viable region under specified transitions and disturbances."
+    },
+    {
+      "id": "cx:resource",
+      "label": "Resource",
+      "definition": "Model-defined quantity, capability or condition affecting admissible processes or persistence."
+    },
+    {
+      "id": "cx:reproduction",
+      "label": "Reproduction",
+      "definition": "Construction of successor systems satisfying a declared successor criterion."
+    },
+    {
+      "id": "cx:heredity",
+      "label": "Heredity",
+      "definition": "Transmission of organisation or features through a declared predecessor-successor relation."
+    },
+    {
+      "id": "cx:lineage",
+      "label": "Lineage",
+      "definition": "Continuity structure connecting predecessor and successor systems."
+    },
+    {
+      "id": "cx:variation",
+      "label": "Variation",
+      "definition": "Differences in a declared feature across systems or successor events."
+    },
+    {
+      "id": "cx:selection",
+      "label": "Selection",
+      "definition": "Differential contribution to successors under declared conditions; not necessarily intentional or optimal."
+    },
+    {
+      "id": "cx:evolution",
+      "label": "Evolution",
+      "definition": "Change in the distribution of heritable variation in a population across successor events."
+    },
+    {
+      "id": "cx:collective",
+      "label": "Collective organisation",
+      "definition": "Coupled components or systems treated as a higher-order organisation."
+    },
+    {
+      "id": "cx:communication",
+      "label": "Communication",
+      "definition": "A source-dependent signal or perturbation is transmitted through a channel and functionally affects a receiver under a declared task or context; correlation alone is insufficient."
+    },
+    {
+      "id": "cx:signal",
+      "label": "Signal",
+      "definition": "A source-dependent, potentially distinguishable pattern or perturbation available to propagate through a medium or model-native channel."
+    },
+    {
+      "id": "cx:encoding",
+      "label": "Encoding",
+      "definition": "A mapping from a source state or feature into a signal or structured perturbation."
+    },
+    {
+      "id": "cx:channel",
+      "label": "Channel",
+      "definition": "A specified propagation relation or medium with declared boundary conditions, noise, interference, delay and resource constraints."
+    },
+    {
+      "id": "cx:transduction",
+      "label": "Transduction",
+      "definition": "A mapping that converts received channel variation into receiver-accessible internal states or dynamics."
+    },
+    {
+      "id": "cx:decoding",
+      "label": "Decoding",
+      "definition": "A mapping from transduced patterns to inferred distinctions, states or hypotheses."
+    },
+    {
+      "id": "cx:interpretation",
+      "label": "Functional interpretation",
+      "definition": "Use of decoded distinctions by a receiver for a declared task, regulation, prediction or action; does not imply shared meaning or consciousness."
+    },
+    {
+      "id": "cx:physical-channel-capacity",
+      "label": "Physical channel capacity",
+      "definition": "Information rate supportable by a specified channel model under declared physical or model-native channel constraints."
+    },
+    {
+      "id": "cx:transduction-capacity",
+      "label": "Transduction capacity",
+      "definition": "Rate and fidelity with which a receiver's transduction system detects and converts channel variation into internal states."
+    },
+    {
+      "id": "cx:functional-interpretive-capacity",
+      "label": "Functional interpretive capacity",
+      "definition": "Rate and reliability with which a receiver can identify, integrate and use distinctions for a specified task."
+    },
+    {
+      "id": "cx:adaptive-calibration",
+      "label": "Adaptive calibration",
+      "definition": "Learning or adjustment of mappings between source and receiver representations, potentially partner-specific and time-varying."
+    },
+    {
+      "id": "cx:reciprocal-coupling",
+      "label": "Reciprocal coupling",
+      "definition": "Closed-loop interaction in which each participant's state or process can alter the other's subsequent dynamics."
+    },
+    {
+      "id": "cx:distributed-processing",
+      "label": "Distributed processing",
+      "definition": "A process-level organisation in which coupled systems jointly contribute to a task or computation, without presuming unified agency or consciousness."
+    }
+  ],
+  "relations": [
+    {
+      "id": "partOf",
+      "domain": [
+        "Component"
+      ],
+      "range": [
+        "System"
+      ]
+    },
+    {
+      "id": "inEnvironment",
+      "domain": [
+        "System"
+      ],
+      "range": [
+        "Environment"
+      ]
+    },
+    {
+      "id": "hasState",
+      "domain": [
+        "System"
+      ],
+      "range": [
+        "State"
+      ]
+    },
+    {
+      "id": "hasResource",
+      "domain": [
+        "System"
+      ],
+      "range": [
+        "Resource"
+      ]
+    },
+    {
+      "id": "transforms",
+      "domain": [
+        "Process"
+      ],
+      "range": [
+        "Resource"
+      ]
+    },
+    {
+      "id": "interacts",
+      "domain": [
+        "System",
+        "Component",
+        "Collective"
+      ],
+      "range": [
+        "System",
+        "Component",
+        "Collective"
+      ]
+    },
+    {
+      "id": "boundedBy",
+      "domain": [
+        "System"
+      ],
+      "range": [
+        "Boundary"
+      ]
+    },
+    {
+      "id": "maintains",
+      "domain": [
+        "System"
+      ],
+      "range": [
+        "Process"
+      ]
+    },
+    {
+      "id": "produces",
+      "domain": [
+        "System"
+      ],
+      "range": [
+        "System"
+      ]
+    },
+    {
+      "id": "inherits",
+      "domain": [
+        "System"
+      ],
+      "range": [
+        "System"
+      ]
+    },
+    {
+      "id": "varies",
+      "domain": [
+        "System"
+      ],
+      "range": [
+        "InformationStructure"
+      ]
+    },
+    {
+      "id": "selectedBy",
+      "domain": [
+        "System"
+      ],
+      "range": [
+        "Constraint"
+      ]
+    },
+    {
+      "id": "memberOf",
+      "domain": [
+        "System"
+      ],
+      "range": [
+        "Population"
+      ]
+    },
+    {
+      "id": "observedBy",
+      "domain": [
+        "System",
+        "Process",
+        "Population",
+        "CommunicationProcess"
+      ],
+      "range": [
+        "Observation"
+      ]
+    },
+    {
+      "id": "encodes",
+      "domain": [
+        "System",
+        "Component",
+        "Process"
+      ],
+      "range": [
+        "Signal",
+        "Encoding"
+      ]
+    },
+    {
+      "id": "emits",
+      "domain": [
+        "System",
+        "Component",
+        "Process"
+      ],
+      "range": [
+        "Signal"
+      ]
+    },
+    {
+      "id": "propagatesThrough",
+      "domain": [
+        "Signal"
+      ],
+      "range": [
+        "Channel"
+      ]
+    },
+    {
+      "id": "receivedBy",
+      "domain": [
+        "Signal"
+      ],
+      "range": [
+        "System",
+        "Component",
+        "Process"
+      ]
+    },
+    {
+      "id": "transduces",
+      "domain": [
+        "Transduction"
+      ],
+      "range": [
+        "Signal",
+        "Channel"
+      ]
+    },
+    {
+      "id": "changesStateOf",
+      "domain": [
+        "Transduction",
+        "Signal"
+      ],
+      "range": [
+        "System",
+        "Component"
+      ]
+    },
+    {
+      "id": "decodes",
+      "domain": [
+        "System",
+        "Component",
+        "Process"
+      ],
+      "range": [
+        "Signal",
+        "Representation"
+      ]
+    },
+    {
+      "id": "interprets",
+      "domain": [
+        "System",
+        "Component",
+        "Process"
+      ],
+      "range": [
+        "Representation",
+        "InformationStructure"
+      ]
+    },
+    {
+      "id": "usesFor",
+      "domain": [
+        "System",
+        "Component",
+        "Process"
+      ],
+      "range": [
+        "Task",
+        "Process",
+        "State"
+      ]
+    },
+    {
+      "id": "calibratesWith",
+      "domain": [
+        "System",
+        "Component"
+      ],
+      "range": [
+        "System",
+        "Component"
+      ]
+    },
+    {
+      "id": "feedsBackTo",
+      "domain": [
+        "System",
+        "Component",
+        "Process"
+      ],
+      "range": [
+        "System",
+        "Component",
+        "Process"
+      ]
+    },
+    {
+      "id": "hasCapacityMeasure",
+      "domain": [
+        "Channel",
+        "Transduction",
+        "Decoder",
+        "Interpretation"
+      ],
+      "range": [
+        "CapacityMeasure"
+      ]
+    },
+    {
+      "id": "couplesWith",
+      "domain": [
+        "System",
+        "Component",
+        "Collective"
+      ],
+      "range": [
+        "System",
+        "Component",
+        "Collective"
+      ]
+    }
+  ]
 }
