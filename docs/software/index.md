@@ -17,6 +17,10 @@ CX draws on a wider scientific software ecosystem rather than presuming that one
 
 - [Research software for genetic networks, development, morphology and phenotype](developmental-genetics-and-phenotype.md) — comparative guide to gene-regulatory network modelling and inference, morphogenesis, cell lineage, population genetics, genealogical simulation and phylogenetic reconstruction.
 
+### CX-COM: communication and information coupling
+
+- [Xenomorphic communication and information coupling](../research/xenomorphic-communication-and-information-coupling.md) — the environment-centred research programme connecting physical channels, biological transduction, adaptive decoding, ecological evolution and reciprocal collective processing. The neural-interface guide below is one comparative toolset within this wider programme.
+
 ### Neural communication and biological interfaces
 
 - [Research software for neural communication and biological interfaces](neural-communication-and-interfaces.md) — neural coding, information theory, cross-individual representation alignment, adaptive decoding, brain-to-brain interfaces, neural simulation and electromagnetic tissue modelling.
