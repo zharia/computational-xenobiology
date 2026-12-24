@@ -13,6 +13,11 @@ The methods layer now defines three complementary contracts:
 
 The knowledge model describes scientific records; the computational model specification describes the models those records may reference; the units standard governs the meaning and interoperability of numerical quantities. None mandates a particular database, simulator or programming language.
 
+## Mathematical foundations and transfer
+
+- [Mathematical foundations for Computational Xenobiology](mathematical-foundations.md) — algebraic, logical, probabilistic, dynamical, informational, thermodynamic and evolutionary formalisms, selected according to the research question.
+- [Biological-to-computational transfer](../foundations/biological-to-computational-transfer.md) — the method for separating biological phenomena, organisational principles, mechanisms, constraints and substrates before computational realisation.
+
 ## Control, learning and feedback
 
 - [Adaptive control, learning and feedback](adaptive-control-learning-feedback.md) — closed-loop behaviour, predictive correction, reinforcement learning, biological inspiration and validation requirements.
