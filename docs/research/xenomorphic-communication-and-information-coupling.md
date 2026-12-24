@@ -128,6 +128,28 @@ A proposed interface should therefore be assessed for its developmental cost, ma
 - [Developmental genetics, morphology and phenotype](../software/developmental-genetics-and-phenotype.md) provides comparative tools for modelling how sensory and signalling architectures could develop and evolve.
 - The broader [research programmes](programmes.md) and [scope standard](../foundations/scope.md) determine the programme's relationship to CX's mandate.
 
+## Mathematical formalisation and computational openness
+
+CX-COM is a case study in biological-to-computational transfer. Its purpose is not to reproduce terrestrial neural communication in software, but to abstract plausible principles of signalling, sensing, transduction, adaptive interpretation and reciprocal coupling, then explore alternative computational realisations.
+
+The programme must distinguish:
+- the observed biological phenomenon;
+- the organisational principle being abstracted;
+- the terrestrial mechanism that realises it;
+- constraints necessary for the principle or mechanism;
+- substrate-specific and environmental constraints;
+- the computational ontology and implementation selected for a model.
+
+The channel chain may be represented compositionally as stochastic maps, deterministic operators, field transformations, graph processes or hybrid systems. No one mathematical representation is mandatory. For example, a physical chemical channel may require reaction-diffusion equations, while a computationally native signalling system may use graph rewriting or discrete state transitions. The latter must not be assigned physical chemical constraints unless a physical mapping is intended.
+
+At minimum, a formal CX-COM model should define its state spaces and identity criteria; source and receiver observables; encoding, propagation, transduction and decoding maps; environmental coupling; resource semantics; uncertainty; and the operational task by which functional usefulness is assessed. It should state whether time, space, locality, signal amplitude, energy and noise are physical quantities, model-native abstractions or implementation parameters.
+
+Candidate information measures include mutual information, conditional mutual information, channel capacity, rate-distortion, transfer entropy and partial information decomposition. Each requires explicit variables, distributions, estimators and assumptions. PID is a family of approaches rather than a settled universal decomposition. Transfer entropy measures directed predictive dependence, not causality by itself. Synchronisation is not evidence of communication or shared cognition.
+
+For physically represented channels, use the relevant physical field or transport equations and preserve dimensional consistency. For abstract computational channels, define their own transition semantics and resource accounting. Keep world-internal constraints distinct from algorithmic, hardware and host-physics limits.
+
+The cross-disciplinary mathematical literature is collected in [Mathematical foundations of biological organisation and information](../library/mathematical-foundations-of-biological-organisation.md), and the general transfer procedure is defined in [Biological-to-computational transfer](../foundations/biological-to-computational-transfer.md).
+
 ## Expected outputs
 
 A mature CX-COM study should produce an environment specification; a mechanistic channel and organism model; explicit hypotheses and competing explanations; reproducible virtual experiments; parameter and uncertainty records; validation and ablation results; predicted observables; and a clear statement of what the results do and do not establish.
