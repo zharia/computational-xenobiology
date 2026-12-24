@@ -4,6 +4,12 @@ CX research is organised around the construction and scientific exploration of r
 
 Research programmes are organised by contribution to world construction, environmental dynamics, possible life and ecological systems, computational exploration and scientific infrastructure. The [mandate](../foundations/mandate.md) and [scope standard](../foundations/scope.md) govern whether work belongs centrally to CX.
 
+## Xenomorphic communication and information coupling
+
+CX-COM investigates how organisms could exchange, interpret and reciprocally integrate information under unfamiliar environmental conditions. It connects physical signal propagation, biological transduction, adaptive coding, ecological incentives and the emergence of collective information processing. The programme specification defines its environmental requirements, hypothesis classes, three distinct bandwidth measures, computational sequence and discriminating tests: [Xenomorphic communication and information coupling](xenomorphic-communication-and-information-coupling.md).
+
+The terrestrial comparative foundations are documented in the [critical review of neural communication and direct coupling](../library/neural-communication-and-direct-coupling.md), with candidate computational instruments in the [neural communication software guide](../software/neural-communication-and-interfaces.md).
+
 ## Life history, mortality and persistence
 
 Life history connects cellular turnover, organismal ageing, survival, population persistence and post-mortem ecology. The research strand is documented in the [life, ageing, death and persistence review](../library/life-history-mortality.md), with a comparative [research software guide](../software/life-history-mortality.md) and entries in the [research software atlas](../software/related-research-software.md).
