@@ -11,7 +11,12 @@ VOCAB_PATH = ROOT / "data/ontologies/cx-biological-organisation-vocabulary.json"
 FIXTURES = sorted((ROOT / "data/validation/biological-organisation").glob("*.json"))
 EXPECTED = {"cx:identity", "cx:boundary", "cx:maintenance", "cx:resource",
             "cx:reproduction", "cx:heredity", "cx:variation", "cx:selection",
-            "cx:evolution", "cx:collective"}
+            "cx:evolution", "cx:collective", "cx:communication", "cx:signal",
+            "cx:encoding", "cx:channel", "cx:transduction", "cx:decoding",
+            "cx:interpretation", "cx:physical-channel-capacity",
+            "cx:transduction-capacity", "cx:functional-interpretive-capacity",
+            "cx:adaptive-calibration", "cx:reciprocal-coupling",
+            "cx:distributed-processing"}
 
 
 def load(path):
