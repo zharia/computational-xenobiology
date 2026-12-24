@@ -32,6 +32,12 @@ A xenomorphic environment need not have been observed. It must, however, declare
 
 A computational demonstration establishes behaviour within a model under its assumptions. It does not, by itself, establish that the modelled environment exists or that its contents are physically realisable. Claims must identify their evidential basis and inferential limits.
 
+## Biological concepts and computational possibility
+
+Biological knowledge is a source of empirically grounded concepts, mechanisms and constraints that may be abstracted and realised in computational worlds. CX does not require those worlds to reproduce terrestrial organisms, biochemistry, geometry, timescales or physical organisation. A biological mechanism, its underlying organisational principle and the constraints necessary for each must be distinguished before transfer.
+
+Where a model represents a physical environment, the relevant physical laws remain binding. Where it defines an abstract computational universe, its own axioms, semantics, transition rules and execution constraints must be explicit. Terrestrial observations are comparative evidence, not automatic universal laws. See [Biological-to-computational transfer](biological-to-computational-transfer.md).
+
 ## Relationship to life
 
 Life is a major subject that may be investigated within xenomorphic environments, but it is not the mandatory centre of every CX investigation. Terrestrial biology supplies invaluable constraints and comparative knowledge; it does not define the full space of possible environments or biological architectures.
