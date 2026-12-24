@@ -106,8 +106,8 @@
     },
     {
       "id": "cx:physical-channel-capacity",
-      "label": "Physical channel capacity",
-      "definition": "Information rate supportable by a specified channel model under declared physical or model-native channel constraints."
+      "label": "Channel capacity",
+      "definition": "Information rate supportable by a specified physical or model-native channel under declared constraints; physical units apply only where a physical channel is modelled."
     },
     {
       "id": "cx:transduction-capacity",
@@ -350,7 +350,8 @@
       "domain": [
         "System",
         "Component",
-        "Process"
+        "Process",
+        "Interpretation"
       ],
       "range": [
         "Representation",
@@ -362,7 +363,8 @@
       "domain": [
         "System",
         "Component",
-        "Process"
+        "Process",
+        "Interpretation"
       ],
       "range": [
         "Task",
@@ -400,6 +402,7 @@
         "Channel",
         "Transduction",
         "Decoder",
+        "Interpretation",
         "Interpretation"
       ],
       "range": [
