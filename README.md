@@ -19,6 +19,8 @@ This repository is the field's central, version-controlled knowledge base and de
 - [Grand challenges](docs/research/grand-challenges.md)
 - [Research programmes](docs/research/programmes.md)
 - [Research roadmap](docs/roadmap/index.md)
+- [Biological-to-computational transfer](docs/foundations/biological-to-computational-transfer.md)
+- [Mathematical foundations for CX](docs/methods/mathematical-foundations.md)
 - [Project operating model](project/README.md)
 - [Contributing](CONTRIBUTING.md)
 - [Glossary](docs/reference/glossary.md)
