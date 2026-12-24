@@ -94,7 +94,8 @@ nav:
           - Life history and mortality: theory/life-history-and-mortality.md
   - Research:
       - research/index.md
-      - Research programmes: research/programmes.md\n      - Xenomorphic communication and information coupling: research/xenomorphic-communication-and-information-coupling.md
+      - Research programmes: research/programmes.md
+      - Xenomorphic communication and information coupling: research/xenomorphic-communication-and-information-coupling.md
       - Computational demonstrations: research/demonstrations.md
       - CX Locomotion Laboratory: labs/locomotion/index.md
       - CX Vocalisation Laboratory: labs/vocalisation/index.md
