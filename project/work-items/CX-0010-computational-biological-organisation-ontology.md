@@ -48,6 +48,7 @@ This work is a domain module of the wider computational ontology (CX-0005). It d
 - [x] Boundary-case suite identifies contrasting and disputed systems.
 - [x] Machine-readable interchange representation is selected through comparative requirements analysis.
 - [x] Structural and semantic validation fixtures cover graph-rewrite and cellular-automaton substrates.
+- [x] Minimal executable models instantiate and test the shared organisational invariants in both substrates.
 - [ ] External review resolves or records major semantic objections.
 
 ## Dependencies and risks
@@ -67,5 +68,6 @@ Depends on the shared knowledge semantics (CX-0006), environment ontology (CX-00
 - Drafted a domain ontology module with typed concepts, operational distinctions, mathematical scaffolds, non-equivalences and a boundary-case test suite.
 - Compared JSON Schema/JSON, YAML, RDF/OWL, JSON-LD, property graphs and executable transition systems; selected JSON Schema + JSON instances as the initial interchange/validation layer, retaining stable concept identifiers for future linked-data mappings.
 - Added a versioned vocabulary, Draft 2020-12 instance schema, graph-rewrite and cellular-automaton fixtures, and a semantic validator for relation signatures, referential integrity, concept coverage and representational-layer separation.
+- Added executable graph-rewrite and cellular-automaton test worlds. Both run perturbation recovery, resource consumption, guarded successor production, inheritance, mutation, differential propagation and collective coupling checks.
 - Cross-substrate fixtures express the same ten organisational concepts without equating their native resources or mechanics. This validates interchange portability, not dynamic equivalence or life.
 - External semantic review and executable model integration remain open.

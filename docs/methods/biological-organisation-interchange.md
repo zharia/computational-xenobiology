@@ -43,12 +43,13 @@ Two fixtures represent analogous organisational roles through materially differe
 
 Both records map the same ten concepts: identity, boundary, maintenance, resource, reproduction, heredity, variation, selection, evolution and collective organisation. Their implementation primitives differ. Graph tokens are not equated with lattice fields, and neither is asserted to be matter or energy.
 
-The validator checks schema validity, unique entity identifiers, relation endpoint integrity, relation domain/range compatibility, common concept coverage, distinct representational layers and at least two substrate classes.
+The validator checks schema validity, unique entity identifiers, relation endpoint integrity, relation domain/range compatibility, common concept coverage, distinct representational layers and at least two substrate classes. A separate executable harness then runs corresponding repair, resource consumption, successor construction, inheritance, mutation, differential propagation and collective-coupling operations in both substrates.
 
 Run locally:
 
     python -m pip install -r requirements-docs.txt
     python scripts/validate_biological_ontology.py
+    python scripts/test_ontology_substrates.py
 
 A successful result establishes **interchange and vocabulary portability for these fixtures only**. It does not prove dynamic equivalence, physical commensurability of resources, or life. Dynamic equivalence requires a separately stated behavioural or organisational equivalence relation and executable experiments.
 
@@ -56,5 +57,5 @@ A successful result establishes **interchange and vocabulary portability for the
 
 - Relation signatures are minimal; temporal, n-ary and probabilistic relations need richer representation when real cases require them.
 - The schema validates declared structure, not the truth of scientific claims.
-- Fixtures are formal test records, not full-running simulations. The next gate is to connect each record to an executable model and test maintenance, perturbation recovery, successor production and inherited variation under controlled runs.
+- The executable harness is a minimal operational test, not a full research simulator. It tests whether the abstract organisational claims can be instantiated with graph-rewrite and local lattice-update mechanics. The next gate is to connect the interchange records to richer model implementations and controlled experiments.
 - External review remains necessary, especially for identity through fission/fusion, distributed heredity, selection without reproduction and the boundary between self-maintenance and external maintenance.

@@ -59,6 +59,8 @@ jobs:
         run: python scripts/validate_project.py
       - name: Validate biological-organisation ontology and portability fixtures
         run: python scripts/validate_biological_ontology.py
+      - name: Execute cross-substrate biological-organisation tests
+        run: python scripts/test_ontology_substrates.py
       - name: Validate scientific schemas and templates
         run: python scripts/validate_schemas.py
       - name: Generate project board
