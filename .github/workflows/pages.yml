@@ -57,6 +57,8 @@ jobs:
         run: node scripts/test_vocalisation_lab.cjs
       - name: Validate repository-native work records
         run: python scripts/validate_project.py
+      - name: Validate biological-organisation ontology and portability fixtures
+        run: python scripts/validate_biological_ontology.py
       - name: Validate scientific schemas and templates
         run: python scripts/validate_schemas.py
       - name: Generate project board
