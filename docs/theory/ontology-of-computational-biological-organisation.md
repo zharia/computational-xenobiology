@@ -132,15 +132,17 @@ Self-maintenance does not imply complete autonomy, independence from an environm
 
 ### 5.2 Viability
 
-Let (S) be the state space and (V subseteq S) a declared viable region. A viability claim asks whether the system can remain within (V), or return to it, under specified inputs, disturbances and transition rules.
+Let \(S\) be the state space and \(V \subseteq S\) a declared viable region. A viability claim asks whether the system can remain within \(V\), or return to it, under specified inputs, disturbances and transition rules.
 
-For a deterministic transition (F), a simple invariance condition is:
-[
-s in V implies F(s,u) in V
-]
-for all admissible controls or inputs (u) in the stated domain.
+For a deterministic transition \(F\), a simple invariance condition is:
 
-For stochastic transitions, one may instead specify a probability of remaining in (V) over a horizon, or a bound on exit risk. The choice is part of the model; there is no universal viability threshold.
+\[
+s \in V \implies F(s,u) \in V
+\]
+
+for all admissible controls or inputs \(u\) in the stated domain.
+
+For stochastic transitions, one may instead specify a probability of remaining in \(V\) over a horizon, or a bound on exit risk. The choice is part of the model; there is no universal viability threshold.
 
 ### 5.3 Resources and metabolism
 
@@ -154,9 +156,11 @@ A resource is defined by its effect on admissible processes or states, not by it
 - model-native tokens or state transitions.
 
 A model must declare whether a resource is conserved, transformed, depleted, replenished, copied, created by a rule, or simply tracked as a capacity. A balance equation such as
-[
-Delta r = 	ext{inflow} - 	ext{outflow} + 	ext{transformation}
-]
+
+\[
+\Delta r = \text{inflow} - \text{outflow} + \text{transformation}
+\]
+
 is appropriate only when the resource semantics support such accounting.
 
 **Metabolism**, in this ontology, is a proposed organisational category for a coupled set of transformations that acquire, convert, allocate or regenerate resources in ways that support system organisation. It is not defined as chemistry by default. If a model claims physical metabolism, it must supply the relevant physical and chemical mechanisms and constraints.
@@ -183,11 +187,13 @@ A copy operation is not automatically biological reproduction. It becomes a cand
 
 Heredity is the transmission of one or more state features, structures, parameters, rules or organisational relations from source systems to successors, under a declared mapping.
 
-Let (p) be a predecessor and (d) a descendant. A hereditary mapping may be represented:
-[
-H_{p 	o d}: mathcal{X}_p ightarrow mathcal{X}_d
-]
-where (mathcal{X}) is the declared space of heritable features. The mapping may be noisy, partial, distributed, context-dependent or many-to-many.
+Let \(p\) be a predecessor and \(d\) a descendant. A hereditary mapping may be represented:
+
+\[
+H_{p \to d}: \mathcal{X}_p \rightarrow \mathcal{X}_d
+\]
+
+where \(\mathcal{X}\) is the declared space of heritable features. The mapping may be noisy, partial, distributed, context-dependent or many-to-many.
 
 Heredity requires a defined relation of descent and an identifiable feature or organisation whose transmission is assessed. Mere similarity without a descent relation is not sufficient evidence of inheritance.
 
@@ -248,13 +254,15 @@ Selection is not necessarily conscious, intentional or goal-directed. A system c
 
 In this ontology, evolutionary change requires a population or lineage structure, variation in relevant features, transmission across successor relations, and differential propagation or persistence associated with those features. This is a modelling criterion, not a universal metaphysical definition of evolution.
 
-For a population with trait (z) and relative reproductive success (w), the Price equation gives a useful accounting identity:
-[
-Delta ar z =
-rac{operatorname{Cov}(w,z)}{ar w}
+For a population with trait \(z\) and relative reproductive success \(w\), the Price equation gives a useful accounting identity:
+
+\[
+\Delta \bar z =
+\frac{\operatorname{Cov}(w,z)}{\bar w}
 +
-rac{operatorname{E}(w,Delta z)}{ar w}
-]
+\frac{\operatorname{E}(w\,\Delta z)}{\bar w}
+\]
+
 under the assumptions and definitions of the chosen population model. The first term captures covariance between trait and reproductive success; the second captures within-lineage change or transmission effects. The equation does not by itself identify mechanism or prove adaptation. It is a diagnostic decomposition whose terms must be operationally defined.
 
 Evolution need not optimise a fixed objective, proceed monotonically, or produce increasing complexity.
@@ -270,43 +278,49 @@ A collective is a higher-order organisation of interacting components or systems
 ## 9. Formal signature and semantic contract
 
 A minimal typed signature for a model may include the following sorts:
-[
-mathbb{W} = (E,S,P,R,C,O,L)
-]
+
+\[
+\mathbb{W} = (E,S,P,R,C,O,L)
+\]
+
 where:
-- (E): entities/systems;
-- (S): states;
-- (P): processes and transitions;
-- (R): relations;
-- (C): constraints and resource semantics;
-- (O): observations and observables;
-- (L): lineage/successor structures.
+- \(E\): entities/systems;
+- \(S\): states;
+- \(P\): processes and transitions;
+- \(R\): relations;
+- \(C\): constraints and resource semantics;
+- \(O\): observations and observables;
+- \(L\): lineage/successor structures.
 
 Candidate typed relations include:
-- (operatorname{partOf}: E 	imes E);
-- (operatorname{inEnvironment}: E 	imes E);
-- (operatorname{hasState}: E 	imes S);
-- (operatorname{transforms}: P 	imes S 	imes S);
-- (operatorname{interacts}: E 	imes E 	imes P);
-- (operatorname{boundedBy}: E 	imes R);
-- (operatorname{maintains}: E 	imes O 	imes P);
-- (operatorname{produces}: E 	imes E 	imes P);
-- (operatorname{inherits}: E 	imes E 	imes R);
-- (operatorname{varies}: E 	imes R);
-- (operatorname{selectedBy}: E 	imes C);
-- (operatorname{observedBy}: E 	imes O).
+- \(\operatorname{partOf}: E \times E\);
+- \(\operatorname{inEnvironment}: E \times E\);
+- \(\operatorname{hasState}: E \times S\);
+- \(\operatorname{transforms}: P \times S \times S\);
+- \(\operatorname{interacts}: E \times E \times P\);
+- \(\operatorname{boundedBy}: E \times R\);
+- \(\operatorname{maintains}: E \times O \times P\);
+- \(\operatorname{produces}: E \times E \times P\);
+- \(\operatorname{inherits}: E \times E \times R\);
+- \(\operatorname{varies}: E \times R\);
+- \(\operatorname{selectedBy}: E \times C\);
+- \(\operatorname{observedBy}: E \times O\).
 
 These signatures are schematic. A machine-readable ontology must define domains, ranges, cardinalities where justified, temporal scope, identity conditions, and whether each relation is primitive or derived. Avoid imposing a binary relation where the underlying phenomenon is n-ary.
 
 A model's transition semantics can be represented by a relation:
-[
-T subseteq S 	imes U 	imes S
-]
+
+\[
+T \subseteq S \times U \times S
+\]
+
 or, for a stochastic model, a kernel:
-[
-K(s' mid s,u)
-]
-where (U) is the input/disturbance space. Neither form is mandatory: continuous dynamics, rewrite systems, graph transformations and other semantics may be more appropriate.
+
+\[
+K(s' \mid s,u)
+\]
+
+where \(U\) is the input/disturbance space. Neither form is mandatory: continuous dynamics, rewrite systems, graph transformations and other semantics may be more appropriate.
 
 ## 10. Non-equivalences that models must preserve
 
