@@ -20,7 +20,7 @@ This repository is the field's central, version-controlled knowledge base and de
 - [Research programmes](docs/research/programmes.md)
 - [Research roadmap](docs/roadmap/index.md)
 - [Biological-to-computational transfer](docs/foundations/biological-to-computational-transfer.md)
-- [Mathematical foundations for CX](docs/methods/mathematical-foundations.md)
+- [Mathematical foundations for CX](docs/methods/mathematical-foundations.md)\n- [Machine-readable biological-organisation ontology](docs/methods/biological-organisation-interchange.md)
 - [Project operating model](project/README.md)
 - [Contributing](CONTRIBUTING.md)
 - [Glossary](docs/reference/glossary.md)

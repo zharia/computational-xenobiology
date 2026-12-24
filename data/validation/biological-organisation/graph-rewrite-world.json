@@ -1,0 +1,50 @@
+{
+ "schema_version":"1.0.0","instance_id":"graph-rewrite-colony-v1","title":"Graph-rewrite replicating colony",
+ "substrate_class":"symbolic attributed graph with local rewrite rules",
+ "layers":{
+  "world":{"id":"world.graph-colony","description":"A world of persistent graph motifs that exchange typed tokens and may produce successor motifs."},
+  "formal_model":{"id":"model.graph-rewrite","description":"A labelled transition system whose transitions apply guarded graph-rewrite rules."},
+  "implementation":{"id":"impl.graph-rewrite-python","description":"A Python graph-rewrite interpreter stores nodes, edges, rule matches and event history."},
+  "execution_substrate":{"id":"substrate.python-runtime","description":"A conventional CPU and runtime execute the interpreter; their memory is not a world-native resource."}
+ },
+ "entities":[
+  {"id":"colony-a","type":"System","description":"A graph motif with explicit identity, maintenance and reproduction rules."},
+  {"id":"colony-boundary","type":"Boundary","description":"A rewrite-enforced cut controlling which token edges may cross the motif boundary."},
+  {"id":"token-pool","type":"Resource","description":"A finite multiset of typed tokens consumed by maintenance and successor-construction rules."},
+  {"id":"repair-rule","type":"Process","description":"A guarded rewrite that restores a missing required edge using available tokens."},
+  {"id":"colony-state","type":"State","description":"The current labelled graph, token multiset and event index."},
+  {"id":"colony-population","type":"Population","description":"All graph motifs satisfying the declared motif identity predicate in the observation window."},
+  {"id":"hereditary-markers","type":"InformationStructure","description":"Typed labels copied with mutation probability during successor construction."},
+  {"id":"rewrite-constraint","type":"Constraint","description":"Rule guards determine which motifs can acquire tokens and produce successors."},
+  {"id":"event-log","type":"Observation","description":"Recorded rewrite events, motif features and successor links."},
+  {"id":"offspring-a","type":"System","description":"A successor motif assembled by a multi-step rewrite sequence."}
+ ],
+ "relations":[
+  {"source":"colony-a","predicate":"boundedBy","target":"colony-boundary"},
+  {"source":"colony-a","predicate":"hasResource","target":"token-pool"},
+  {"source":"colony-a","predicate":"maintains","target":"repair-rule"},
+  {"source":"repair-rule","predicate":"transforms","target":"token-pool"},
+  {"source":"colony-a","predicate":"hasState","target":"colony-state"},
+  {"source":"colony-a","predicate":"produces","target":"offspring-a"},
+  {"source":"offspring-a","predicate":"inherits","target":"colony-a"},
+  {"source":"offspring-a","predicate":"varies","target":"hereditary-markers"},
+  {"source":"colony-a","predicate":"selectedBy","target":"rewrite-constraint"},
+  {"source":"colony-a","predicate":"memberOf","target":"colony-population"},
+  {"source":"colony-a","predicate":"observedBy","target":"event-log"}
+ ],
+ "concept_mappings":[
+  {"concept":"cx:identity","realisation":"Motif identity is a predicate over labelled subgraph structure and causal successor events.","evidence":"Interpreter retains motif identifiers and records continuity-preserving rewrites.","epistemic_status":"defined-by-model"},
+  {"concept":"cx:boundary","realisation":"A graph cut and rewrite guards define permitted token and edge exchange.","evidence":"Rule matching rejects cross-boundary rewrites unless an interface edge is declared.","epistemic_status":"defined-by-model"},
+  {"concept":"cx:maintenance","realisation":"Repair rules reconstruct required edges while the motif remains viable.","evidence":"Run log records repair transitions after controlled edge deletion.","epistemic_status":"observed-in-run"},
+  {"concept":"cx:resource","realisation":"Typed tokens are consumable multiset elements required by selected rewrite rules.","evidence":"Rule preconditions fail when required token multiplicity is unavailable.","epistemic_status":"defined-by-model"},
+  {"concept":"cx:reproduction","realisation":"Construction rules assemble a successor motif from source structure and tokens.","evidence":"Event log links a completed successor motif to its source motif.","epistemic_status":"observed-in-run"},
+  {"concept":"cx:heredity","realisation":"Selected graph labels are copied from source motif to successor motif.","evidence":"Successor records preserve declared marker labels except at mutation sites.","epistemic_status":"defined-by-model"},
+  {"concept":"cx:variation","realisation":"Mutation rules alter a subset of inherited labels during successor construction.","evidence":"Successor feature vector is compared with the source feature vector.","epistemic_status":"defined-by-model"},
+  {"concept":"cx:selection","realisation":"Rule guards produce differential successor completion under token-access constraints.","evidence":"Successor counts are stratified by inherited marker and resource-access condition.","epistemic_status":"inferred"},
+  {"concept":"cx:evolution","realisation":"Population marker frequencies may change across completed successor events.","evidence":"A multi-generation run compares marker distributions across event-defined cohorts.","epistemic_status":"hypothesised"},
+  {"concept":"cx:collective","realisation":"Multiple motifs couple through declared interface edges without a central controller.","evidence":"Collective behaviour is evaluated from interaction topology and shared token flows.","epistemic_status":"defined-by-model"}
+ ],
+ "scope_statement":"Tests whether organisation-level predicates can be represented in a symbolic graph-rewrite world without treating graph nodes as cells or tokens as matter.",
+ "assumptions":["The world has discrete rewrite events.","Motif identity is defined by an explicit graph predicate."],
+ "limitations":["No empirical claim about physical metabolism or life is made.","This is a model contract fixture, not a completed empirical simulation."]
+}

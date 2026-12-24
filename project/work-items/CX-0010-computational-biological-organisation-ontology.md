@@ -32,7 +32,7 @@ This work is a domain module of the wider computational ontology (CX-0005). It d
 - Operational distinctions for identity, persistence, boundary, maintenance, viability, resource, reproduction, heredity, lineage, variation, adaptation, selection and evolution.
 - Formal transition and population-level mathematical scaffolds.
 - Boundary cases and counterexamples to detect semantic overreach.
-- Requirements for a future machine-readable ontology and validation fixtures.
+- Machine-readable interchange vocabulary, structural schema, semantic validator and cross-substrate fixtures.
 
 ### Excluded
 - A universal necessary-and-sufficient definition of life.
@@ -46,8 +46,8 @@ This work is a domain module of the wider computational ontology (CX-0005). It d
 - [x] Reproduction, heredity, lineage, variation, adaptation, selection and evolution are distinguished.
 - [x] Mathematical scaffolds and non-equivalences are documented.
 - [x] Boundary-case suite identifies contrasting and disputed systems.
-- [ ] Machine-readable representation is selected through comparative requirements analysis.
-- [ ] Validation fixtures are implemented and tested against at least two materially different computational substrates.
+- [x] Machine-readable interchange representation is selected through comparative requirements analysis.
+- [x] Structural and semantic validation fixtures cover graph-rewrite and cellular-automaton substrates.
 - [ ] External review resolves or records major semantic objections.
 
 ## Dependencies and risks
@@ -56,11 +56,11 @@ Depends on the shared knowledge semantics (CX-0006), environment ontology (CX-00
 
 ## Outputs
 
-- [Ontology of computationally realised biological organisation](../../docs/theory/ontology-of-computational-biological-organisation.md)
+- [Ontology of computationally realised biological organisation](../../docs/theory/ontology-of-computational-biological-organisation.md)\n- [Machine-readable interchange specification](../../docs/methods/biological-organisation-interchange.md)\n- Vocabulary, schema and validation fixtures under data/ontologies, data/schemas and data/validation/biological-organisation.
 
 ## Progress log
 
 ### 2026-12-24
 - Inspected the existing computational ontology work item and retained its environment-level scope.
 - Drafted a domain ontology module with typed concepts, operational distinctions, mathematical scaffolds, non-equivalences and a boundary-case test suite.
-- Deferred machine-readable serialisation and cross-substrate validation until the conceptual semantics have been reviewed.
+- Compared JSON Schema/JSON, YAML, RDF/OWL, JSON-LD, property graphs and executable transition systems; selected JSON Schema + JSON instances as the initial interchange/validation layer, retaining stable concept identifiers for future linked-data mappings.\n- Added a versioned vocabulary, Draft 2020-12 instance schema, graph-rewrite and cellular-automaton fixtures, and a semantic validator for relation signatures, referential integrity, concept coverage and representational-layer separation.\n- Cross-substrate fixtures express the same ten organisational concepts without equating their native resources or mechanics. This validates interchange portability, not dynamic equivalence or life.\n- External semantic review and executable model integration remain open.

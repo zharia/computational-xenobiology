@@ -109,7 +109,7 @@ nav:
       - Mathematical foundations: methods/mathematical-foundations.md
       - Computational methods: methods/computational-methods.md
       - Scientific knowledge model: methods/knowledge-model.md
-      - Computational model specification: methods/computational-model-specification.md
+      - Computational model specification: methods/computational-model-specification.md\n      - Biological-organisation interchange ontology: methods/biological-organisation-interchange.md
       - Model validation: methods/validation.md
       - Reproducibility: methods/reproducibility.md
       - Adaptive control, learning and feedback: methods/adaptive-control-learning-feedback.md

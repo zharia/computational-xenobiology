@@ -427,3 +427,12 @@ Do not choose OWL, RDF, JSON-LD, a graph database or a particular programming la
 - [Life history, ageing, mortality and death](life-history-and-mortality.md)
 
 This ontology is a starting formal vocabulary. Its value will be determined by whether it enables precise, discriminating models of unfamiliar organisation—not by how closely its terms resemble terrestrial biology.
+
+
+## 16. Machine-readable realisation (v1.0.0)
+
+The first interchange implementation is now specified in the [machine-readable biological-organisation ontology method](../methods/biological-organisation-interchange.md). It comprises a stable concept vocabulary, a JSON Schema Draft 2020-12 instance contract, and semantic validation of entity references and relation domain/range signatures.
+
+Two portability fixtures encode the same ten organisational concepts in graph-rewrite and cellular-automaton worlds. The fixtures deliberately preserve differences in native mechanics: typed rewrite tokens are not equated with lattice fields; graph cuts are not equated with dynamic lattice contours. Both keep world, formal model, implementation and execution substrate as separate declared layers.
+
+This increment demonstrates that the current vocabulary can be exchanged and structurally validated across these two representational classes. It does **not** demonstrate dynamic equivalence, empirical biological validity or life. Executable model runs and external semantic review remain subsequent validation gates.
