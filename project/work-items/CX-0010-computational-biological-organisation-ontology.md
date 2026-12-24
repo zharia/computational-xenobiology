@@ -58,11 +58,16 @@ Depends on the shared knowledge semantics (CX-0006), environment ontology (CX-00
 
 - [Ontology of computationally realised biological organisation](../../docs/theory/ontology-of-computational-biological-organisation.md)
 - [Machine-readable interchange specification](../../docs/methods/biological-organisation-interchange.md)
-- Vocabulary, schema and validation fixtures under data/ontologies, data/schemas and data/validation/biological-organisation.\n- [Machine-readable interchange specification](../../docs/methods/biological-organisation-interchange.md)\n- Vocabulary, schema and validation fixtures under data/ontologies, data/schemas and data/validation/biological-organisation.
+- Vocabulary, schema and validation fixtures under data/ontologies, data/schemas and data/validation/biological-organisation.
+- [Machine-readable interchange specification](../../docs/methods/biological-organisation-interchange.md)
+- Vocabulary, schema and validation fixtures under data/ontologies, data/schemas and data/validation/biological-organisation.
 
 ## Progress log
 
 ### 2026-12-24
 - Inspected the existing computational ontology work item and retained its environment-level scope.
 - Drafted a domain ontology module with typed concepts, operational distinctions, mathematical scaffolds, non-equivalences and a boundary-case test suite.
-- Compared JSON Schema/JSON, YAML, RDF/OWL, JSON-LD, property graphs and executable transition systems; selected JSON Schema + JSON instances as the initial interchange/validation layer, retaining stable concept identifiers for future linked-data mappings.\n- Added a versioned vocabulary, Draft 2020-12 instance schema, graph-rewrite and cellular-automaton fixtures, and a semantic validator for relation signatures, referential integrity, concept coverage and representational-layer separation.\n- Cross-substrate fixtures express the same ten organisational concepts without equating their native resources or mechanics. This validates interchange portability, not dynamic equivalence or life.\n- External semantic review and executable model integration remain open.
+- Compared JSON Schema/JSON, YAML, RDF/OWL, JSON-LD, property graphs and executable transition systems; selected JSON Schema + JSON instances as the initial interchange/validation layer, retaining stable concept identifiers for future linked-data mappings.
+- Added a versioned vocabulary, Draft 2020-12 instance schema, graph-rewrite and cellular-automaton fixtures, and a semantic validator for relation signatures, referential integrity, concept coverage and representational-layer separation.
+- Cross-substrate fixtures express the same ten organisational concepts without equating their native resources or mechanics. This validates interchange portability, not dynamic equivalence or life.
+- External semantic review and executable model integration remain open.

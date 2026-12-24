@@ -8,7 +8,7 @@ The methods layer now defines three complementary contracts:
 
 - [Scientific Knowledge Model](knowledge-model.md) — how CX represents concepts, claims, architectures, substrates, models, evidence and their relationships.
 - [Computational Model Specification](computational-model-specification.md) — how a computational model declares its semantics, assumptions, scales, boundaries, transformations and validation requirements.
-- [Machine-readable biological-organisation ontology](biological-organisation-interchange.md) — versioned interchange vocabulary, JSON Schema and cross-substrate validation contract.\n- [Machine-readable biological-organisation ontology](biological-organisation-interchange.md) — versioned interchange vocabulary, JSON Schema and cross-substrate validation contract.
+- [Machine-readable biological-organisation ontology](biological-organisation-interchange.md) — versioned interchange vocabulary, JSON Schema and cross-substrate validation contract.
 - [Units, Quantities and Dimensional Consistency](units-and-quantities.md) — how quantities are defined, dimensioned, expressed, converted and checked across models and data.
 - [Mathematical notation](mathematical-notation.md) — site-wide LaTeX authoring conventions and MathJax rendering.
 
