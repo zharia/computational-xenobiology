@@ -17,6 +17,10 @@ CX draws on a wider scientific software ecosystem rather than presuming that one
 
 - [Research software for genetic networks, development, morphology and phenotype](developmental-genetics-and-phenotype.md) — comparative guide to gene-regulatory network modelling and inference, morphogenesis, cell lineage, population genetics, genealogical simulation and phylogenetic reconstruction.
 
+### Neural communication and biological interfaces
+
+- [Research software for neural communication and biological interfaces](neural-communication-and-interfaces.md) — neural coding, information theory, cross-individual representation alignment, adaptive decoding, brain-to-brain interfaces, neural simulation and electromagnetic tissue modelling.
+
 ### Life history, mortality and death
 
 - [Research software for life history, mortality and death](life-history-mortality.md) — comparative guide to cell-population simulators, intracellular signalling frameworks, organism-scale exemplars and survival-analysis libraries.
@@ -29,4 +33,4 @@ CX draws on a wider scientific software ecosystem rather than presuming that one
 
 These projects are maintained independently of CX. Inclusion does not imply endorsement, integration, or validation. Software maturity and scientific validity are separate questions: a mature implementation can encode assumptions that are inappropriate for a particular research question.
 
-For each project, inspect its governing models, numerical methods, parameter provenance, verification and validation evidence, uncertainty treatment, maintenance status and licence before reuse.
+For each candidate, inspect its governing models, numerical methods, parameter provenance, verification and validation evidence, uncertainty treatment, maintenance status and licence before reuse.
