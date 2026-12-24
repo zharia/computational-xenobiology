@@ -59,8 +59,6 @@ Depends on the shared knowledge semantics (CX-0006), environment ontology (CX-00
 - [Ontology of computationally realised biological organisation](../../docs/theory/ontology-of-computational-biological-organisation.md)
 - [Machine-readable interchange specification](../../docs/methods/biological-organisation-interchange.md)
 - Vocabulary, schema and validation fixtures under data/ontologies, data/schemas and data/validation/biological-organisation.
-- [Machine-readable interchange specification](../../docs/methods/biological-organisation-interchange.md)
-- Vocabulary, schema and validation fixtures under data/ontologies, data/schemas and data/validation/biological-organisation.
 
 ## Progress log
 
