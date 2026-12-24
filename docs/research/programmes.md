@@ -10,7 +10,7 @@ A programme describes a coherent area of inquiry; its existence does not imply t
 |---|---|---|
 | CX-WLD | Xenomorphic worlds | Construct integrated worlds and environmental architectures. |
 | CX-ENV | Environmental dynamics | Explain the coupled physical, chemical and geological behaviour of environments. |
-| CX-LIF | Possible life systems | Investigate life and ecological organisation under unfamiliar environmental conditions and across unfamiliar scales. |
+| CX-LIF | Possible life systems | Investigate life and ecological organisation under unfamiliar environmental conditions and across unfamiliar scales. |\n| CX-COM | Xenomorphic communication and information coupling | Model environment-dependent information exchange, biological transduction, adaptive decoding and collective information processing. |
 | CX-EXP | Computational exploration | Explore model behaviour systematically and derive testable hypotheses. |
 | CX-MOD | Models and methods | Establish trustworthy mathematical, numerical and validation methods. |
 | CX-DAT | Data and provenance | Make environmental knowledge traceable, comparable and reusable. |
@@ -60,6 +60,26 @@ A programme describes a coherent area of inquiry; its existence does not imply t
 **Conceptual discipline:** Life, agency and consciousness are not interchangeable categories. The existence of feedback, complexity, persistence, self-organisation or integrated information does not by itself demonstrate any of them. Philosophical and speculative hypotheses may inform research questions, but empirical and model-based claims require explicit mechanisms, evidence and limitations.
 
 **Status:** Programme defined. Life is a research subject within CX, not a prerequisite for an environment to qualify as a CX study.
+
+## CX-COM — Xenomorphic communication and information coupling
+
+**Objective:** Construct and explore models of how unfamiliar organisms or organised living systems generate, transmit, detect, interpret and reciprocally integrate information under the physical, chemical and ecological conditions of a specified xenomorphic environment.
+
+CX-COM is a cross-cutting programme, not a new core research domain. It connects world construction, environmental dynamics, possible life systems, computational exploration and model/method development. Its central question is under what environmental, physical, biological and evolutionary conditions independent organisms could exchange or integrate high-dimensional internal information, potentially producing distributed information-processing systems.
+
+**Representative questions:**
+- Which communication channels are physically viable in a specified medium, and how do conductivity, optical properties, viscosity, chemistry, geometry, noise and environmental dynamics constrain them?
+- What biological structures could generate, detect and transduce signals under those conditions?
+- How might independently organised organisms learn or co-evolve compatible encoders and decoders despite different internal representations?
+- When does information exchange improve survival, reproduction, coordination or symbiotic function enough to offset energetic, developmental, ecological and security costs?
+- Under what conditions does reciprocal coupling produce collective function beyond correlated responses to shared environmental inputs?
+- What observations or interventions would distinguish a proposed channel from conventional sensory pathways, common inputs, synchrony, leakage or artefacts?
+
+**Methods and outputs:** Environment-specific channel models; emitter–medium–receiver models; biological transduction and coding models; information-theoretic and task-based measures; adaptive cross-system decoding; ecological and evolutionary simulations; closed-loop collective-system experiments; explicit predictions, ablations, uncertainty records and validation protocols.
+
+**Conceptual discipline:** Physical channel capacity, biological transduction capacity and functional interpretive capacity are distinct. Information transfer does not establish shared meaning, cognition, agency or consciousness. Terrestrial mechanisms are comparative precedents, not universal templates. The environment must materially constrain the research question; standalone telepathy speculation or generic neural-interface engineering is not central CX.
+
+**Status:** Programme defined. Its inclusion does not imply that proposed mechanisms, models or experiments have been implemented or validated. See the [CX-COM programme specification](xenomorphic-communication-and-information-coupling.md).
 
 ## CX-EXP — Computational exploration
 
