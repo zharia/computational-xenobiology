@@ -116,7 +116,7 @@
     },
     {
       "id": "graph-interpretation",
-      "type": "Process",
+      "type": "Interpretation",
       "description": "Receiver process uses decoded distinction for a declared coordination task.",
       "attributes": {}
     },
