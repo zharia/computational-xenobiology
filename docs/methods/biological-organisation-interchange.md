@@ -1,6 +1,6 @@
 # Machine-readable biological-organisation ontology
 
-**Status:** Interchange format v1.0.0, provisional. This is a validation and exchange contract, not a claim that the ontology is complete or that a fixture constitutes living matter.
+**Status:** Interchange instance contract v1.0.0 with vocabulary v1.1.0, provisional. The schema extension is additive and existing v1.0.0 instances remain valid. This is a validation and exchange contract, not a claim that the ontology is complete or that a fixture constitutes living matter.
 
 ## Representation decision
 
@@ -43,7 +43,7 @@ Two fixtures represent analogous organisational roles through materially differe
 
 Both records map the same ten concepts: identity, boundary, maintenance, resource, reproduction, heredity, variation, selection, evolution and collective organisation. Their implementation primitives differ. Graph tokens are not equated with lattice fields, and neither is asserted to be matter or energy.
 
-The validator checks schema validity, unique entity identifiers, relation endpoint integrity, relation domain/range compatibility, common concept coverage, distinct representational layers and at least two substrate classes. A separate executable harness then runs corresponding repair, resource consumption, successor construction, inheritance, mutation, differential propagation and collective-coupling operations in both substrates.
+The validator checks schema validity, unique entity identifiers, relation endpoint integrity, relation domain/range compatibility, common concept coverage, distinct representational layers and at least two substrate classes. It now also requires communication concepts and typed communication-chain relations in both substrate fixtures, including signal, channel, encoding, transduction, decoding, interpretation, capacity measures, calibration and feedback. A separate executable harness then runs corresponding repair, resource consumption, successor construction, inheritance, mutation, differential propagation and collective-coupling operations in both substrates.
 
 Run locally:
 
@@ -52,6 +52,12 @@ Run locally:
     python scripts/test_ontology_substrates.py
 
 A successful result establishes **interchange and vocabulary portability for these fixtures only**. It does not prove dynamic equivalence, physical commensurability of resources, or life. Dynamic equivalence requires a separately stated behavioural or organisational equivalence relation and executable experiments.
+
+## Communication ontology extension
+
+Vocabulary v1.1.0 adds stable concepts for communication, signal, encoding, channel, transduction, decoding, functional interpretation, channel capacity, transduction capacity, functional interpretive capacity, adaptive calibration, reciprocal coupling and distributed processing. The instance schema adds corresponding entity types and typed relations while retaining the v1.0.0 instance record version.
+
+The graph-rewrite fixture represents signalling through structured token patterns and rule-mediated propagation. The cellular-automaton fixture represents signalling through spatiotemporal lattice perturbations and local propagation. Both now include an independent receiver, transduction, decoding/interpretation, task use, calibration, feedback and separate capacity-measure records. These are declared model realisations, not biological observations.
 
 ## Known limitations and next validation gate
 
