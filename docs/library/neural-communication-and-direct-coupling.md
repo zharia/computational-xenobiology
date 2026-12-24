@@ -6,6 +6,8 @@ This review evaluates a speculative proposal: that organisms might evolve a spec
 
 The proposal is not established biology. Its value is as a structured research hypothesis whose components can be compared with existing mechanisms and tested independently.
 
+**Position within CX:** this review is a terrestrial comparative case study, not a universal template for xenobiological communication. The broader environment-centred research framework is [CX-COM: Xenomorphic communication and information coupling](../research/xenomorphic-communication-and-information-coupling.md). That programme considers unfamiliar physical media and organismal architectures first, then uses terrestrial neural systems and engineered interfaces as constrained precedents where relevant.
+
 ## Executive assessment
 
 The strongest biological precedents are electrical synapses, ephaptic coupling, electroreception and specialised sensory epithelia. The strongest engineering precedents are brain–computer interfaces and experimental brain-to-brain interfaces. Together they support the feasibility of **coded information transfer between nervous systems through an engineered or evolved transduction chain**.
