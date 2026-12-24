@@ -130,12 +130,9 @@ nav:
           - software/index.md
           - Related research software: software/related-research-software.md
           - Developmental genetics, morphology and phenotype: software/developmental-genetics-and-phenotype.md
+          - Neural communication and biological interfaces: software/neural-communication-and-interfaces.md
           - Life history, mortality and death: software/life-history-mortality.md
           - CerebRL: software/cerebrl.md
-      - Data: data/index.md
-      - Reference:
-          - reference/index.md
-          - Glossary: reference/glossary.md
   - About:
       - News:
           - news/index.md
