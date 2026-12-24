@@ -1,5 +1,7 @@
 # Theory
 
+CX theory seeks abstractions that preserve explanatory structure without assuming terrestrial implementations are universal. The [biological-to-computational transfer framework](../foundations/biological-to-computational-transfer.md) defines how empirical biological concepts and constraints may be translated into computational worlds. The [mathematical foundations](../methods/mathematical-foundations.md) describe candidate formal tools.
+
 This section develops the conceptual and mathematical foundations needed to compare biological architectures without presupposing a single terrestrial implementation.
 
 The material is provisional. Competing definitions and models should be represented explicitly rather than hidden behind premature consensus.
