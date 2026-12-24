@@ -6,6 +6,10 @@ This section develops the conceptual and mathematical foundations needed to comp
 
 The material is provisional. Competing definitions and models should be represented explicitly rather than hidden behind premature consensus.
 
+## Computational biological organisation
+
+The [ontology of computationally realised biological organisation](ontology-of-computational-biological-organisation.md) defines a substrate-open vocabulary for identity, persistence, boundaries, self-maintenance, resources, reproduction, heredity, variation, adaptation, selection, evolution and collective organisation. It is a conceptual domain module, not a universal definition of life.
+
 ## Life history, mortality and persistence
 
 Life-history modelling must distinguish cellular turnover, organismal survival and population persistence. Cells may senesce or die while their organism remains viable; an organism may die while some constituent cells remain active; a population may persist despite continual individual mortality.
