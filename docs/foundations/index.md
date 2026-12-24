@@ -8,3 +8,4 @@ The foundations define the mandate of Computational Xenobiology, the xenomorphic
 - [Disciplinary boundaries](boundaries.md) — relationship to neighbouring sciences.
 - [Research taxonomy](taxonomy.md) — organisation of the research landscape.
 - [Foundational principles](principles.md) — operational scientific principles.
+- [Biological-to-computational transfer](biological-to-computational-transfer.md) — how biological principles and constraints are abstracted and realised without assuming terrestrial implementations are universal.
