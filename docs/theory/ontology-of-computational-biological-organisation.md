@@ -280,30 +280,34 @@ A collective is a higher-order organisation of interacting components or systems
 A minimal typed signature for a model may include the following sorts:
 
 \[
-\mathbb{W} = (E,S,P,R,C,O,L)
+\mathbb{W} = (E,S,P,R,Q,C,F,G,O,L)
 \]
 
 where:
-- \(E\): entities/systems;
+- \(E\): entities and systems;
 - \(S\): states;
 - \(P\): processes and transitions;
 - \(R\): relations;
-- \(C\): constraints and resource semantics;
+- \(Q\): resource kinds or resource-state descriptors;
+- \(C\): constraints and admissibility conditions;
+- \(F\): features or traits that may vary or be inherited;
+- \(G\): organisational structures or invariants;
 - \(O\): observations and observables;
-- \(L\): lineage/successor structures.
+- \(L\): lineage and successor structures.
 
 Candidate typed relations include:
 - \(\operatorname{partOf}: E \times E\);
 - \(\operatorname{inEnvironment}: E \times E\);
 - \(\operatorname{hasState}: E \times S\);
+- \(\operatorname{hasResource}: E \times Q\);
 - \(\operatorname{transforms}: P \times S \times S\);
 - \(\operatorname{interacts}: E \times E \times P\);
 - \(\operatorname{boundedBy}: E \times R\);
-- \(\operatorname{maintains}: E \times O \times P\);
+- \(\operatorname{maintains}: E \times G \times P\);
 - \(\operatorname{produces}: E \times E \times P\);
-- \(\operatorname{inherits}: E \times E \times R\);
-- \(\operatorname{varies}: E \times R\);
-- \(\operatorname{selectedBy}: E \times C\);
+- \(\operatorname{inherits}: E \times E \times F\);
+- \(\operatorname{varies}: E \times F\);
+- \(\operatorname{selectedBy}: E \times F \times C\);
 - \(\operatorname{observedBy}: E \times O\).
 
 These signatures are schematic. A machine-readable ontology must define domains, ranges, cardinalities where justified, temporal scope, identity conditions, and whether each relation is primitive or derived. Avoid imposing a binary relation where the underlying phenomenon is n-ary.
@@ -321,7 +325,6 @@ K(s' \mid s,u)
 \]
 
 where \(U\) is the input/disturbance space. Neither form is mandatory: continuous dynamics, rewrite systems, graph transformations and other semantics may be more appropriate.
-
 ## 10. Non-equivalences that models must preserve
 
 The following distinctions are mandatory unless a model explicitly argues that a particular case collapses them:
