@@ -4,6 +4,10 @@ CX research is organised around the construction and scientific exploration of r
 
 Research programmes are organised by contribution to world construction, environmental dynamics, possible life and ecological systems, computational exploration and scientific infrastructure. The [mandate](../foundations/mandate.md) and [scope standard](../foundations/scope.md) govern whether work belongs centrally to CX.
 
+## Biological concepts in computational worlds
+
+CX's wider methodological principle is to transfer plausible biological organisation into computational worlds without treating terrestrial implementations as universal. The [biological-to-computational transfer framework](../foundations/biological-to-computational-transfer.md) distinguishes transferable principles from mechanism-specific, substrate-specific and implementation-imposed constraints. Its mathematical basis is documented in [Mathematical foundations for CX](../methods/mathematical-foundations.md).
+
 ## Xenomorphic communication and information coupling
 
 CX-COM investigates how organisms could exchange, interpret and reciprocally integrate information under unfamiliar environmental conditions. It connects physical signal propagation, biological transduction, adaptive coding, ecological incentives and the emergence of collective information processing. The programme specification defines its environmental requirements, hypothesis classes, three distinct bandwidth measures, computational sequence and discriminating tests: [Xenomorphic communication and information coupling](xenomorphic-communication-and-information-coupling.md).
