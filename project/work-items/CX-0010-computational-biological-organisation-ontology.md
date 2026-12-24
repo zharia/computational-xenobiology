@@ -2,7 +2,7 @@
 id: CX-0010
 title: Formalise computational biological organisation ontology
 type: technical
-status: proposed
+status: in-review
 priority: high
 workstream: WS-COM
 milestone: M-003
