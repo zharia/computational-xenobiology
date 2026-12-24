@@ -84,6 +84,7 @@ nav:
       - Definition: foundations/definition.md
       - Research taxonomy: foundations/taxonomy.md
       - Foundational principles: foundations/principles.md
+      - Biological-to-computational transfer: foundations/biological-to-computational-transfer.md
       - Theory:
           - theory/index.md
           - Concepts of life: theory/concepts-of-life.md
@@ -103,6 +104,7 @@ nav:
       - methods/index.md
       - Units and quantities: methods/units-and-quantities.md
       - Mathematical notation: methods/mathematical-notation.md
+      - Mathematical foundations: methods/mathematical-foundations.md
       - Computational methods: methods/computational-methods.md
       - Scientific knowledge model: methods/knowledge-model.md
       - Computational model specification: methods/computational-model-specification.md
@@ -114,6 +116,7 @@ nav:
       - Foundational literature:
           - library/index.md
           - Annotated literature guide: library/foundational-literature.md
+          - Mathematical foundations of biological organisation: library/mathematical-foundations-of-biological-organisation.md
           - Interactive science and model-based learning: library/interactive-science-and-model-based-learning.md
           - Life, ageing, death and persistence: library/life-history-mortality.md
           - Critical literature review protocol: library/literature-review-protocol.md
