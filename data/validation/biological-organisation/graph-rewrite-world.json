@@ -1,50 +1,435 @@
 {
- "schema_version":"1.0.0","instance_id":"graph-rewrite-colony-v1","title":"Graph-rewrite replicating colony",
- "substrate_class":"symbolic attributed graph with local rewrite rules",
- "layers":{
-  "world":{"id":"world.graph-colony","description":"A world of persistent graph motifs that exchange typed tokens and may produce successor motifs."},
-  "formal_model":{"id":"model.graph-rewrite","description":"A labelled transition system whose transitions apply guarded graph-rewrite rules."},
-  "implementation":{"id":"impl.graph-rewrite-python","description":"A Python graph-rewrite interpreter stores nodes, edges, rule matches and event history."},
-  "execution_substrate":{"id":"substrate.python-runtime","description":"A conventional CPU and runtime execute the interpreter; their memory is not a world-native resource."}
- },
- "entities":[
-  {"id":"colony-a","type":"System","description":"A graph motif with explicit identity, maintenance and reproduction rules."},
-  {"id":"colony-boundary","type":"Boundary","description":"A rewrite-enforced cut controlling which token edges may cross the motif boundary."},
-  {"id":"token-pool","type":"Resource","description":"A finite multiset of typed tokens consumed by maintenance and successor-construction rules."},
-  {"id":"repair-rule","type":"Process","description":"A guarded rewrite that restores a missing required edge using available tokens."},
-  {"id":"colony-state","type":"State","description":"The current labelled graph, token multiset and event index."},
-  {"id":"colony-population","type":"Population","description":"All graph motifs satisfying the declared motif identity predicate in the observation window."},
-  {"id":"hereditary-markers","type":"InformationStructure","description":"Typed labels copied with mutation probability during successor construction."},
-  {"id":"rewrite-constraint","type":"Constraint","description":"Rule guards determine which motifs can acquire tokens and produce successors."},
-  {"id":"event-log","type":"Observation","description":"Recorded rewrite events, motif features and successor links."},
-  {"id":"offspring-a","type":"System","description":"A successor motif assembled by a multi-step rewrite sequence."}
- ],
- "relations":[
-  {"source":"colony-a","predicate":"boundedBy","target":"colony-boundary"},
-  {"source":"colony-a","predicate":"hasResource","target":"token-pool"},
-  {"source":"colony-a","predicate":"maintains","target":"repair-rule"},
-  {"source":"repair-rule","predicate":"transforms","target":"token-pool"},
-  {"source":"colony-a","predicate":"hasState","target":"colony-state"},
-  {"source":"colony-a","predicate":"produces","target":"offspring-a"},
-  {"source":"offspring-a","predicate":"inherits","target":"colony-a"},
-  {"source":"offspring-a","predicate":"varies","target":"hereditary-markers"},
-  {"source":"colony-a","predicate":"selectedBy","target":"rewrite-constraint"},
-  {"source":"colony-a","predicate":"memberOf","target":"colony-population"},
-  {"source":"colony-a","predicate":"observedBy","target":"event-log"}
- ],
- "concept_mappings":[
-  {"concept":"cx:identity","realisation":"Motif identity is a predicate over labelled subgraph structure and causal successor events.","evidence":"Interpreter retains motif identifiers and records continuity-preserving rewrites.","epistemic_status":"defined-by-model"},
-  {"concept":"cx:boundary","realisation":"A graph cut and rewrite guards define permitted token and edge exchange.","evidence":"Rule matching rejects cross-boundary rewrites unless an interface edge is declared.","epistemic_status":"defined-by-model"},
-  {"concept":"cx:maintenance","realisation":"Repair rules reconstruct required edges while the motif remains viable.","evidence":"Run log records repair transitions after controlled edge deletion.","epistemic_status":"observed-in-run"},
-  {"concept":"cx:resource","realisation":"Typed tokens are consumable multiset elements required by selected rewrite rules.","evidence":"Rule preconditions fail when required token multiplicity is unavailable.","epistemic_status":"defined-by-model"},
-  {"concept":"cx:reproduction","realisation":"Construction rules assemble a successor motif from source structure and tokens.","evidence":"Event log links a completed successor motif to its source motif.","epistemic_status":"observed-in-run"},
-  {"concept":"cx:heredity","realisation":"Selected graph labels are copied from source motif to successor motif.","evidence":"Successor records preserve declared marker labels except at mutation sites.","epistemic_status":"defined-by-model"},
-  {"concept":"cx:variation","realisation":"Mutation rules alter a subset of inherited labels during successor construction.","evidence":"Successor feature vector is compared with the source feature vector.","epistemic_status":"defined-by-model"},
-  {"concept":"cx:selection","realisation":"Rule guards produce differential successor completion under token-access constraints.","evidence":"Successor counts are stratified by inherited marker and resource-access condition.","epistemic_status":"inferred"},
-  {"concept":"cx:evolution","realisation":"Population marker frequencies may change across completed successor events.","evidence":"A multi-generation run compares marker distributions across event-defined cohorts.","epistemic_status":"hypothesised"},
-  {"concept":"cx:collective","realisation":"Multiple motifs couple through declared interface edges without a central controller.","evidence":"Collective behaviour is evaluated from interaction topology and shared token flows.","epistemic_status":"defined-by-model"}
- ],
- "scope_statement":"Tests whether organisation-level predicates can be represented in a symbolic graph-rewrite world without treating graph nodes as cells or tokens as matter.",
- "assumptions":["The world has discrete rewrite events.","Motif identity is defined by an explicit graph predicate."],
- "limitations":["No empirical claim about physical metabolism or life is made.","This is a model contract fixture, not a completed empirical simulation."]
+  "schema_version": "1.0.0",
+  "instance_id": "graph-rewrite-colony-v1",
+  "title": "Graph-rewrite replicating colony",
+  "substrate_class": "symbolic attributed graph with local rewrite rules",
+  "layers": {
+    "world": {
+      "id": "world.graph-colony",
+      "description": "A world of persistent graph motifs that exchange typed tokens and may produce successor motifs."
+    },
+    "formal_model": {
+      "id": "model.graph-rewrite",
+      "description": "A labelled transition system whose transitions apply guarded graph-rewrite rules."
+    },
+    "implementation": {
+      "id": "impl.graph-rewrite-python",
+      "description": "A Python graph-rewrite interpreter stores nodes, edges, rule matches and event history."
+    },
+    "execution_substrate": {
+      "id": "substrate.python-runtime",
+      "description": "A conventional CPU and runtime execute the interpreter; their memory is not a world-native resource."
+    }
+  },
+  "entities": [
+    {
+      "id": "colony-a",
+      "type": "System",
+      "description": "A graph motif with explicit identity, maintenance and reproduction rules."
+    },
+    {
+      "id": "colony-boundary",
+      "type": "Boundary",
+      "description": "A rewrite-enforced cut controlling which token edges may cross the motif boundary."
+    },
+    {
+      "id": "token-pool",
+      "type": "Resource",
+      "description": "A finite multiset of typed tokens consumed by maintenance and successor-construction rules."
+    },
+    {
+      "id": "repair-rule",
+      "type": "Process",
+      "description": "A guarded rewrite that restores a missing required edge using available tokens."
+    },
+    {
+      "id": "colony-state",
+      "type": "State",
+      "description": "The current labelled graph, token multiset and event index."
+    },
+    {
+      "id": "colony-population",
+      "type": "Population",
+      "description": "All graph motifs satisfying the declared motif identity predicate in the observation window."
+    },
+    {
+      "id": "hereditary-markers",
+      "type": "InformationStructure",
+      "description": "Typed labels copied with mutation probability during successor construction."
+    },
+    {
+      "id": "rewrite-constraint",
+      "type": "Constraint",
+      "description": "Rule guards determine which motifs can acquire tokens and produce successors."
+    },
+    {
+      "id": "event-log",
+      "type": "Observation",
+      "description": "Recorded rewrite events, motif features and successor links."
+    },
+    {
+      "id": "offspring-a",
+      "type": "System",
+      "description": "A successor motif assembled by a multi-step rewrite sequence."
+    },
+    {
+      "id": "graph-receiver",
+      "type": "System",
+      "description": "Independent receiver system with its own internal representational state.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-signal",
+      "type": "Signal",
+      "description": "Structured token pattern emitted into graph-rewrite channel.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-channel",
+      "type": "Channel",
+      "description": "Rule-mediated graph path with rewrite contention and token accessibility constraints.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-encoding",
+      "type": "Encoding",
+      "description": "Source-state to signal-pattern mapping.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-transduction",
+      "type": "Transduction",
+      "description": "Rewrite rule converts received token pattern into receiver-accessible graph state.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-representation",
+      "type": "Representation",
+      "description": "Receiver-accessible pattern used for inference.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-decoder",
+      "type": "Process",
+      "description": "Receiver process maps internal pattern to a task-relevant distinction.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-interpretation",
+      "type": "Process",
+      "description": "Receiver process uses decoded distinction for a declared coordination task.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-task",
+      "type": "Task",
+      "description": "Coordinate a shared resource-search or hazard-avoidance response.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-cap-channel",
+      "type": "CapacityMeasure",
+      "description": "Operational channel-capacity estimate under declared model constraints.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-cap-transduction",
+      "type": "CapacityMeasure",
+      "description": "Detection and conversion rate/fidelity at receiver transduction boundary.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-cap-interpretation",
+      "type": "CapacityMeasure",
+      "description": "Task-relative decision accuracy, latency and expected loss.",
+      "attributes": {}
+    },
+    {
+      "id": "graph-feedback",
+      "type": "FeedbackLoop",
+      "description": "Receiver response changes later source signalling or channel state.",
+      "attributes": {}
+    }
+  ],
+  "relations": [
+    {
+      "source": "colony-a",
+      "predicate": "boundedBy",
+      "target": "colony-boundary"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "hasResource",
+      "target": "token-pool"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "maintains",
+      "target": "repair-rule"
+    },
+    {
+      "source": "repair-rule",
+      "predicate": "transforms",
+      "target": "token-pool"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "hasState",
+      "target": "colony-state"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "produces",
+      "target": "offspring-a"
+    },
+    {
+      "source": "offspring-a",
+      "predicate": "inherits",
+      "target": "colony-a"
+    },
+    {
+      "source": "offspring-a",
+      "predicate": "varies",
+      "target": "hereditary-markers"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "selectedBy",
+      "target": "rewrite-constraint"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "memberOf",
+      "target": "colony-population"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "observedBy",
+      "target": "event-log"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "encodes",
+      "target": "graph-encoding"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "emits",
+      "target": "graph-signal"
+    },
+    {
+      "source": "graph-signal",
+      "predicate": "propagatesThrough",
+      "target": "graph-channel"
+    },
+    {
+      "source": "graph-signal",
+      "predicate": "receivedBy",
+      "target": "graph-receiver"
+    },
+    {
+      "source": "graph-transduction",
+      "predicate": "transduces",
+      "target": "graph-signal"
+    },
+    {
+      "source": "graph-transduction",
+      "predicate": "changesStateOf",
+      "target": "graph-receiver"
+    },
+    {
+      "source": "graph-decoder",
+      "predicate": "decodes",
+      "target": "graph-representation"
+    },
+    {
+      "source": "graph-interpretation",
+      "predicate": "interprets",
+      "target": "graph-representation"
+    },
+    {
+      "source": "graph-interpretation",
+      "predicate": "usesFor",
+      "target": "graph-task"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "calibratesWith",
+      "target": "graph-receiver"
+    },
+    {
+      "source": "graph-receiver",
+      "predicate": "feedsBackTo",
+      "target": "colony-a"
+    },
+    {
+      "source": "graph-channel",
+      "predicate": "hasCapacityMeasure",
+      "target": "graph-cap-channel"
+    },
+    {
+      "source": "graph-transduction",
+      "predicate": "hasCapacityMeasure",
+      "target": "graph-cap-transduction"
+    },
+    {
+      "source": "graph-interpretation",
+      "predicate": "hasCapacityMeasure",
+      "target": "graph-cap-interpretation"
+    },
+    {
+      "source": "colony-a",
+      "predicate": "couplesWith",
+      "target": "graph-receiver"
+    }
+  ],
+  "concept_mappings": [
+    {
+      "concept": "cx:identity",
+      "realisation": "Motif identity is a predicate over labelled subgraph structure and causal successor events.",
+      "evidence": "Interpreter retains motif identifiers and records continuity-preserving rewrites.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:boundary",
+      "realisation": "A graph cut and rewrite guards define permitted token and edge exchange.",
+      "evidence": "Rule matching rejects cross-boundary rewrites unless an interface edge is declared.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:maintenance",
+      "realisation": "Repair rules reconstruct required edges while the motif remains viable.",
+      "evidence": "Run log records repair transitions after controlled edge deletion.",
+      "epistemic_status": "observed-in-run"
+    },
+    {
+      "concept": "cx:resource",
+      "realisation": "Typed tokens are consumable multiset elements required by selected rewrite rules.",
+      "evidence": "Rule preconditions fail when required token multiplicity is unavailable.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:reproduction",
+      "realisation": "Construction rules assemble a successor motif from source structure and tokens.",
+      "evidence": "Event log links a completed successor motif to its source motif.",
+      "epistemic_status": "observed-in-run"
+    },
+    {
+      "concept": "cx:heredity",
+      "realisation": "Selected graph labels are copied from source motif to successor motif.",
+      "evidence": "Successor records preserve declared marker labels except at mutation sites.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:variation",
+      "realisation": "Mutation rules alter a subset of inherited labels during successor construction.",
+      "evidence": "Successor feature vector is compared with the source feature vector.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:selection",
+      "realisation": "Rule guards produce differential successor completion under token-access constraints.",
+      "evidence": "Successor counts are stratified by inherited marker and resource-access condition.",
+      "epistemic_status": "inferred"
+    },
+    {
+      "concept": "cx:evolution",
+      "realisation": "Population marker frequencies may change across completed successor events.",
+      "evidence": "A multi-generation run compares marker distributions across event-defined cohorts.",
+      "epistemic_status": "hypothesised"
+    },
+    {
+      "concept": "cx:collective",
+      "realisation": "Multiple motifs couple through declared interface edges without a central controller.",
+      "evidence": "Collective behaviour is evaluated from interaction topology and shared token flows.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:communication",
+      "realisation": "graph substrate realisation for communication.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:signal",
+      "realisation": "graph substrate realisation for signal.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:encoding",
+      "realisation": "graph substrate realisation for encoding.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:channel",
+      "realisation": "graph substrate realisation for channel.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:transduction",
+      "realisation": "graph substrate realisation for transduction.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:decoding",
+      "realisation": "graph substrate realisation for decoding.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:interpretation",
+      "realisation": "graph substrate realisation for interpretation.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:physical-channel-capacity",
+      "realisation": "graph substrate realisation for physical channel capacity.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:transduction-capacity",
+      "realisation": "graph substrate realisation for transduction capacity.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:functional-interpretive-capacity",
+      "realisation": "graph substrate realisation for functional interpretive capacity.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:adaptive-calibration",
+      "realisation": "graph substrate realisation for adaptive calibration.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:reciprocal-coupling",
+      "realisation": "graph substrate realisation for reciprocal coupling.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:distributed-processing",
+      "realisation": "graph substrate realisation for distributed processing.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    }
+  ],
+  "scope_statement": "Tests whether organisation-level predicates can be represented in a symbolic graph-rewrite world without treating graph nodes as cells or tokens as matter.",
+  "assumptions": [
+    "The world has discrete rewrite events.",
+    "Motif identity is defined by an explicit graph predicate."
+  ],
+  "limitations": [
+    "No empirical claim about physical metabolism or life is made.",
+    "This is a model contract fixture, not a completed empirical simulation."
+  ]
 }
