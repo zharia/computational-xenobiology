@@ -7,7 +7,7 @@
 - Define a first tractable computational research demonstrator.
 
 ## Medium term
-- Formalise core ontology and mathematical representations.
+- Formalise the environment ontology (CX-0005), then extend it with domain modules such as computational biological organisation (CX-0010) and mathematical representations.
 - Implement reference simulation components and reproducibility tooling.
 - Produce original comparative studies and methodological publications.
 - Seek external scientific review and collaborators.
