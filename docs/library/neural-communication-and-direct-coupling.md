@@ -41,7 +41,7 @@ Sources:
 
 Weakly electric fish offer an instructive model of specialised electric signalling and reception. Electric organ discharges interact with a conductive aquatic medium and are detected by electroreceptors. In some species, electric signals also convey social information. This is a close-range electric-field communication system shaped by the conductivity of water, emitter waveform and receptor tuning.
 
-This differs from magnetoreception. Magnetoreception concerns detection of environmental magnetic fields and is not evidence that organisms generate radio-frequency carriers to communicate complex information.
+Caputi (2023) reviews the electric organ's dual role in active electrolocation and communication, while Walz et al. (2013) show that signal interpretation depends on the background electric scene and higher sensory processing. Gómez-Sena et al. (2014) review computational methods for reconstructing electric fields and pre-receptorial electric images. These works make weakly electric fish especially useful as a comparative system for modelling emitter, medium, receptor and behaviour together.\n\nThis differs from magnetoreception. Magnetoreception concerns detection of environmental magnetic fields and is not evidence that organisms generate radio-frequency carriers to communicate complex information.
 
 Magnetoreception itself remains an active mechanistic field. Nimpf and Keays (2022) caution against treating one proposed receptor mechanism as universally established.
 
