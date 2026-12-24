@@ -31,6 +31,10 @@ CX's central research object is the realistic xenomorphic environment. Its ontol
 - [ ] At least two materially different environment classes can be represented.
 - [ ] Validation and extension strategy documented.
 
+## Biological-organisation domain module
+
+The wider ontology is complemented by [CX-0010 — computational biological organisation ontology](CX-0010-computational-biological-organisation-ontology.md). CX-0010 defines the optional domain vocabulary for persistence, self-maintenance, resources, reproduction, heredity, variation, adaptation, selection, evolution and collective organisation. It does not replace the environment-level ontology or make biological organisation mandatory in every CX world model.
+
 ## Outputs
 
 Ontology specification, example environment records and validation cases.
