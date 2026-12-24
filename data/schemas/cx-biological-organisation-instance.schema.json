@@ -1,41 +1,250 @@
 {
- "$schema":"https://json-schema.org/draft/2020-12/schema",
- "$id":"https://zharia.github.io/computational-xenobiology/schemas/cx-biological-organisation-instance.schema.json",
- "title":"CX computational biological organisation instance",
- "type":"object",
- "required":["schema_version","instance_id","title","substrate_class","layers","entities","relations","concept_mappings","scope_statement"],
- "properties":{
-  "schema_version":{"const":"1.0.0"},
-  "instance_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]+$"},
-  "title":{"type":"string","minLength":5},
-  "substrate_class":{"type":"string","minLength":3},
-  "layers":{"type":"object","required":["world","formal_model","implementation","execution_substrate"],"properties":{
-   "world":{"$ref":"#/$defs/layer"},"formal_model":{"$ref":"#/$defs/layer"},
-   "implementation":{"$ref":"#/$defs/layer"},"execution_substrate":{"$ref":"#/$defs/layer"}
-  },"additionalProperties":false},
-  "entities":{"type":"array","minItems":5,"items":{"$ref":"#/$defs/entity"}},
-  "relations":{"type":"array","minItems":4,"items":{"$ref":"#/$defs/relation"}},
-  "concept_mappings":{"type":"array","minItems":6,"items":{"type":"object","required":["concept","realisation","evidence","epistemic_status"],"properties":{
-   "concept":{"type":"string","minLength":2},"realisation":{"type":"string","minLength":8},
-   "evidence":{"type":"string","minLength":8},
-   "epistemic_status":{"enum":["defined-by-model","observed-in-run","inferred","hypothesised","not-represented","unresolved"]}
-  },"additionalProperties":false}},
-  "scope_statement":{"type":"string","minLength":20},
-  "assumptions":{"type":"array","items":{"type":"string"}},
-  "limitations":{"type":"array","items":{"type":"string"}}
- },
- "additionalProperties":false,
- "$defs":{
-  "layer":{"type":"object","required":["id","description"],"properties":{"id":{"type":"string","minLength":2},"description":{"type":"string","minLength":12}},"additionalProperties":false},
-  "entity":{"type":"object","required":["id","type","description"],"properties":{
-   "id":{"type":"string","minLength":1},
-   "type":{"enum":["System","Component","Environment","Boundary","Resource","Process","State","Population","Collective","InformationStructure","Constraint","Observation","Lineage"]},
-   "description":{"type":"string","minLength":5},"attributes":{"type":"object"}
-  },"additionalProperties":false},
-  "relation":{"type":"object","required":["source","predicate","target"],"properties":{
-   "source":{"type":"string","minLength":1},
-   "predicate":{"enum":["partOf","inEnvironment","hasState","hasResource","transforms","interacts","boundedBy","maintains","produces","inherits","varies","selectedBy","memberOf","observedBy"]},
-   "target":{"type":"string","minLength":1},"context":{"type":"string"}
-  },"additionalProperties":false}
- }
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zharia.github.io/computational-xenobiology/schemas/cx-biological-organisation-instance.schema.json",
+  "title": "CX computational biological organisation instance",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "instance_id",
+    "title",
+    "substrate_class",
+    "layers",
+    "entities",
+    "relations",
+    "concept_mappings",
+    "scope_statement"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "instance_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "substrate_class": {
+      "type": "string",
+      "minLength": 3
+    },
+    "layers": {
+      "type": "object",
+      "required": [
+        "world",
+        "formal_model",
+        "implementation",
+        "execution_substrate"
+      ],
+      "properties": {
+        "world": {
+          "$ref": "#/$defs/layer"
+        },
+        "formal_model": {
+          "$ref": "#/$defs/layer"
+        },
+        "implementation": {
+          "$ref": "#/$defs/layer"
+        },
+        "execution_substrate": {
+          "$ref": "#/$defs/layer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "$ref": "#/$defs/relation"
+      }
+    },
+    "concept_mappings": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "concept",
+          "realisation",
+          "evidence",
+          "epistemic_status"
+        ],
+        "properties": {
+          "concept": {
+            "type": "string",
+            "minLength": 2
+          },
+          "realisation": {
+            "type": "string",
+            "minLength": 8
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 8
+          },
+          "epistemic_status": {
+            "enum": [
+              "defined-by-model",
+              "observed-in-run",
+              "inferred",
+              "hypothesised",
+              "not-represented",
+              "unresolved"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "scope_statement": {
+      "type": "string",
+      "minLength": 20
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "layer": {
+      "type": "object",
+      "required": [
+        "id",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "description": {
+          "type": "string",
+          "minLength": 12
+        }
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "System",
+            "Component",
+            "Environment",
+            "Boundary",
+            "Resource",
+            "Process",
+            "State",
+            "Population",
+            "Collective",
+            "InformationStructure",
+            "Constraint",
+            "Observation",
+            "Lineage",
+            "Signal",
+            "Channel",
+            "Encoding",
+            "Transduction",
+            "Representation",
+            "Decoder",
+            "Interpretation",
+            "CommunicationProcess",
+            "CapacityMeasure",
+            "FeedbackLoop",
+            "Task"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5
+        },
+        "attributes": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "source",
+        "predicate",
+        "target"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predicate": {
+          "enum": [
+            "partOf",
+            "inEnvironment",
+            "hasState",
+            "hasResource",
+            "transforms",
+            "interacts",
+            "boundedBy",
+            "maintains",
+            "produces",
+            "inherits",
+            "varies",
+            "selectedBy",
+            "memberOf",
+            "observedBy",
+            "encodes",
+            "emits",
+            "propagatesThrough",
+            "receivedBy",
+            "transduces",
+            "changesStateOf",
+            "decodes",
+            "interprets",
+            "usesFor",
+            "calibratesWith",
+            "feedsBackTo",
+            "hasCapacityMeasure",
+            "couplesWith"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }
