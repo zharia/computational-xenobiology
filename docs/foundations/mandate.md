@@ -47,6 +47,14 @@ At minimum, a model must specify:
 
 Not every environment requires a complete planetary model or every possible physical process. The model must be complete enough for its declared question, and omissions must not invalidate the conclusions drawn.
 
+## Biological-to-computational transfer
+
+Biology is a source of demonstrated organisational possibilities, not a universal blueprint for computational worlds. CX may abstract biological phenomena into formal principles and realise them through computational substrates, architectures, state spaces, geometries and timescales unlike terrestrial life. The transfer must distinguish phenomenon, organisational principle, mechanism, constraint, substrate, context and evidence.
+
+Constraints are not imported indiscriminately. Fundamental physical constraints apply when a model claims physical representation; mathematical and logical constraints follow from declared axioms; substrate-specific constraints apply only to relevant substrates; organisational constraints require a necessity argument; and empirical terrestrial regularities remain comparative evidence unless shown to be more general. Computational worlds have their own declared semantics and internal rules, which must be distinguished from implementation and host-hardware limits.
+
+The governing procedure is set out in [Biological-to-computational transfer](biological-to-computational-transfer.md). Its purpose is disciplined openness: preserve what biology teaches us about possible organisation without treating terrestrial mechanisms as the boundary of the possible.
+
 ## Relationship to life and biology
 
 Biology is indispensable to CX where living systems, prebiotic chemistry, ecological organisation or the possibility of life are relevant to the environment being investigated. Biological knowledge provides constraints, comparative evidence and a rich set of known mechanisms.
