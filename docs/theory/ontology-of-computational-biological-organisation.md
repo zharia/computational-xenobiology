@@ -271,7 +271,13 @@ Evolution need not optimise a fixed objective, proceed monotonically, or produce
 
 Interaction is a relation or process through which one system or component changes the state-transition possibilities of another. It may be direct or mediated, symmetric or asymmetric, reciprocal or one-way, local or non-local, instantaneous or delayed.
 
-Communication is a narrower candidate relation: a source-dependent perturbation is transmitted through a channel and changes a receiver state in a way that can affect a specified task or behaviour. Statistical dependence alone does not establish communication; functional use, alternative explanations and causal interventions matter.
+Communication is a source-dependent signal or perturbation made available through a channel and causally affecting a receiver-side state or process. A stronger claim of functional communication additionally requires evidence that the receiver uses the resulting distinction for a declared task or organisational process. Statistical dependence alone does not establish communication; causal pathways, alternative explanations and interventions matter.
+
+Communication is decomposed into source state, encoding, emission, propagation, reception, transduction, decoding, interpretation/use, response and possible feedback. These stages may be distributed, recurrent, parallel or omitted where explicitly declared. Transmission is not reception; reception is not transduction; transduction is not decoding; decoding is not functional interpretation.
+
+Communication capacity is not a single scalar. Models must distinguish physical/channel capacity, receiver transduction capacity, and functional interpretive capacity, measured at their respective boundaries. A high-capacity channel does not imply a high-capacity receptor or successful task-level use. Adaptive calibration may align initially incompatible source and receiver representations without making them identical. Reciprocal coupling and distributed processing are progressively stronger claims and do not imply shared consciousness or a new organism.
+
+The detailed typed concepts, mathematical scaffolds, relation signatures, causal criteria and counterexample tests are specified in the [ontology of communication and information coupling](ontology-of-communication-and-information-coupling.md).
 
 A collective is a higher-order organisation of interacting components or systems. Collective properties must be measured at the collective level and not inferred from the sum of component properties without analysis. Collective organisation does not imply that the collective is a single organism, possesses unified agency or has shared consciousness.
 
