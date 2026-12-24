@@ -1,50 +1,435 @@
 {
- "schema_version":"1.0.0","instance_id":"cellular-automaton-colony-v1","title":"Cellular-automaton replicating pattern",
- "substrate_class":"discrete lattice with synchronous local update function",
- "layers":{
-  "world":{"id":"world.ca-colony","description":"A lattice world in which spatially extended patterns persist, exchange field values and produce successor patterns."},
-  "formal_model":{"id":"model.cellular-automaton","description":"A discrete-time state-transition system with local neighbourhood update rules and pattern tracking."},
-  "implementation":{"id":"impl.ca-rust","description":"A Rust cellular-automaton engine stores lattice states and tracks pattern trajectories between updates."},
-  "execution_substrate":{"id":"substrate.native-runtime","description":"A native executable runs on CPU memory; these execution details are not assumed to be lattice-world properties."}
- },
- "entities":[
-  {"id":"pattern-a","type":"System","description":"A tracked spatiotemporal pattern with declared identity and successor criteria."},
-  {"id":"pattern-boundary","type":"Boundary","description":"A dynamically tracked contour separating pattern interior from exterior lattice sites."},
-  {"id":"field-budget","type":"Resource","description":"A lattice field whose local availability gates pattern maintenance and growth."},
-  {"id":"local-update","type":"Process","description":"The synchronous local update function that changes lattice values and pattern morphology."},
-  {"id":"lattice-state","type":"State","description":"The full lattice configuration and update index."},
-  {"id":"pattern-population","type":"Population","description":"Tracked patterns satisfying the membership and observation-window criteria."},
-  {"id":"pattern-code","type":"InformationStructure","description":"A measurable internal configuration associated with pattern features and successor similarity."},
-  {"id":"growth-limit","type":"Constraint","description":"Local update and field-threshold conditions constrain persistence and successor formation."},
-  {"id":"pattern-observer","type":"Observation","description":"A pattern tracker records contours, features and temporal successor associations."},
-  {"id":"pattern-b","type":"System","description":"A daughter pattern meeting the declared successor criterion after a split event."}
- ],
- "relations":[
-  {"source":"pattern-a","predicate":"boundedBy","target":"pattern-boundary"},
-  {"source":"pattern-a","predicate":"hasResource","target":"field-budget"},
-  {"source":"pattern-a","predicate":"maintains","target":"local-update"},
-  {"source":"local-update","predicate":"transforms","target":"field-budget"},
-  {"source":"pattern-a","predicate":"hasState","target":"lattice-state"},
-  {"source":"pattern-a","predicate":"produces","target":"pattern-b"},
-  {"source":"pattern-b","predicate":"inherits","target":"pattern-a"},
-  {"source":"pattern-b","predicate":"varies","target":"pattern-code"},
-  {"source":"pattern-a","predicate":"selectedBy","target":"growth-limit"},
-  {"source":"pattern-a","predicate":"memberOf","target":"pattern-population"},
-  {"source":"pattern-a","predicate":"observedBy","target":"pattern-observer"}
- ],
- "concept_mappings":[
-  {"concept":"cx:identity","realisation":"Pattern identity is continuity of a tracked spatiotemporal feature under a declared overlap and causal association rule.","evidence":"Tracker associates pattern masks across updates and records split and merge events.","epistemic_status":"defined-by-model"},
-  {"concept":"cx:boundary","realisation":"A time-varying contour over lattice sites defines pattern membership and exchange neighbourhood.","evidence":"Contour and neighbourhood membership are recomputed from each lattice state.","epistemic_status":"defined-by-model"},
-  {"concept":"cx:maintenance","realisation":"Local updates replenish or redistribute field values needed to preserve defining morphology.","evidence":"Perturbation runs record recovery or loss after local field depletion.","epistemic_status":"observed-in-run"},
-  {"concept":"cx:resource","realisation":"The field budget is a lattice quantity with declared local transfer and replenishment rules.","evidence":"Per-site field accounting is evaluated over update steps.","epistemic_status":"defined-by-model"},
-  {"concept":"cx:reproduction","realisation":"A pattern split yields a successor when each component meets a minimum persistence criterion.","evidence":"Tracker emits a parent-to-daughter event when split and persistence tests pass.","epistemic_status":"observed-in-run"},
-  {"concept":"cx:heredity","realisation":"Daughter patterns retain measurable structural features of the source pattern.","evidence":"Feature-vector similarity is calculated between source and daughter records.","epistemic_status":"inferred"},
-  {"concept":"cx:variation","realisation":"Local update perturbations generate measurable differences in daughter feature vectors.","evidence":"Daughter feature vectors are compared with the source across replicate runs.","epistemic_status":"observed-in-run"},
-  {"concept":"cx:selection","realisation":"Field thresholds and local update constraints produce differential persistence and daughter production.","evidence":"Persistence and successor rates are compared across feature classes and resource regimes.","epistemic_status":"inferred"},
-  {"concept":"cx:evolution","realisation":"Heritable feature distributions may shift across pattern successor cohorts.","evidence":"Cohort feature distributions are compared across multiple split events.","epistemic_status":"hypothesised"},
-  {"concept":"cx:collective","realisation":"Multiple patterns couple through overlapping update neighbourhoods and shared field dynamics.","evidence":"Collective measures are computed from interaction neighbourhoods and shared field effects.","epistemic_status":"defined-by-model"}
- ],
- "scope_statement":"Tests the same organisational vocabulary in a lattice dynamical system whose native entities are sites and fields rather than graph motifs and rewrite tokens.",
- "assumptions":["The lattice and update index are model-native.","Pattern identity is a declared tracker criterion rather than a primitive lattice fact."],
- "limitations":["Lattice locality is a substrate choice, not a universal CX assumption.","This is a model contract fixture, not a completed empirical simulation."]
+  "schema_version": "1.0.0",
+  "instance_id": "cellular-automaton-colony-v1",
+  "title": "Cellular-automaton replicating pattern",
+  "substrate_class": "discrete lattice with synchronous local update function",
+  "layers": {
+    "world": {
+      "id": "world.ca-colony",
+      "description": "A lattice world in which spatially extended patterns persist, exchange field values and produce successor patterns."
+    },
+    "formal_model": {
+      "id": "model.cellular-automaton",
+      "description": "A discrete-time state-transition system with local neighbourhood update rules and pattern tracking."
+    },
+    "implementation": {
+      "id": "impl.ca-rust",
+      "description": "A Rust cellular-automaton engine stores lattice states and tracks pattern trajectories between updates."
+    },
+    "execution_substrate": {
+      "id": "substrate.native-runtime",
+      "description": "A native executable runs on CPU memory; these execution details are not assumed to be lattice-world properties."
+    }
+  },
+  "entities": [
+    {
+      "id": "pattern-a",
+      "type": "System",
+      "description": "A tracked spatiotemporal pattern with declared identity and successor criteria."
+    },
+    {
+      "id": "pattern-boundary",
+      "type": "Boundary",
+      "description": "A dynamically tracked contour separating pattern interior from exterior lattice sites."
+    },
+    {
+      "id": "field-budget",
+      "type": "Resource",
+      "description": "A lattice field whose local availability gates pattern maintenance and growth."
+    },
+    {
+      "id": "local-update",
+      "type": "Process",
+      "description": "The synchronous local update function that changes lattice values and pattern morphology."
+    },
+    {
+      "id": "lattice-state",
+      "type": "State",
+      "description": "The full lattice configuration and update index."
+    },
+    {
+      "id": "pattern-population",
+      "type": "Population",
+      "description": "Tracked patterns satisfying the membership and observation-window criteria."
+    },
+    {
+      "id": "pattern-code",
+      "type": "InformationStructure",
+      "description": "A measurable internal configuration associated with pattern features and successor similarity."
+    },
+    {
+      "id": "growth-limit",
+      "type": "Constraint",
+      "description": "Local update and field-threshold conditions constrain persistence and successor formation."
+    },
+    {
+      "id": "pattern-observer",
+      "type": "Observation",
+      "description": "A pattern tracker records contours, features and temporal successor associations."
+    },
+    {
+      "id": "pattern-b",
+      "type": "System",
+      "description": "A daughter pattern meeting the declared successor criterion after a split event."
+    },
+    {
+      "id": "lattice-receiver",
+      "type": "System",
+      "description": "Independent receiver system with its own internal representational state.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-signal",
+      "type": "Signal",
+      "description": "Spatiotemporal lattice perturbation emitted into local-update channel.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-channel",
+      "type": "Channel",
+      "description": "Local lattice propagation path with neighbourhood, update-order and noise constraints.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-encoding",
+      "type": "Encoding",
+      "description": "Source-state to signal-pattern mapping.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-transduction",
+      "type": "Transduction",
+      "description": "Local transition converts received pattern into receiver-accessible lattice state.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-representation",
+      "type": "Representation",
+      "description": "Receiver-accessible pattern used for inference.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-decoder",
+      "type": "Process",
+      "description": "Receiver process maps internal pattern to a task-relevant distinction.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-interpretation",
+      "type": "Process",
+      "description": "Receiver process uses decoded distinction for a declared coordination task.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-task",
+      "type": "Task",
+      "description": "Coordinate a shared resource-search or hazard-avoidance response.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-cap-channel",
+      "type": "CapacityMeasure",
+      "description": "Operational channel-capacity estimate under declared model constraints.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-cap-transduction",
+      "type": "CapacityMeasure",
+      "description": "Detection and conversion rate/fidelity at receiver transduction boundary.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-cap-interpretation",
+      "type": "CapacityMeasure",
+      "description": "Task-relative decision accuracy, latency and expected loss.",
+      "attributes": {}
+    },
+    {
+      "id": "lattice-feedback",
+      "type": "FeedbackLoop",
+      "description": "Receiver response changes later source signalling or channel state.",
+      "attributes": {}
+    }
+  ],
+  "relations": [
+    {
+      "source": "pattern-a",
+      "predicate": "boundedBy",
+      "target": "pattern-boundary"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "hasResource",
+      "target": "field-budget"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "maintains",
+      "target": "local-update"
+    },
+    {
+      "source": "local-update",
+      "predicate": "transforms",
+      "target": "field-budget"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "hasState",
+      "target": "lattice-state"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "produces",
+      "target": "pattern-b"
+    },
+    {
+      "source": "pattern-b",
+      "predicate": "inherits",
+      "target": "pattern-a"
+    },
+    {
+      "source": "pattern-b",
+      "predicate": "varies",
+      "target": "pattern-code"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "selectedBy",
+      "target": "growth-limit"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "memberOf",
+      "target": "pattern-population"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "observedBy",
+      "target": "pattern-observer"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "encodes",
+      "target": "lattice-encoding"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "emits",
+      "target": "lattice-signal"
+    },
+    {
+      "source": "lattice-signal",
+      "predicate": "propagatesThrough",
+      "target": "lattice-channel"
+    },
+    {
+      "source": "lattice-signal",
+      "predicate": "receivedBy",
+      "target": "lattice-receiver"
+    },
+    {
+      "source": "lattice-transduction",
+      "predicate": "transduces",
+      "target": "lattice-signal"
+    },
+    {
+      "source": "lattice-transduction",
+      "predicate": "changesStateOf",
+      "target": "lattice-receiver"
+    },
+    {
+      "source": "lattice-decoder",
+      "predicate": "decodes",
+      "target": "lattice-representation"
+    },
+    {
+      "source": "lattice-interpretation",
+      "predicate": "interprets",
+      "target": "lattice-representation"
+    },
+    {
+      "source": "lattice-interpretation",
+      "predicate": "usesFor",
+      "target": "lattice-task"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "calibratesWith",
+      "target": "lattice-receiver"
+    },
+    {
+      "source": "lattice-receiver",
+      "predicate": "feedsBackTo",
+      "target": "pattern-a"
+    },
+    {
+      "source": "lattice-channel",
+      "predicate": "hasCapacityMeasure",
+      "target": "lattice-cap-channel"
+    },
+    {
+      "source": "lattice-transduction",
+      "predicate": "hasCapacityMeasure",
+      "target": "lattice-cap-transduction"
+    },
+    {
+      "source": "lattice-interpretation",
+      "predicate": "hasCapacityMeasure",
+      "target": "lattice-cap-interpretation"
+    },
+    {
+      "source": "pattern-a",
+      "predicate": "couplesWith",
+      "target": "lattice-receiver"
+    }
+  ],
+  "concept_mappings": [
+    {
+      "concept": "cx:identity",
+      "realisation": "Pattern identity is continuity of a tracked spatiotemporal feature under a declared overlap and causal association rule.",
+      "evidence": "Tracker associates pattern masks across updates and records split and merge events.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:boundary",
+      "realisation": "A time-varying contour over lattice sites defines pattern membership and exchange neighbourhood.",
+      "evidence": "Contour and neighbourhood membership are recomputed from each lattice state.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:maintenance",
+      "realisation": "Local updates replenish or redistribute field values needed to preserve defining morphology.",
+      "evidence": "Perturbation runs record recovery or loss after local field depletion.",
+      "epistemic_status": "observed-in-run"
+    },
+    {
+      "concept": "cx:resource",
+      "realisation": "The field budget is a lattice quantity with declared local transfer and replenishment rules.",
+      "evidence": "Per-site field accounting is evaluated over update steps.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:reproduction",
+      "realisation": "A pattern split yields a successor when each component meets a minimum persistence criterion.",
+      "evidence": "Tracker emits a parent-to-daughter event when split and persistence tests pass.",
+      "epistemic_status": "observed-in-run"
+    },
+    {
+      "concept": "cx:heredity",
+      "realisation": "Daughter patterns retain measurable structural features of the source pattern.",
+      "evidence": "Feature-vector similarity is calculated between source and daughter records.",
+      "epistemic_status": "inferred"
+    },
+    {
+      "concept": "cx:variation",
+      "realisation": "Local update perturbations generate measurable differences in daughter feature vectors.",
+      "evidence": "Daughter feature vectors are compared with the source across replicate runs.",
+      "epistemic_status": "observed-in-run"
+    },
+    {
+      "concept": "cx:selection",
+      "realisation": "Field thresholds and local update constraints produce differential persistence and daughter production.",
+      "evidence": "Persistence and successor rates are compared across feature classes and resource regimes.",
+      "epistemic_status": "inferred"
+    },
+    {
+      "concept": "cx:evolution",
+      "realisation": "Heritable feature distributions may shift across pattern successor cohorts.",
+      "evidence": "Cohort feature distributions are compared across multiple split events.",
+      "epistemic_status": "hypothesised"
+    },
+    {
+      "concept": "cx:collective",
+      "realisation": "Multiple patterns couple through overlapping update neighbourhoods and shared field dynamics.",
+      "evidence": "Collective measures are computed from interaction neighbourhoods and shared field effects.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:communication",
+      "realisation": "lattice substrate realisation for communication.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:signal",
+      "realisation": "lattice substrate realisation for signal.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:encoding",
+      "realisation": "lattice substrate realisation for encoding.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:channel",
+      "realisation": "lattice substrate realisation for channel.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:transduction",
+      "realisation": "lattice substrate realisation for transduction.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:decoding",
+      "realisation": "lattice substrate realisation for decoding.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:interpretation",
+      "realisation": "lattice substrate realisation for interpretation.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:physical-channel-capacity",
+      "realisation": "lattice substrate realisation for physical channel capacity.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:transduction-capacity",
+      "realisation": "lattice substrate realisation for transduction capacity.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:functional-interpretive-capacity",
+      "realisation": "lattice substrate realisation for functional interpretive capacity.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:adaptive-calibration",
+      "realisation": "lattice substrate realisation for adaptive calibration.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:reciprocal-coupling",
+      "realisation": "lattice substrate realisation for reciprocal coupling.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    },
+    {
+      "concept": "cx:distributed-processing",
+      "realisation": "lattice substrate realisation for distributed processing.",
+      "evidence": "Defined by the fixture model and checked by schema plus relation-signature validation; not an empirical biological observation.",
+      "epistemic_status": "defined-by-model"
+    }
+  ],
+  "scope_statement": "Tests the same organisational vocabulary in a lattice dynamical system whose native entities are sites and fields rather than graph motifs and rewrite tokens.",
+  "assumptions": [
+    "The lattice and update index are model-native.",
+    "Pattern identity is a declared tracker criterion rather than a primitive lattice fact."
+  ],
+  "limitations": [
+    "Lattice locality is a substrate choice, not a universal CX assumption.",
+    "This is a model contract fixture, not a completed empirical simulation."
+  ]
 }
