@@ -16,6 +16,11 @@
 12. **Discovery orientation:** exploration must be tied to scientific questions and interpretable outcomes, not merely visual novelty or computational complexity.
 13. **Responsible investigation:** assess ethical, environmental, biosafety, biosecurity, legal and dual-use implications where relevant.
 
+14. **Biological-to-computational openness:** transfer biological concepts through explicit abstraction and necessity analysis. Do not assume terrestrial mechanisms, substrates, geometries, timescales or organisational forms are universal. Distinguish world-internal rules from implementation and physical execution constraints.
+
 ## A practical consequence
 
 A visually convincing world with arbitrary rules is not a realistic CX environment. A comparatively simple model with explicit constraints, defensible assumptions and a meaningful scientific question may be. Fidelity is judged against the research purpose and the evidence, not the spectacle of the rendering.
+
+
+The [biological-to-computational transfer framework](biological-to-computational-transfer.md) operationalises this principle. It requires traceability from biological evidence through abstraction and formalisation to computational realisation and validation.
