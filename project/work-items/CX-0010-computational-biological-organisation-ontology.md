@@ -58,6 +58,7 @@ Depends on the shared knowledge semantics (CX-0006), environment ontology (CX-00
 ## Outputs
 
 - [Ontology of computationally realised biological organisation](../../docs/theory/ontology-of-computational-biological-organisation.md)
+- [Ontology of communication and information coupling](../../docs/theory/ontology-of-communication-and-information-coupling.md) (companion domain module; tracked separately under CX-0011)
 - [Machine-readable interchange specification](../../docs/methods/biological-organisation-interchange.md)
 - Vocabulary, schema and validation fixtures under data/ontologies, data/schemas and data/validation/biological-organisation.
 
@@ -71,3 +72,9 @@ Depends on the shared knowledge semantics (CX-0006), environment ontology (CX-00
 - Added executable graph-rewrite and cellular-automaton test worlds. Both run perturbation recovery, resource consumption, guarded successor production, inheritance, mutation, differential propagation and collective coupling checks.
 - Cross-substrate fixtures express the same ten organisational concepts without equating their native resources or mechanics. This validates interchange portability, not dynamic equivalence or life.
 - External semantic review and executable model integration remain open.
+
+
+### 2026-12-24 — communication ontology integration
+- Added a companion communication ontology rather than overloading the general biological-organisation module with mechanism-specific detail.
+- Extended the shared vocabulary and instance schema additively with communication concepts, typed channel-chain relations and capacity-measure entities; existing organisational fixtures retain their v1.0.0 instance contract.
+- Linked the communication module from the parent ontology and theory index. Communication-specific cross-substrate fixtures and external review are tracked separately in CX-0011.
