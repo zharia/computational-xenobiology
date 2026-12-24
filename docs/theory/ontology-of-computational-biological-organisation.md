@@ -1,6 +1,6 @@
 # Ontology of computationally realised biological organisation
 
-**Status:** Proposed domain ontology v0.1. **Maturity:** conceptual specification; not yet a validated formal ontology or executable schema.
+**Status:** Proposed domain ontology v0.2. **Maturity:** conceptual specification with a machine-readable interchange layer; external semantic review and dynamic validation remain outstanding.
 
 ## 1. Purpose and scope
 
