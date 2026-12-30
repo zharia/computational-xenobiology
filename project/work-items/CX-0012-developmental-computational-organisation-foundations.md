@@ -2,7 +2,7 @@
 id: CX-0012
 title: Define primitive ontology and dynamical semantics for CX-DCO
 type: research
-status: proposed
+status: in-review
 priority: high
 workstream: WS-DCO
 milestone: M-004
@@ -52,18 +52,18 @@ This work establishes the foundational specification before a large simulator or
 
 ## Acceptance criteria
 
-- [ ] CX-DCO programme boundary and relation to the CX mandate are explicit.
-- [ ] Primitive ontology and identity criteria are specified.
-- [ ] Continuous relationship dynamics and discrete structural transitions have explicit semantics.
-- [ ] Update timing, asynchronous execution and causal locality are addressed.
-- [ ] Structural rewrite operations and their composition requirements are defined.
-- [ ] Higher-order interaction and irreducibility are operationally distinguished from pairwise simulation.
-- [ ] Dimensionality concepts, estimators, limitations and intervention criteria are documented.
-- [ ] Energy/resource balance and structural lifecycle costs are specified without conflating abstract and physical quantities.
-- [ ] Developmental history has an explicit representation and testable behavioural consequence.
-- [ ] A minimal executable model contract and matched experimental protocol are specified.
-- [ ] Falsification conditions, uncertainty and known limitations are documented.
-- [ ] Relevant literature has been critically mapped and bibliographic metadata checked.
+- [x] CX-DCO programme boundary and relation to the CX mandate are explicit.
+- [x] Primitive ontology and identity criteria are specified.
+- [x] Continuous relationship dynamics and discrete structural transitions have explicit semantics.
+- [x] Update timing, asynchronous execution and causal locality are addressed.
+- [x] Structural rewrite operations and their composition requirements are defined.
+- [x] Higher-order interaction and irreducibility are operationally distinguished from pairwise simulation.
+- [x] Dimensionality concepts, estimators, limitations and intervention criteria are documented.
+- [x] Energy/resource balance and structural lifecycle costs are specified without conflating abstract and physical quantities.
+- [x] Developmental history has an explicit representation and testable behavioural consequence.
+- [x] A minimal executable model contract and matched experimental protocol are specified.
+- [x] Falsification conditions, uncertainty and known limitations are documented.
+- [ ] Relevant literature has been critically mapped and bibliographic metadata checked source-by-source.
 
 ## Dependencies and risks
 
@@ -83,10 +83,11 @@ Principal risks:
 - [CX-DCO research specification](../../docs/research/developmental-computational-organisation.md)
 - [CX-DCO workstream](../workstreams/developmental-computational-organisation.md)
 - [M-004 milestone](../milestones/M-004-developmental-computational-organisation.md)
-- Primitive ontology and transition-semantics specification.
-- Dimensionality measurement and intervention protocol.
-- Resource-accounting specification.
-- Minimal executable model contract and experiment protocol.
+- [Primitive ontology and hybrid transition semantics](../../docs/methods/dco-primitive-ontology-and-hybrid-semantics.md).
+- [Dimensionality measurement and intervention protocol](../../docs/protocols/dco-dimensionality-measurement.md).
+- [Resource-accounting specification](../../docs/protocols/dco-resource-accounting.md).
+- [Minimal model contract and experiment protocol](../../docs/protocols/dco-minimal-model-and-experiment-protocol.md).
+- [Critical CX-DCO literature map](../../docs/library/developmental-computational-organisation.md).
 
 ## Progress log
 
@@ -96,3 +97,16 @@ Principal risks:
 - Translated the reviewed research foundations into a staged programme covering ontology, hybrid dynamics, structural rewriting, emergent dimensionality, energetic constraints, environmental sensing, developmental learning and later physical realisation.
 - Preserved resource accounting in the primitive model while delaying experimental scarcity until the dedicated energetic stage.
 - Defined M-004 as the initial foundations milestone. Programme definition is complete as documentation; the technical research deliverables remain proposed and uncompleted.
+
+
+### 2026-12-30 — formal specification and protocol delivery
+
+- Completed the primitive relational ontology: entity and relationship state, higher-order relationship objects, retained history, resource accounts and environmental coupling.
+- Specified hybrid continuous/discrete transitions, local asynchronous event semantics, reset rules, event conflicts and validity invariants.
+- Made causal locality explicit without coordinates. Relationship formation requires a declared environmental opportunity or existing causal pathway; an all-pairs connection oracle is excluded.
+- Defined higher-order irreducibility relative to a declared pairwise comparator class with matched auxiliary-state, latency, structural and resource budgets.
+- Added distinct relational, spectral, dynamical, intrinsic, topological and fractal dimension measures, with perturbation-response criteria and a causal feedback ablation.
+- Added model-native resource balance, physical energy/exergy distinctions, structural lifecycle costs and viability controls. Variational free energy remains separate and optional.
+- Specified CX-DCO-M0, candidate hybrid dynamics, matched conditions, verification properties, provenance and falsification conditions. The model is specified; no executable simulator is claimed by this work item.
+- Added a critical literature map and identified asynchronous causal graph rewriting as a close 2026 preprint precedent. Full source-by-source bibliographic verification remains open.
+- Documentary acceptance criteria are complete. This work item remains in review pending literature metadata verification and repository-wide checks.
