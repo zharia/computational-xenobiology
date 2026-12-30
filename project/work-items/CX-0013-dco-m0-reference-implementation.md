@@ -55,8 +55,9 @@ Implement the bounded CX-DCO-M0 Stage 1 reference substrate defined by the CX-00
 - [x] Shared model-native resources have atomic debits, a ledger and a balance residual; physical energy is not inferred.
 - [x] Event histories carry provenance and causal-parent references, and run records disclose model limitations.
 - [x] Deterministic replay, label relabelling, numerical step refinement, schedule-order variation, resource failure and perturbation tests are included.
-- [x] Twelve core contract tests and three additional population-size, RK4-refinement and update-semantics tests passed locally.
-- [ ] The repository's GitHub Actions workflow passes with the new test step.
+- [x] Fourteen core contract tests and three additional population-size, RK4-refinement and update-semantics tests are included.
+- [ ] The expanded 17-test suite passes in the repository's GitHub Actions workflow.
+- [ ] The implementation and test evidence are independently reviewed.
 - [ ] Independent review confirms that the implementation conforms to the formal and experimental contract.
 - [ ] Independent review of population-size, step-refinement and schedule-sensitivity evidence is completed before Stage 1 is declared complete.
 
@@ -84,5 +85,5 @@ The environment is an abstract test fixture, not a CX-WLD/CX-ENV world. The exec
 
 - Implemented CX-DCO-M0 version 0.1.0 as a standard-library Python reference prototype.
 - Added six matched conditions, explicit opportunity-based topology growth, continuous pairwise relationship state, asynchronous and synchronous state-event semantics, a shared resource ledger, perturbations and JSON run records.
-- Added 12 core contract tests and three separate scaling/refinement tests covering 3/6/12-entity fixtures, successive RK4 step halvings and the observable synchronous/asynchronous timing distinction.
+- Expanded the core suite to 14 tests with causal-parent referential integrity, explicit environmental source events and rejection of non-finite model inputs. The separate three-test scaling/refinement suite continues to cover 3/6/12-entity fixtures, successive RK4 step halvings and the observable synchronous/asynchronous timing distinction. The expanded suite is pending its CI run.
 - Integrated the test script into the repository workflow; CI and independent review remain pending.

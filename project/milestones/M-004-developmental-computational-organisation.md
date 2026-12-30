@@ -35,7 +35,7 @@ This milestone establishes the substrate and its test contract. It does not comp
 - [x] Resource accounting is explicit and consistent; model-native units are not misrepresented as joules.
 - [x] The environmental interface is explicit, and the abstract M0 test fixture is distinguished from subsequent xenomorphic environment integration.
 - [x] A minimal executable model specification and reproducible experiment protocol are documented.
-- [x] A bounded CX-DCO-M0 executable reference prototype and 12-test contract suite have been produced.
+- [x] A bounded CX-DCO-M0 executable reference prototype and a 17-test contract/scaling suite have been produced.
 - [ ] Repository CI passes for the M0 implementation and documentation changes.
 - [ ] Independent review confirms the executable implementation against the model contract.
 - [x] Major assumptions, alternatives, failure modes and unresolved questions are documented.
@@ -52,4 +52,4 @@ CX-0010 computational biological-organisation ontology; CX-0011 communication an
 
 ## Review note — 2026-12-30
 
-The CX-0012 formal ontology, dimensionality protocol, resource-accounting protocol, minimal-model experiment contract and literature map have been drafted and linked. CX-DCO-M0 version 0.1.0 has now been implemented as a bounded executable prototype with 15 local tests passing across the core and scaling/refinement test scripts. M-004 remains in review pending CI, independent implementation review, source-by-source bibliographic verification and repository-wide checks. No environment-coupled study, emergent dimensionality result or physical implementation is claimed.
+The CX-0012 formal ontology, dimensionality protocol, resource-accounting protocol, minimal-model experiment contract and literature map have been drafted and linked. CX-DCO-M0 version 0.1.0 has now been implemented as a bounded executable prototype. The original 15-test suite passed locally; subsequent event-provenance and input-validation hardening expanded it to 17 tests, which await the current CI result. M-004 remains in review pending CI, independent implementation review, source-by-source bibliographic verification and repository-wide checks. No environment-coupled study, emergent dimensionality result or physical implementation is claimed.
