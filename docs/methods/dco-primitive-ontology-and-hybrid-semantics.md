@@ -232,7 +232,7 @@ Two events may be applied concurrently only when their footprints are independen
 
 For simultaneous or near-simultaneous events, the implementation must either apply a declared deterministic ordering, resolve a joint event through an explicitly specified rule, or preserve the nondeterminism as part of the model.
 
-The scheduler's tie-breaking behaviour must be reproducible. Confluence should be tested where different valid rewrite orders are intended to lead to equivalent results. In non-terminating distributed systems, confluence alone may not guarantee that event timing and locations are independent of evaluation order. Where schedule-independent space-time histories are required, test the stronger space-time determinism conditions developed for asynchronous graph-rewriting systems. Non-confluent cases are not automatically invalid, but their path dependence must be visible.
+The scheduler's tie-breaking behaviour must be reproducible. Confluence should be tested where different valid rewrite orders are intended to lead to equivalent results. In non-terminating distributed systems, confluence alone may not guarantee that event timing and locations are independent of evaluation order. Arrighi, Costes, Dowek and Maignan's 2026 work on space-time deterministic graph rewriting develops local conditions under which asynchronous rule applications yield well-determined events independently of application order. Where schedule-independent space-time histories are required, test those stronger space-time determinism conditions rather than relying on confluence alone. Non-confluent cases are not automatically invalid, but their path dependence must be visible.
 
 ### 4.6 State continuity across structural changes
 
@@ -455,6 +455,7 @@ A CX-DCO model claiming conformance to this specification must provide:
 - Mosterman, P. J. and Biswas, G. (1997), [Formal Specifications for Hybrid Dynamical Systems](https://ijcai.org/proceedings/1997/84).
 - Arrighi, P. and Dowek, G. (2013), [Causal Graph Dynamics](https://doi.org/10.1016/j.ic.2012.10.019).
 - Arrighi, P., Costes, M. and Maignan, L. (2026), [Causal Graph Rewriting](https://arxiv.org/abs/2609.25188), arXiv:2609.25188, preprint. Asynchronous local rules on directed acyclic graphs, with edges encoding dependencies and locality.
+- Arrighi, P., Costes, M., Dowek, G. and Maignan, L. (2026), [Space-Time Deterministic Graph Rewriting](https://ceur-ws.org/Vol-4338/GCM-invited3.pdf), Joint Proceedings of the STAF 2026 Workshops, CEUR Workshop Proceedings, vol. 4338. Develops conditions for well-defined space-time events under asynchronous local rewriting.
 - Ehrig, H., Ehrig, K., Prange, U. and Taentzer, G. (2006), [Fundamentals of Algebraic Graph Transformation](https://doi.org/10.1007/3-540-31188-2).
 - Jones, I., Swan, J. and Giansiracusa, J. (2024), [Algebraic Dynamical Systems in Machine Learning](https://doi.org/10.1007/s10485-023-09762-9).
 - Grattarola, D., Livi, L. and Alippi, C. (2021), [Learning Graph Cellular Automata](https://papers.nips.cc/paper_files/paper/2021/hash/af87f7cdcda223c41c3f3ef05a3aaeea-Abstract.html).
