@@ -17,13 +17,15 @@ tags: [developmental-computation, hybrid-dynamics, graph-rewriting, emergent-dim
 
 # Objective
 
-Produce a formal and experimentally operational foundation for developmental computational organisation: an energetically constrained, self-organising substrate in which discrete computational entities, continuous relational states and higher-order structures can co-evolve without a prescribed geometry.
+Produce a formal and experimentally operational foundation for CX-DCO as a cross-cutting enabling programme: a candidate resource-constrained computational substrate in which discrete entities, continuous relational states and higher-order structures can co-evolve without prescribed geometry, with an explicit interface to environmental conditions.
+
+CX-0012 establishes the substrate semantics and a bounded abstract test fixture. It does not claim to complete the environment-coupled programme. The later CX investigation must couple the substrate to specified xenomorphic environments and examine how those environments shape its development.
 
 ## Rationale
 
 The CX-DCO programme proposes that the computational substrate itself develops. That proposition requires more than a conceptual architecture. Its ontology, transition semantics, causal constraints, dimensionality claims and resource accounting must be precise enough to support controlled experiments and falsification.
 
-This work establishes the foundational specification before a large simulator or physical implementation is attempted.
+This work establishes the foundational specification before a large simulator or physical implementation is attempted. The substrate is deliberately portable so that it can later be compared across environments; that portability is a methodological property, not an exemption from CX's environment-first mandate. The initial abstract fixture isolates the model's own dynamics. Later environment-coupled research will use explicit CX-WLD/CX-ENV models.
 
 ## Scope
 
@@ -36,6 +38,7 @@ This work establishes the foundational specification before a large simulator or
 - Operational distinctions between relational geometry, spectral dimension, dynamical dimension, topological dimension and fractal dimension.
 - Measurement limitations, estimator uncertainty and an intervention protocol for testing dimensionality feedback.
 - Resource state and accounting interfaces from the primitive ontology.
+- An explicit environmental-coupling interface and a declared distinction between the abstract M0 test fixture and later specified xenomorphic environments.
 - Distinction between model-native resources, physical energy/power/exergy/dissipation and variational free energy.
 - Minimal model specification, experimental controls, falsification conditions and reproducibility requirements.
 - Alignment with CX-0010, CX-0011, CX-0005 and CX-0007.
@@ -52,7 +55,8 @@ This work establishes the foundational specification before a large simulator or
 
 ## Acceptance criteria
 
-- [x] CX-DCO programme boundary and relation to the CX mandate are explicit.
+- [x] CX-DCO is defined as a cross-cutting enabling programme, subordinate to the environment-first CX mandate and six-domain taxonomy.
+- [x] The distinction between foundational abstract tests and subsequent environment-coupled investigation is explicit.
 - [x] Primitive ontology and identity criteria are specified.
 - [x] Continuous relationship dynamics and discrete structural transitions have explicit semantics.
 - [x] Update timing, asynchronous execution and causal locality are addressed.
@@ -108,5 +112,6 @@ Principal risks:
 - Added distinct relational, spectral, dynamical, intrinsic, topological and fractal dimension measures, with perturbation-response criteria and a causal feedback ablation.
 - Added model-native resource balance, physical energy/exergy distinctions, structural lifecycle costs and viability controls. Variational free energy remains separate and optional.
 - Specified CX-DCO-M0, candidate hybrid dynamics, matched conditions, verification properties, provenance and falsification conditions. The model is specified; no executable simulator is claimed by this work item.
+- Clarified the programme hierarchy and the staged relation between the portable substrate, the abstract M0 test fixture and later environment-coupled studies using specified xenomorphic environments.
 - Added a critical literature map covering hybrid dynamics, graph rewriting, higher-order systems, dimensionality measurement and thermodynamics. Distinguished the 2026 asynchronous causal graph-rewriting preprint from the separate 2026 space-time-deterministic graph-rewriting workshop paper, and added schedule-independence testing to the M0 protocol. Full source-by-source bibliographic verification remains open.
 - Documentary acceptance criteria are complete. This work item remains in review pending literature metadata verification and repository-wide checks.

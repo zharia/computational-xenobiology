@@ -8,9 +8,9 @@ status: in-review
 
 ## Outcome
 
-A formally specified and critically testable foundation for the CX-DCO research programme, sufficient to support a minimal executable substrate and the first controlled structural experiments.
+A formally specified and critically testable foundation for CX-DCO as a cross-cutting enabling programme: a candidate computational-organisational substrate, its hybrid structural semantics and its explicit interface to environmental conditions. The foundation must be sufficient to support a minimal executable substrate and the first controlled structural experiments.
 
-This milestone establishes the research foundations. It does not require a complete artificial nervous system, a claim of emergent intelligence, or a physical hardware implementation.
+This milestone establishes the substrate and its test contract. It does not complete the wider environment-coupled CX-DCO programme, require a complete artificial nervous system, establish that the substrate is an organism, claim emergent intelligence, or require a physical hardware implementation. A minimal abstract environment is a test fixture; subsequent research must couple the substrate to specified xenomorphic environment models.
 
 ## Scope
 
@@ -19,6 +19,7 @@ This milestone establishes the research foundations. It does not require a compl
 - Structural rewriting, locality and causal propagation constraints.
 - Operational distinctions and measurement plan for emergent relational geometry and dimensionality.
 - Resource accounting interfaces present from the primitive model, with explicit distinction between abstract resources and physical thermodynamics.
+- An explicit environmental-coupling interface, distinguishing the M0 abstract test fixture from later integration with CX-WLD/CX-ENV environment models.
 - Minimal experimental design, controls, measurements, falsification conditions and reproducibility requirements.
 
 ## Exit criteria
@@ -32,6 +33,7 @@ This milestone establishes the research foundations. It does not require a compl
 - [x] Dimensionality concepts are distinguished, operationalised and linked to multiple suitable diagnostics.
 - [x] A causal intervention is specified to test whether emergent relational organisation influences later dynamics.
 - [x] Resource accounting is explicit and consistent; model-native units are not misrepresented as joules.
+- [x] The environmental interface is explicit, and the abstract M0 test fixture is distinguished from subsequent xenomorphic environment integration.
 - [ ] A minimal executable model specification and reproducible experiment protocol are pending independent review.
 - [x] Major assumptions, alternatives, failure modes and unresolved questions are documented.
 
