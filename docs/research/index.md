@@ -16,7 +16,7 @@ The terrestrial comparative foundations are documented in the [critical review o
 
 ## Developmental computational organisation
 
-CX-DCO investigates how a computationally realised nervous or nervous-like system could develop as an evolving organisational medium in a scientifically constrained xenomorphic environment. Its foundations cover hybrid discrete-continuous dynamics, structural rewriting, higher-order interactions, emergent geometry and dimensionality, energetic/resource constraints, environmental sensing and developmental persistence. The [programme specification](developmental-computational-organisation.md) defines its research boundary, staged sequence, experimental controls and initial literature map.
+CX-DCO is a cross-cutting enabling programme that develops a candidate computational substrate for studying how organisation can arise and change under environmental constraints. It is not a seventh core domain, a theory of life or a prescribed nervous-system architecture. Its CX contribution lies in coupling the developing substrate to specified xenomorphic environments and, as the model matures, comparing how different environments shape its development. Its foundations cover hybrid discrete-continuous dynamics, structural rewriting, higher-order interactions, emergent geometry and dimensionality, resource constraints, environmental sensing and developmental persistence. The [programme specification](developmental-computational-organisation.md) sets out its role, interfaces, staged coupling strategy, research boundary, experimental controls and initial literature map.
 
 ## Life history, mortality and persistence
 

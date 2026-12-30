@@ -12,11 +12,17 @@ A programme describes a coherent area of inquiry; its existence does not imply t
 | CX-ENV | Environmental dynamics | Explain the coupled physical, chemical and geological behaviour of environments. |
 | CX-LIF | Possible life systems | Investigate life and ecological organisation under unfamiliar environmental conditions and across unfamiliar scales. |
 | CX-COM | Xenomorphic communication and information coupling | Model environment-dependent information exchange, biological transduction, adaptive decoding and collective information processing. |
-| CX-DCO | Developmental computational organisation | Investigate the emergence of computational organisation in resource-constrained, environmentally coupled substrates. |
+| CX-DCO | Developmental computational organisation | Develop a reusable candidate substrate for studying how computational organisation develops under distinct xenomorphic environmental constraints. |
 | CX-EXP | Computational exploration | Explore model behaviour systematically and derive testable hypotheses. |
 | CX-MOD | Models and methods | Establish trustworthy mathematical, numerical and validation methods. |
 | CX-DAT | Data and provenance | Make environmental knowledge traceable, comparable and reusable. |
 | CX-GOV | Research integrity and governance | Maintain scope discipline, evidential standards and accountable research practice. |
+
+## How the programmes connect
+
+The programmes are coordinated around the environment-first mandate, not treated as independent disciplinary silos. CX-WLD defines the world under investigation; CX-ENV characterises the processes, gradients and perturbations that make it behave as it does. CX-DCO can then provide a candidate model of computational organisation whose development is constrained by those environmental conditions.
+
+The remaining connections depend on the scientific question. CX-LIF is relevant when the study asks whether an organisation has biological or life-like properties; it is not a presumption built into DCO. CX-COM is relevant where signal generation, transmission, sensing, transduction or reciprocal information coupling is investigated. CX-EXP provides controlled exploration and comparison, while CX-MOD provides formal and validation methods. CX-DAT and CX-GOV maintain traceability, evidence discipline and scope integrity across the work.
 
 ## CX-WLD — Xenomorphic worlds
 
@@ -87,24 +93,41 @@ CX-COM is a cross-cutting programme, not a new core research domain. It connects
 
 ## CX-DCO — Developmental computational organisation
 
-**Objective:** Investigate how a computationally realised nervous or nervous-like system could develop as an evolving organisational medium within a scientifically constrained xenomorphic environment.
+**Objective:** Develop and investigate a candidate reusable computational substrate for studying how organisation can arise, persist and change through endogenous relational and dynamical processes under declared environmental constraints.
 
-CX-DCO is a cross-cutting programme, not a new core research domain. It connects possible life and ecological organisation (CX-LIF), computational exploration (CX-EXP), and models and methods (CX-MOD), with a direct interface to CX-COM where sensing, signalling and information coupling are involved. Its subject is the development of the computational substrate itself: discrete entities, continuous relational dynamics, higher-order interactions, emergent geometry and dimensionality, resource economy, environmental sensing and persistent functional specialisation.
+CX-DCO is a cross-cutting enabling programme, not a seventh core research domain and not the centre of CX. Its subject is the development of computational organisation itself: discrete entities, continuous relational dynamics, higher-order interactions, structural change, emergent geometry and dimensionality, resource economy, environmental sensing and persistent functional capabilities. It does not prescribe a nervous system or assume that the resulting substrate is an organism. Nervous-like organisation is one possible functional outcome or application, not the programme's defining objective.
+
+**Its role within CX:** The substrate is a research instrument. CX-DCO contributes to the field when that instrument is used to investigate the relationship between organisation and a scientifically specified xenomorphic environment. The environment must materially constrain the substrate; where the model supports reciprocal effects, the organisation may also change environmental conditions. The scientific object is therefore the coupled environment–organisation system and its developmental history, not an abstract network in isolation.
+
+**Principal programme interfaces:**
+
+| CX programme | Relationship to CX-DCO |
+|---|---|
+| CX-WLD — Xenomorphic worlds | Supplies the specified world model, environmental structure, boundary conditions and relevant reservoirs or fields. |
+| CX-ENV — Environmental dynamics | Supplies the processes, signals, gradients, perturbations and resource dynamics that constrain development. |
+| CX-LIF — Possible life systems | Provides an application interface when the research question concerns possible biological or life-like organisation; DCO does not itself define or prove life. |
+| CX-COM — Communication and information coupling | Applies where signal channels, sensing, transduction, signalling or reciprocal information coupling are part of the model. |
+| CX-EXP — Computational exploration | Enables controlled experiments, parameter exploration and comparison across environments. |
+| CX-MOD — Models and methods | Supplies formal, numerical, verification, validation and uncertainty methods. |
+| CX-DAT / CX-GOV | Preserve provenance, reproducibility, evidential discipline and scope integrity. |
 
 **Representative questions:**
 - What is the minimum ontology for discrete computational entities, continuous stateful relationships, higher-order structures, developmental history, resources and environmental coupling?
 - How should continuous evolution, discrete state transitions and structural rewriting be combined under local causal constraints?
 - Can higher-order interactions provide capabilities that pairwise systems cannot reproduce under equivalent resource, latency, state and structural constraints?
 - Under what operational criteria can effective geometry and dimensionality be said to emerge from relational organisation?
-- How do resource acquisition, transfer, consumption, maintenance and dissipation alter structural development?
+- How do environmental resource sources, gradients, signals and perturbations alter structural development?
 - Can sensory specialisation and persistent computational capabilities emerge through environmental interaction without assigning fixed organs or modules?
+- Which organisational properties persist across distinct environments, and which are contingent on particular environmental conditions?
 - Which abstract principles can later be mapped faithfully to physical computational media?
 
-**Methods and outputs:** Hybrid dynamical systems; algebraic graph transformation; causal graph dynamics; compositional algebraic models; higher-order network methods; network geometry and spectral analysis; resource-flow and thermodynamic accounting; controlled developmental simulations; active-sensing experiments; reproducible model specifications and, later, physical realisation studies.
+**Comparative research strategy:** Once the minimal substrate semantics are sufficiently stable, use the same or explicitly controlled developmental rules in more than one specified environment model. Compare developmental trajectories, relational structures, effective geometry, sensing, resource viability, persistence and functional capability. Environmental differences must be documented and controlled well enough to support attribution; the same substrate must not be presumed to behave identically across worlds. This is an intended research strategy, not a claim that such comparative experiments have already been completed.
 
-**Scope discipline:** CX-DCO is not a general AI, AGI, consciousness-engineering or generic neural-network programme. It belongs centrally to CX when computational organisation is investigated as a possible form of biological or life-like organisation in a specified, scientifically constrained xenomorphic environment, or as a method for investigating such organisation. The environment must materially constrain the signals, resource conditions, substrate assumptions or predictions. Abstract resource units must not be represented as physical energy without a justified mapping. Complexity, self-organisation or adaptive behaviour alone does not establish life, agency or consciousness.
+**Methods and outputs:** Hybrid dynamical systems; algebraic graph transformation; causal graph dynamics; compositional algebraic models; higher-order network methods; network geometry and spectral analysis; resource-flow and thermodynamic accounting; controlled developmental simulations; active-sensing experiments; explicit environment-coupling interfaces; comparative studies; reproducible model specifications and, later, physical realisation studies.
 
-**Status:** Programme defined; formal foundations, executable models, experiments and physical realisation remain to be developed and validated. See the [CX-DCO programme specification](developmental-computational-organisation.md).
+**Scope discipline:** CX-DCO is not a general AI, AGI, consciousness-engineering or generic neural-network programme. It is not itself a theory of life or a programme to engineer an organism. An abstract test environment is acceptable for isolating foundational model behaviour, but central CX investigations must connect the substrate to a specified xenomorphic environment or develop a method indispensable to such investigations. Abstract resource units must not be represented as physical energy without a justified mapping. Complexity, self-organisation or adaptive behaviour alone does not establish life, agency or consciousness.
+
+**Status:** Programme defined; formal foundations, executable models, environment-coupled experiments and physical realisation remain to be developed and validated. See the [CX-DCO programme specification](developmental-computational-organisation.md).
 
 ## CX-EXP — Computational exploration
 

@@ -9,7 +9,9 @@
 
 This specification translates the CX-DCO research programme into a provisional mathematical ontology and transition semantics. It defines the objects that a minimal model must be able to represent, the kinds of change those objects may undergo, and the constraints that prevent structural development from becoming arbitrary.
 
-The central object is an **evolving relational computational medium**. Its computational organisation is not wholly prescribed before execution. Discrete entities, continuously evolving relationship states, higher-order interactions, resource accounts and environmental couplings jointly determine its development.
+The central formal object is an **evolving relational computational medium**. Its computational organisation is not wholly prescribed before execution. Discrete entities, continuously evolving relationship states, higher-order interactions, resource accounts and environmental couplings jointly determine its development.
+
+This is an enabling model within an environment-first discipline. Its primitives are designed to be portable across more than one environment, but that portability does not make the CX-DCO programme environment-independent. The formal substrate is first isolated so that its semantics can be tested; its wider CX significance is assessed when it is coupled to specified xenomorphic environments and used to investigate environment-dependent organisation.
 
 The specification is deliberately more precise than a conceptual description but remains open where the research has not yet earned a unique formal choice. In particular, it does not select a final graph formalism, a universal relationship equation, a global dimensionality or a single objective function.
 
@@ -23,7 +25,9 @@ This work is a domain-specific formalisation within CX. It must be read with:
 
 ## 2. Research boundary and representational layers
 
-A CX-DCO model must identify the xenomorphic environment or environment class whose constraints materially shape the question. Relevant constraints may include environmental signals, resource sources and gradients, perturbations, boundary conditions, material properties, timescales and the proposed execution substrate.
+A CX-DCO study must identify the xenomorphic environment or environment class whose constraints materially shape the question. Relevant constraints may include environmental signals, resource sources and gradients, perturbations, boundary conditions, material properties, timescales and the proposed execution substrate.
+
+For the foundational CX-DCO-M0 work, a minimal declared abstract test environment is acceptable because it isolates the substrate's transition and relational semantics. It is a test fixture, not a substitute for a specified xenomorphic environment and not evidence of environmental viability. Subsequent environment-coupled studies must bind the substrate to an explicit CX-WLD/CX-ENV model and declare which environmental processes enter the model and by what interface. Reciprocal effects on the environment must be represented in the target-world model where they are part of the hypothesis.
 
 Four representational layers remain distinct:
 

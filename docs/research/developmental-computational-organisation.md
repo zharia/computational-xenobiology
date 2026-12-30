@@ -2,28 +2,75 @@
 
 ## Purpose and status
 
-**Programme objective:** investigate how a computationally realised nervous or nervous-like system could develop as an evolving organisational medium within a scientifically constrained xenomorphic environment.
+**Programme objective:** develop and investigate a candidate reusable computational substrate for studying how organisation can arise, persist and change through endogenous relational and dynamical processes under declared environmental constraints.
 
 The programme studies a substrate whose computational organisation is not fully prescribed in advance. It begins with a minimal ontology of discrete computational entities and stateful relationships. Those relationships can evolve continuously, while the relational structure itself can reorganise through discrete changes. Higher-order interactions may form; effective geometry and dimensionality may emerge; and sensory and computational specialisations may develop through interaction with an environment.
 
-The substrate is physically or model-resource constrained. It must obtain, distribute and expend resources, sustain selected organisation and account for losses. Resource availability therefore affects not only activity rates but also which structures can form, persist, communicate and specialise.
+The substrate is resource-constrained in the model from the outset. It must account for resource availability, transfer, consumption and maintenance, while distinguishing model-native budgets from physical energy and power. These constraints affect which structures can form, persist, communicate and specialise.
 
-**Central proposition:** the computational substrate itself develops. Its eventual topology, effective geometry, relational organisation and functional capabilities are outcomes to be investigated, not architectural details supplied in advance.
+**Central proposition:** the computational organisation itself develops. Its eventual topology, effective geometry, relational organisation and functional capabilities are outcomes to be investigated, not architectural details supplied in advance.
 
-**Programme status:** defined as a research programme. The foundations, mathematical model, experiments and physical realisation remain to be developed and validated. Programme definition is not evidence that the proposed substrate has been implemented or that its anticipated properties emerge.
+**Programme status:** defined as a research programme. The formal foundations, executable model, environment-coupled experiments and any physical realisation remain to be completed and validated. Programme definition is not evidence that the proposed substrate has been implemented or that its anticipated properties emerge.
 
-This is a cross-cutting programme, not a seventh core research domain. It connects possible life and ecological organisation (CX-LIF), computational exploration (CX-EXP), and models and methods (CX-MOD). It also connects to CX-COM where the development of sensing, signalling and information coupling is part of the research question.
+## Position within CX
+
+CX-DCO is a **cross-cutting enabling programme**, not a seventh core research domain and not the centre of Computational Xenobiology. CX remains environment-first: the xenomorphic environment is the primary scientific object. DCO develops a candidate organisational process model that can be used to investigate how computational organisation develops under environmental constraints.
+
+The substrate is an instrument, not a presumed organism. CX-DCO is not itself a theory of life, an artificial-organism design or a commitment to reproduce a nervous system. Nervous-like organisation, sensory faculties or distributed control may be possible applications or outcomes, but none is prescribed by the programme's ontology.
+
+Its interfaces are complementary:
+
+| CX programme | Contribution to a DCO investigation |
+|---|---|
+| CX-WLD — Xenomorphic worlds | Defines the target world, environmental composition, boundary conditions, reservoirs and fields. |
+| CX-ENV — Environmental dynamics | Defines the physical, chemical and other processes, gradients, signals and perturbations that constrain development. |
+| CX-LIF — Possible life systems | Provides the relevant application questions when the organisation is being assessed as a possible biological or life-like form; it does not supply a presumption that the substrate is alive. |
+| CX-COM — Communication and information coupling | Applies when signal channels, sensing, transduction, signalling or reciprocal information coupling are part of the question. |
+| CX-EXP — Computational exploration | Supports controlled experiments, parameter exploration, sensitivity analysis and comparisons across environment models. |
+| CX-MOD — Models and methods | Supplies formal semantics, numerical methods, verification, validation and uncertainty analysis. |
+| CX-DAT and CX-GOV | Preserve data provenance, reproducibility, evidence discipline and scope integrity. |
+
+## Environment–organisation coupling
+
+The CX scientific value of DCO is realised through the relationship between the developing substrate and a specified xenomorphic environment. The environment must materially constrain the model; it cannot be a decorative setting or a source of arbitrary inputs.
+
+Depending on the research question, the environment may constrain the substrate through:
+
+- resource sources, availability, transfer constraints, spatial or relational gradients and changing supply;
+- signal fields and channels, including their propagation, noise, attenuation, timing and accessibility;
+- perturbations, boundary conditions, material properties and relevant spatial or temporal scales;
+- opportunities for interaction, sensing, structural formation or environmental response;
+- physical or chemical conditions that determine which substrate assumptions are defensible.
+
+Where the model supports reciprocal coupling, the organisation may also alter the environment—for example, by changing local resource availability, modifying a medium or producing signals that affect other systems. Such feedback must be represented explicitly in the target-world model. It must not be inferred merely from internal changes in the computational substrate.
+
+The programme deliberately separates three levels of work:
+
+1. **Substrate foundations:** formalise the organisational ontology and transition rules. A minimal abstract test environment may be used to isolate mechanisms and verify model semantics.
+2. **Environment-coupled investigation:** instantiate the substrate in a specified CX-WLD/CX-ENV environment model whose conditions materially constrain its development.
+3. **Comparative investigation:** reuse the same or carefully controlled substrate rules in different environment models and compare the resulting developmental trajectories and capabilities.
+
+The first level is indispensable preparation, but it is not, by itself, a complete environment-centred CX investigation. An abstract test fixture is not evidence of physical viability, life or adaptation to a realistic xenomorphic world.
+
+## Comparative research strategy
+
+A central longer-term objective is to determine which organisational outcomes follow from the substrate's general rules and which depend on the environment in which it develops. Once the minimal model is sufficiently stable, studies should reuse a common substrate specification across distinct, explicitly described environments. Controlled variants can then isolate the effects of resource distributions, signal regimes, perturbations, boundary conditions and timescales.
+
+Comparisons may examine developmental history, relational topology, higher-order organisation, effective geometry, sensing, resource viability, persistence, recovery and functional capability. They must preserve substrate and environment versions, initial conditions, parameter provenance and experimental controls. Where environment variants differ in several material respects, conclusions must not attribute an outcome to one factor without suitable controls.
+
+This comparative strategy is a programme objective, not a claim that cross-environment experiments have already been performed.
 
 ## Research boundary
 
-CX-DCO belongs centrally to Computational Xenobiology when the computational substrate is investigated as a possible form of biological or life-like organisation in a specified, scientifically constrained xenomorphic environment, or when its model is an instrument for investigating organisational possibilities within such an environment.
+CX-DCO contributes centrally to CX when it is used to investigate computational organisation within a specified, scientifically constrained xenomorphic environment, or when it develops a method indispensable to such an investigation. The environment must materially shape the signals, resources, perturbations, substrate assumptions, boundary conditions, timescales or predictions. If reciprocal effects are claimed, they must be represented and tested.
 
-The environment must materially constrain the study. Its signals, perturbations, resource sources, energy flows, material or computational substrate assumptions, boundary conditions and timescales must affect the system or the predictions being tested.
+A standalone adaptive network or abstract substrate may be legitimate foundational research and may support later CX work. It does not become a complete CX environment study merely because it is complex, self-organising or biologically suggestive.
 
-The programme does not claim that an abstract simulator is a physical organism. It distinguishes:
+The programme distinguishes:
 
 - a mathematical or computational demonstration under declared model rules;
-- a model with resource semantics intended to represent physical constraints;
+- a substrate coupled to an abstract test fixture to isolate foundational mechanisms;
+- a model coupled to a scientifically specified xenomorphic environment;
 - a physical implementation whose energy, matter, dissipation and material behaviour have been measured;
 - an interpretation of any such system as biological, alive, cognitive, agentic or conscious.
 
@@ -33,7 +80,7 @@ Those are separate evidential claims.
 
 CX-DCO is not a general AI or AGI programme, a generic neural-network architecture project, a consciousness-engineering programme, or a hardware-optimisation project. It does not seek to reproduce a terrestrial brain or assume that biological neurons, fixed sensory organs, fixed-dimensional space, pairwise graphs or a central controller are universal requirements.
 
-A study that merely constructs a complex adaptive network without a substantive xenomorphic environment question may be useful supporting research, but it is not thereby central CX-DCO research. The programme does not assume that complexity, self-organisation, persistence, information integration or goal-directed behaviour establishes life, agency or consciousness.
+The programme does not itself define a theory of life or a criterion for organismhood. Complexity, self-organisation, persistence, information integration or goal-directed behaviour does not alone establish life, agency or consciousness. Life-related interpretations require independent criteria and evidence, with the appropriate interface to CX-LIF.
 
 ## Foundational commitments
 

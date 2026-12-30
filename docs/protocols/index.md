@@ -8,4 +8,4 @@ Experimental protocols require appropriate safety and institutional review befor
 
 - [DCO dimensionality measurement and feedback](dco-dimensionality-measurement.md) — operational definitions, complementary estimators, perturbation-response tests and causal feedback ablations.
 - [DCO resource and energetic accounting](dco-resource-accounting.md) — model-native resource ledgers, physical energy mapping, structural lifecycle costs and viability tests.
-- [DCO minimal model and first experiments](dco-minimal-model-and-experiment-protocol.md) — the CX-DCO-M0 model contract, candidate dynamics, controls, verification and falsification criteria.
+- [DCO minimal model and first experiments](dco-minimal-model-and-experiment-protocol.md) — the CX-DCO-M0 model contract, candidate dynamics, controls, verification and falsification criteria; its abstract environment is a bounded test fixture before later integration with specified xenomorphic environments.

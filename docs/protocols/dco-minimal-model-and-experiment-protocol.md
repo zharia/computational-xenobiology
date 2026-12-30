@@ -12,7 +12,7 @@
 
 This protocol defines the smallest executable research model that can test whether discrete computational entities and continuously evolving relationships can form a persistent, dynamically consequential relational substrate without a fixed spatial lattice.
 
-It is not a proposal to build a complete artificial nervous system. It is a controlled experimental instrument for testing the first CX-DCO structural propositions.
+It is not a proposal to build a complete artificial nervous system or to establish that the substrate is an organism. It is a controlled experimental instrument for testing the first CX-DCO structural propositions. Its abstract environment is a deliberate test fixture; passing these tests establishes behaviour under the model contract, not environmental or biological viability in a realistic xenomorphic world.
 
 Higher-order interactions, emergent dimensionality, energy-dependent development and sensory specialisation are progressively tested in their respective stages. The primitive data contract must support their later representation without pretending that Stage 1 has already demonstrated them.
 
@@ -22,7 +22,7 @@ Higher-order interactions, emergent dimensionality, energy-dependent development
 **Model name:** Minimal relational developmental substrate  
 **Version:** 0.1 specification  
 **Primary purpose:** Test discrete-continuous relational dynamics and structural change under declared causal and resource constraints.  
-**Initial environment:** A minimal, abstract but explicitly specified environment that provides interaction opportunities, external perturbations and resource inflow. The environment may be replaced by a physically grounded xenomorphic environment in later research.
+**Initial test environment:** A minimal, abstract but explicitly specified fixture that provides interaction opportunities, external perturbations and resource inflow. It exists to isolate substrate mechanics and test the environmental interface; it is not a full CX environment model. Later studies must couple the substrate to one or more scientifically specified CX-WLD/CX-ENV environments. A physically grounded environment is required only where the research claim requires physical grounding; the essential requirement is that the modelled environment materially constrains the investigation.
 
 The model boundary includes:
 - computational entities and their discrete states;
