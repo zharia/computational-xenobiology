@@ -85,7 +85,7 @@ This allows the substrate to begin without fixed coordinates while retaining cau
 
 Each entity, relationship or shared compartment has a declared model-native resource account. Stage 1 uses abundant, uniform supply to avoid confounding the initial structural test with scarcity.
 
-The account interface must already support inflow, transfer, debit, conversion and audit. Scarcity and uneven availability are activated in Stage 4 under the separate resource-accounting protocol.
+The general account semantics must define inflow, transfer, debit, conversion and audit operations. CX-DCO-M0 version 0.1 uses one shared account and one model-native stock, so it exercises inflow, atomic debit and balance audit; it does not claim to implement inter-account transfers or conversions before multiple accounts or resource kinds are introduced. Scarcity and uneven availability are activated in Stage 4 under the separate resource-accounting protocol.
 
 ## 4. Candidate benchmark dynamics
 

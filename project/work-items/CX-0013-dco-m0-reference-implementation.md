@@ -62,7 +62,7 @@ Implement the bounded CX-DCO-M0 Stage 1 reference substrate defined by the CX-00
 
 ## Implementation boundaries and known limitations
 
-The initial implementation uses a deterministic fixture with three entities, one initial relationship and one declared relationship-formation opportunity. It uses one shared resource account with abundant supply; active-state maintenance, relationship maintenance and dissolution costs are explicitly zero. These choices isolate the first relational dynamics and do not test resource-gradient selection.
+The initial reference fixture uses three entities, one initial relationship and one declared relationship-formation opportunity; scaling tests additionally exercise 6- and 12-entity configurations. It uses one shared resource account with one model-native stock and abundant supply; inter-account transfers and resource conversions are not exercised. Active-state maintenance, relationship maintenance and dissolution costs are explicitly zero. These choices isolate the first relational dynamics and do not test resource-gradient selection.
 
 The continuous relationship equations use classical fixed-step RK4. Entity activation guards are evaluated at declared integration boundaries, so guard-crossing accuracy is bounded by the step size. The implementation makes no claim of adaptive root finding. A limited forward/reverse schedule test shows that the order of two independent activations can change while the final state agrees in the abundant-resource fixture; this does not establish general space-time determinism.
 

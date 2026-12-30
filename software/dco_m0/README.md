@@ -54,7 +54,7 @@ The fixture uses one explicitly shared **model-native budget unit** account, ref
 
 \`final = initial + cumulative inflow − accepted event debits\`.
 
-Formation and activation debits are atomic. A failed reservation changes neither the stock nor the target structure/state, and is recorded in the ledger. These units are not joules, power, exergy or measured hardware cost. Maintenance and dissolution costs are explicitly zero in M0; there is no scarcity-driven maintenance or selection mechanism in Stage 1.
+Formation and activation debits are atomic. A failed reservation changes neither the stock nor the target structure/state, and is recorded in the ledger. The M0 fixture has one shared account and one resource kind; it does not exercise inter-account transfers or resource conversions. These units are not joules, power, exergy or measured hardware cost. Maintenance and dissolution costs are explicitly zero in M0; there is no scarcity-driven maintenance or selection mechanism in Stage 1.
 
 ## Run provenance
 
