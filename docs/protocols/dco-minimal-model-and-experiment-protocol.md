@@ -108,6 +108,44 @@ This rule is a candidate test fixture only. It is not a proposed universal learn
 
 Entity state transitions are event-driven. A declared relationship-mediated input may enable activation; an activation event may lead to a refractory state and later return to quiescence. Thresholds, event guards and dwell-times are parameters of the benchmark, not foundational truths.
 
+### 4.1 Entity-state event rules
+
+For the reference benchmark, define the incoming relational drive of entity \(v\) as:
+
+\[
+u_v(t)=
+\sum_{r\in R^-_t(v)}
+w_r(t)\,\mathbf{1}[q_{src(r)}(t)=\mathrm{active}]
++
+s_v^{env}(t)
+\]
+
+where \(R^-_t(v)\) is the set of active pairwise relationships directed into \(v\), and \(s_v^{env}\) is a declared environmental input at that entity's interface. Omit the environmental term when no such input exists. The incoming relationship set is derived from the current incidence and role structure; it is not a spatial neighbourhood.
+
+The reference event guards are:
+
+- quiescent to active when \(u_v(t)\geq\theta_v\) and the activation resource precondition is satisfied;
+- active to refractory when the active dwell timer reaches \(\tau_{active,v}\);
+- refractory to quiescent when the refractory dwell timer reaches \(\tau_{refractory,v}\).
+
+The timers are model state, reset on entry to their corresponding mode and advanced only while that mode is active. Activation costs are debited atomically at the state transition; any ongoing active-state maintenance cost is accounted continuously or through declared time-sliced events. Thresholds, dwell times and resource costs are benchmark parameters, not universal neural laws.
+
+For the candidate pairwise relationship law, use:
+
+\[
+\dot{h}_r=\kappa_r\left(
+\mathbf{1}[q_{src(r)}=\mathrm{active}\land
+q_{dst(r)}=\mathrm{active}]-h_r\right)
+\]
+
+\[
+\dot{w}_r=\eta_r h_r(1-w_r)-\delta_r w_r.
+\]
+
+With positive parameters and \(h_r,w_r\in[0,1]\), these candidate flows preserve the stated interval. Alternative drives and relationship laws must be compared as separate model variants, not silently substituted.
+
+
+
 Formation and dissolution are structural events. Formation initialises relationship state and debits the declared resource cost. Dissolution applies the declared disposal/transfer rule and records the event. The selected rules must be local and causally enabled.
 
 ## 5. Time and execution semantics
