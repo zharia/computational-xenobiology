@@ -14,6 +14,10 @@ CX-COM investigates how organisms could exchange, interpret and reciprocally int
 
 The terrestrial comparative foundations are documented in the [critical review of neural communication and direct coupling](../library/neural-communication-and-direct-coupling.md), with candidate computational instruments in the [neural communication software guide](../software/neural-communication-and-interfaces.md).
 
+## Developmental computational organisation
+
+CX-DCO investigates how a computationally realised nervous or nervous-like system could develop as an evolving organisational medium in a scientifically constrained xenomorphic environment. Its foundations cover hybrid discrete-continuous dynamics, structural rewriting, higher-order interactions, emergent geometry and dimensionality, energetic/resource constraints, environmental sensing and developmental persistence. The [programme specification](developmental-computational-organisation.md) defines its research boundary, staged sequence, experimental controls and initial literature map.
+
 ## Life history, mortality and persistence
 
 Life history connects cellular turnover, organismal ageing, survival, population persistence and post-mortem ecology. The research strand is documented in the [life, ageing, death and persistence review](../library/life-history-mortality.md), with a comparative [research software guide](../software/life-history-mortality.md) and entries in the [research software atlas](../software/related-research-software.md).
