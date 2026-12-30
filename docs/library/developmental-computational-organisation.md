@@ -2,7 +2,7 @@
 
 **Status:** Curated starting map v0.1  
 **Purpose:** Critical, topic-specific bibliography supporting CX-0012 and the CX-DCO research programme.  
-**Editorial status:** Bibliographic details checked against publisher, conference or archival records where available on 30 December 2026. This is not a completed systematic review.
+**Editorial status:** Selected metadata has been checked against publisher, conference and archival records. Source-by-source verification of every entry remains open; this is not a completed systematic review.
 
 ## 1. How to use this literature
 

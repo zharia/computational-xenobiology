@@ -203,6 +203,16 @@ Apply a bijective relabelling to entity identifiers while preserving the relatio
 
 Remove an environmental formation opportunity or its declared causal source. Verify that the corresponding relationship cannot form through an implicit all-pairs pathway.
 
+### Scenario 7 — Schedule variation and space-time determinism
+
+Run the same initial configuration under multiple admissible asynchronous event schedules. Preserve each event's causal dependencies and local rewrite footprint. Compare the resulting event histories, including the identity, causal ancestry and ordering of observable events, not merely the final configuration.
+
+Where the model claims schedule-independent dynamics, test the local conditions required for space-time determinism. Confluence of final configurations is insufficient for a non-terminating system if event locations or timings can still depend on update order.
+
+Where schedules produce different valid histories, record this as schedule sensitivity. Do not conceal it by fixing a scheduler order unless that ordering is a declared part of the model.
+
+
+
 ## 8. Measurements
 
 Every run must record:
@@ -233,8 +243,9 @@ The executable model is not ready for scientific experiments until it passes:
 8. **Permutation equivariance:** relabelling structurally equivalent entities does not change the isomorphism class of the outcome.
 9. **Numerical convergence:** continuous trajectories are stable under appropriate solver refinement and tolerance checks.
 10. **Event auditability:** every discrete and structural event records its guard, causal inputs and effects.
-11. **No hidden geometry:** no spatial coordinates or lattice neighbourhoods enter the rule unless explicitly added in a later, justified physical model.
-12. **Separation of layers:** model-world quantities are not silently derived from implementation arrays, host memory or hardware operations.
+11. **Schedule semantics:** admissible event-order variations are tested; schedule independence is claimed only when the event histories satisfy the declared space-time determinism criterion.
+12. **No hidden geometry:** no spatial coordinates or lattice neighbourhoods enter the rule unless explicitly added in a later, justified physical model.
+13. **Separation of layers:** model-world quantities are not silently derived from implementation arrays, host memory or hardware operations.
 
 ## 10. Stage 1 exit criteria
 

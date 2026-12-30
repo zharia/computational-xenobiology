@@ -108,5 +108,5 @@ Principal risks:
 - Added distinct relational, spectral, dynamical, intrinsic, topological and fractal dimension measures, with perturbation-response criteria and a causal feedback ablation.
 - Added model-native resource balance, physical energy/exergy distinctions, structural lifecycle costs and viability controls. Variational free energy remains separate and optional.
 - Specified CX-DCO-M0, candidate hybrid dynamics, matched conditions, verification properties, provenance and falsification conditions. The model is specified; no executable simulator is claimed by this work item.
-- Added a critical literature map and identified asynchronous causal graph rewriting as a close 2026 preprint precedent. Full source-by-source bibliographic verification remains open.
+- Added a critical literature map covering hybrid dynamics, graph rewriting, higher-order systems, dimensionality measurement and thermodynamics. Distinguished the 2026 asynchronous causal graph-rewriting preprint from the separate 2026 space-time-deterministic graph-rewriting workshop paper, and added schedule-independence testing to the M0 protocol. Full source-by-source bibliographic verification remains open.
 - Documentary acceptance criteria are complete. This work item remains in review pending literature metadata verification and repository-wide checks.
