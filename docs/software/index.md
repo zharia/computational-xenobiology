@@ -4,6 +4,10 @@ Software is both a research instrument and a scholarly output. Each project shou
 
 Catalogue each project's purpose, research questions supported, maturity, maintainer, release status and validation evidence. The source projects are maintained in the repository's [software directory](https://github.com/zharia/computational-xenobiology/tree/main/software).
 
+## CX-DCO-M0 — minimal relational developmental substrate
+
+The first executable CX-DCO reference model is available in the [implementation guide](https://github.com/zharia/computational-xenobiology/blob/main/software/dco_m0/README.md), with [source](https://github.com/zharia/computational-xenobiology/blob/main/software/dco_m0/dco_m0.py) and [contract tests](https://github.com/zharia/computational-xenobiology/blob/main/scripts/test_dco_m0.py). It is a bounded Stage 1 research prototype, not a validated model of life, a physical nervous system or a scientifically specified xenomorphic world.
+
 ## Related research software
 
 CX draws on a wider scientific software ecosystem rather than presuming that one simulator can represent every scale or process. The projects below are independently maintained and are included as research references: their methods, architecture and limitations can inform CX investigations.

@@ -467,10 +467,12 @@ The first formal foundations work is tracked under [CX-0012](../../project/work-
 - [Minimal model and first-experiments protocol](../protocols/dco-minimal-model-and-experiment-protocol.md) specifies CX-DCO-M0, candidate transition rules, controls, verification and falsification conditions.
 - [Critical literature map](../library/developmental-computational-organisation.md) records the relevant formal, dynamical, higher-order, dimensionality and thermodynamic literature with its limits.
 
-These documents are proposed specifications and protocols. They establish a research contract; they do not claim that the minimal substrate has yet been implemented, that dimensionality has emerged, or that a physical energy model has been calibrated.
+The formal specifications and protocols establish the research contract. A first executable Stage 1 reference prototype, [CX-DCO-M0](https://github.com/zharia/computational-xenobiology/tree/main/software/dco_m0), now implements a bounded subset of that contract. Its implementation and tests are tracked separately under [CX-0013](../../project/work-items/CX-0013-dco-m0-reference-implementation.md); they remain subject to repository CI and independent review.
+
+The prototype does not demonstrate that dimensionality has emerged, that higher-order interactions are irreducible, that the substrate is alive, or that a physical energy model has been calibrated. It is not yet coupled to a scientifically specified CX-WLD/CX-ENV environment.
 
 ## Immediate deliverable
 
-The first work package is to formalise the primitive ontology and hybrid transition semantics while preserving resource accounting from the outset. It must specify the relational state, structural rewrites, causal locality, history representation and operational dimensionality questions sufficiently to support a minimal executable research model.
+The immediate technical task is to verify and critically review CX-DCO-M0 against the executable contract, close any implementation gaps and establish reproducible test evidence. Once the bounded substrate is stable, the next scientific progression is explicit coupling to specified xenomorphic environment models, followed by controlled comparison across distinct environments.
 
-The programme's first milestone is not a complete artificial nervous system. It is a rigorously specified and testable minimal substrate from which the subsequent experiments can proceed.
+The programme's first milestone is not a complete artificial nervous system. It is a rigorously specified and testable minimal substrate from which the environment-coupled investigations can proceed.
