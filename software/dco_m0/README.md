@@ -26,6 +26,7 @@ From the repository root, using Python 3.12 or later (standard library only):
 python software/dco_m0/dco_m0.py --condition matrix --source-revision <git-sha> --output dco-m0-matrix.json
 python software/dco_m0/dco_m0.py --condition M0-D --source-revision <git-sha> --output dco-m0-run.json
 python scripts/test_dco_m0.py
+python scripts/test_dco_m0_scaling.py
 \`\`\`
 
 The matrix runs M0-A through M0-F:
@@ -61,7 +62,7 @@ The JSON run record includes model/version, source revision (or an explicit \`no
 
 ## Validation status
 
-The test script checks the six-condition matrix, absence of implicit all-pairs formation, opportunity provenance, independent continuous relationship evolution, atomic resource failure, deterministic replay, label-relabel equivariance, fixed-step refinement, explicit update semantics, schedule-variant execution, perturbation application and disclosure of the abstract test boundary.
+The 12-test core suite checks the six-condition matrix, absence of implicit all-pairs formation, opportunity provenance, independent continuous relationship evolution, atomic resource failure, deterministic replay, label-relabel equivariance, fixed-step refinement, schedule-variant execution, perturbation application and disclosure of the abstract test boundary. The three-test scaling suite checks 3/6/12-entity configurations, decreasing differences under successive RK4 step halvings at 0.04/0.02/0.01/0.005, and the observable timing difference between synchronous and asynchronous cascades. The baseline is deterministic and has no random seed; any later stochastic variant must include independent seed sweeps.
 
 Passing these tests establishes conformance to these executable checks only. It does not establish emergence of dimensionality, higher-order irreducibility, biological organisation, life, cognition, physical viability or generality across environments.
 

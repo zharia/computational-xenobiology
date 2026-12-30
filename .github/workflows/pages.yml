@@ -59,6 +59,8 @@ jobs:
         run: node scripts/test_vocalisation_lab.cjs
       - name: Test CX-DCO-M0 reference implementation
         run: python scripts/test_dco_m0.py
+      - name: Test CX-DCO-M0 scaling and numerical refinement
+        run: python scripts/test_dco_m0_scaling.py
       - name: Validate repository-native work records
         run: python scripts/validate_project.py
       - name: Validate biological-organisation ontology and portability fixtures

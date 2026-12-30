@@ -37,7 +37,7 @@ The environment supplies only declared inputs and opportunities. The host comput
 
 ### 3.1 Entities
 
-Use a configurable population of labelled entities. Initial test sizes should include small cases sufficient for exhaustive inspection and larger cases sufficient to explore non-trivial relational organisation. The initial study should include at least three independent sizes and multiple random seeds.
+Use a configurable population of labelled entities. Initial test sizes should include small cases sufficient for exhaustive inspection and larger cases sufficient to explore non-trivial relational organisation. The initial study should include at least three independent population sizes. If stochastic initialisation, transition hazards or updates are introduced, run multiple independent random seeds. The present M0-0.1 baseline is deterministic and contains no random generator, so seeds are not applicable; test distinct population configurations and admissible event schedules instead.
 
 Each entity has:
 - a stable reference identifier;
@@ -263,13 +263,13 @@ A visually interesting pattern is not a success criterion. An observed structure
 
 ### Reference implementation status
 
-A first executable reference implementation, CX-DCO-M0 version 0.1.0, is maintained in the repository's [software/dco_m0 project](https://github.com/zharia/computational-xenobiology/tree/main/software/dco_m0). The [implementation guide](https://github.com/zharia/computational-xenobiology/blob/main/software/dco_m0/README.md) documents the runnable interface and model boundary; [scripts/test_dco_m0.py](https://github.com/zharia/computational-xenobiology/blob/main/scripts/test_dco_m0.py) exercises the contract.
+A first executable reference implementation, CX-DCO-M0 version 0.1.0, is maintained in the repository's [software/dco_m0 project](https://github.com/zharia/computational-xenobiology/tree/main/software/dco_m0). The [implementation guide](https://github.com/zharia/computational-xenobiology/blob/main/software/dco_m0/README.md) documents the runnable interface and model boundary; [scripts/test_dco_m0.py](https://github.com/zharia/computational-xenobiology/blob/main/scripts/test_dco_m0.py) checks the core contract and [scripts/test_dco_m0_scaling.py](https://github.com/zharia/computational-xenobiology/blob/main/scripts/test_dco_m0_scaling.py) checks population scaling, update-mode timing and numerical refinement.
 
 The implementation currently provides the six M0-A through M0-F controls; discrete entity states; pairwise relationships with continuous trace and coupling state; RK4 integration between declared event boundaries; local asynchronous events and a synchronous comparison sweep; explicit formation opportunities and time-bounded signals; a declared entity reset perturbation; an explicitly shared model-native resource account; atomic activation/formation debits; event provenance and JSON run records.
 
 The prototype deliberately sets active-state maintenance, relationship maintenance and dissolution costs to zero. It does not implement higher-order interactions, emergent dimensionality, scarcity-driven development, active sensing, learned capability or a physical substrate. It uses deterministic event ordering and fixed-step guard evaluation; step refinement and schedule comparisons are required, and the current tests do not establish general space-time determinism.
 
-Twelve local contract tests currently pass. Repository CI and independent review are still required. This implementation is evidence that a first executable model exists, not evidence that Stage 1 has passed all scientific acceptance criteria or that the model's behaviours generalise beyond its declared fixture.
+Fifteen local tests currently pass across the two test scripts: 12 core contract tests and 3 scaling/refinement tests. The latter exercise populations of 3, 6 and 12 entities, successive RK4 step halvings at 0.04, 0.02, 0.01 and 0.005, and a measurable timing difference between synchronous and asynchronous cascades. Repository CI and independent review are still required. This implementation is evidence that a first executable model exists, not evidence that Stage 1 has passed all scientific acceptance criteria or that the model's behaviours generalise beyond its declared fixture.
 
 ## 11. Extensions gated by later stages
 
