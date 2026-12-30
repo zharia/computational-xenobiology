@@ -31,8 +31,13 @@ class DCOM0Tests(unittest.TestCase):
         formed = [event for event in result["event_history"] if event["kind"] == "relationship_formed"]
         self.assertEqual(len(formed), 1)
         self.assertEqual(formed[0]["relationship"], "opp-b-c")
-        self.assertEqual(formed[0]["causal_parents"],
-                         ["opp-b-c", "account:shared-world-budget"])
+        opportunity = next(
+            event for event in result["event_history"]
+            if event["kind"] == "environment_formation_opportunity"
+            and event["details"]["opportunity_id"] == "opp-b-c"
+        )
+        self.assertEqual(formed[0]["causal_parents"], [opportunity["event_id"]])
+        self.assertIn("account:shared-world-budget", formed[0]["details"]["read_footprint"])
         self.assertEqual(formed[0]["provenance"], "declared_environment_opportunity")
 
     def test_continuous_relationship_state_changes_independently(self):
@@ -131,6 +136,26 @@ class DCOM0Tests(unittest.TestCase):
         self.assertEqual(perturbed[0]["entity"], "c")
         self.assertEqual(result["observations"][-1]["entity_states"]["c"], "quiescent")
         self.assertIn("opp-b-c", result["observations"][-1]["relationships"])
+
+    def test_causal_parent_references_are_prior_recorded_events(self):
+        result = DCOM0(reference_config("M0-D")).run()
+        seen = set()
+        for event in result["event_history"]:
+            for parent in event["causal_parents"]:
+                self.assertIn(parent, seen, msg=f"{event['event_id']} has dangling or forward parent {parent}")
+            seen.add(event["event_id"])
+        self.assertTrue(any(event["kind"] == "environment_perturbation"
+                            for event in result["event_history"]))
+        self.assertTrue(any(event["kind"] == "environment_formation_opportunity"
+                            for event in result["event_history"]))
+
+    def test_non_finite_model_parameters_are_rejected(self):
+        config = reference_config("M0-D")
+        with self.assertRaises(ValueError):
+            DCOM0(replace(config, step_size=float("nan")))
+        with self.assertRaises(ValueError):
+            bad_relationship = replace(config.relationships[0], eta=float("inf"))
+            DCOM0(replace(config, relationships=(bad_relationship,)))
 
     def test_run_record_discloses_model_boundaries(self):
         result = DCOM0(reference_config("M0-D")).run()
