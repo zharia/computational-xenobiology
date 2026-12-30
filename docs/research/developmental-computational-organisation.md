@@ -477,3 +477,7 @@ The prototype does not demonstrate that dimensionality has emerged, that higher-
 The immediate technical task is to verify and critically review CX-DCO-M0 against the executable contract, close any implementation gaps and establish reproducible test evidence. The [DCO environment-coupling interface protocol](../protocols/dco-environment-coupling-interface.md) now defines the staged boundary: M0's scripted fixture, a one-way adapter driven by a specified CX-WLD/CX-ENV model, and later reciprocal coupling. Once the bounded substrate and the relevant environment specification are independently reviewed, the next scientific progression is the one-way environment-forced pilot, followed by controlled comparison across distinct environments.
 
 The programme's first milestone is not a complete artificial nervous system. It is a rigorously specified and testable minimal substrate from which the environment-coupled investigations can proceed.
+
+## Reusable formal foundations
+
+The programme may reuse general mathematical structures and machine-checked results from [Biognosis / BioLib](../methods/biognosis-integration.md). This does not transfer ownership of the DCO ontology or research semantics to BioLib: CX-DCO remains responsible for its primitive ontology, hybrid transition rules, environmental coupling, experiments and scientific interpretation. Reuse is conditional on semantic fit, and any bridge must state its mathematical strength and assumptions. Formal proofs do not establish that the substrate is biologically alive or physically realisable.
