@@ -465,6 +465,7 @@ The first formal foundations work is tracked under [CX-0012](../../project/work-
 - [Dimensionality measurement and feedback protocol](../protocols/dco-dimensionality-measurement.md) defines the distinct dimensionality concepts, estimators, perturbation-response criteria and causal intervention.
 - [Resource and energetic accounting protocol](../protocols/dco-resource-accounting.md) defines model-native resource semantics, physical energy mapping and structural lifecycle costs.
 - [Minimal model and first-experiments protocol](../protocols/dco-minimal-model-and-experiment-protocol.md) specifies CX-DCO-M0, candidate transition rules, controls, verification and falsification conditions.
+- [Environment-coupling interface protocol](../protocols/dco-environment-coupling-interface.md) distinguishes the current scripted test fixture, the next one-way environment-forced integration level and later reciprocal coupling.
 - [Critical literature map](../library/developmental-computational-organisation.md) records the relevant formal, dynamical, higher-order, dimensionality and thermodynamic literature with its limits.
 
 The formal specifications and protocols establish the research contract. A first executable Stage 1 reference prototype, [CX-DCO-M0](https://github.com/zharia/computational-xenobiology/tree/main/software/dco_m0), now implements a bounded subset of that contract. Its implementation and tests are tracked separately under [CX-0013](../../project/work-items/CX-0013-dco-m0-reference-implementation.md); they remain subject to repository CI and independent review.
@@ -473,6 +474,6 @@ The prototype does not demonstrate that dimensionality has emerged, that higher-
 
 ## Immediate deliverable
 
-The immediate technical task is to verify and critically review CX-DCO-M0 against the executable contract, close any implementation gaps and establish reproducible test evidence. Once the bounded substrate is stable, the next scientific progression is explicit coupling to specified xenomorphic environment models, followed by controlled comparison across distinct environments.
+The immediate technical task is to verify and critically review CX-DCO-M0 against the executable contract, close any implementation gaps and establish reproducible test evidence. The [DCO environment-coupling interface protocol](../protocols/dco-environment-coupling-interface.md) now defines the staged boundary: M0's scripted fixture, a one-way adapter driven by a specified CX-WLD/CX-ENV model, and later reciprocal coupling. Once the bounded substrate and the relevant environment specification are independently reviewed, the next scientific progression is the one-way environment-forced pilot, followed by controlled comparison across distinct environments.
 
 The programme's first milestone is not a complete artificial nervous system. It is a rigorously specified and testable minimal substrate from which the environment-coupled investigations can proceed.

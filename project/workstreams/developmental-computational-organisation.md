@@ -53,9 +53,10 @@ Resource state and accounting interfaces are part of the primitive model from St
 - Operational dimensionality and emergent-geometry protocol.
 - Resource and energetic accounting model.
 - Minimal executable substrate and matched experimental controls.
+- Versioned DCO-to-environment coupling contract and one-way environment-forced adapter.
 - Environment-coupled studies using specified CX-WLD/CX-ENV models.
 - Comparative studies of developmental outcomes across distinct environments.
 - Reproducible evidence, validation results and limitations.
 - Physical mapping study only after the abstract model is sufficiently stable and a physical claim warrants it.
 
-The workstream is active. CX-0012 delivered the documentary formal ontology and research protocols. CX-0013 now supplies the first bounded CX-DCO-M0 executable reference implementation and contract tests. Repository CI and independent review remain outstanding; the prototype is not a validated scientific model and does not demonstrate physical behaviour. Subsequent work must first verify the substrate against the contract, then couple it to specified CX-WLD/CX-ENV environments.
+The workstream is active. CX-0012 delivered the documentary formal ontology and research protocols. CX-0013 supplies the first bounded CX-DCO-M0 executable reference implementation and contract tests; repository CI and independent review remain outstanding. CX-0014 now defines the staged environment-coupling contract, but no environment adapter or reciprocal coupling is yet implemented. The prototype is not a validated scientific model and does not demonstrate physical behaviour. Subsequent work must first verify the substrate and select a specified CX-WLD/CX-ENV model, then implement the one-way coupling pilot.

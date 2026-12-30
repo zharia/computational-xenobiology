@@ -122,6 +122,7 @@ nav:
           - DCO dimensionality measurement: protocols/dco-dimensionality-measurement.md
           - DCO resource accounting: protocols/dco-resource-accounting.md
           - DCO minimal model and experiments: protocols/dco-minimal-model-and-experiment-protocol.md
+          - DCO environment-coupling interface: protocols/dco-environment-coupling-interface.md
   - Library:
       - Foundational literature:
           - library/index.md

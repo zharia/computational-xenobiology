@@ -4,7 +4,8 @@
 - Maintain the environment-first mandate, scope standard and six-domain taxonomy as the governing structure of CX.
 - Complete independent review of the CX-DCO primitive ontology, hybrid dynamics, minimal-model contract and supporting literature checks.
 - Complete CI and independent review of the bounded CX-DCO-M0 implementation against its declared abstract test fixture; close implementation gaps without presenting it as a completed world study.
-- Formalise and mature the CX environment ontology and the interfaces needed to couple computational organisation to specified world and environmental-process models.
+- Complete the CX-DCO environment-coupling interface and align it with the CX-0008 Xenomorphic Environment Specification and CX-0007 Computational Model Specification.
+- Select and document a suitable CX-WLD/CX-ENV pilot model before implementing the one-way environment-forced adapter.
 
 ## Medium term
 - Couple the verified DCO substrate to one or more scientifically specified CX-WLD/CX-ENV environment models.
