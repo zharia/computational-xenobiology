@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 import json
+import math
 import sys
 from typing import Any, Iterable
 
@@ -90,6 +91,10 @@ class ModelConfig:
     source_revision: str = "not_supplied"
 
     def validate(self) -> None:
+        numeric_values = [self.duration, self.step_size, self.initial_resource,
+                          self.resource_inflow_rate]
+        if not all(math.isfinite(value) for value in numeric_values):
+            raise ValueError("model timing and resource parameters must be finite")
         if self.duration <= 0 or self.step_size <= 0:
             raise ValueError("duration and step_size must be positive")
         if self.update_mode not in {"asynchronous", "synchronous"}:
@@ -103,9 +108,14 @@ class ModelConfig:
             raise ValueError("entity identifiers must be unique")
         if any(e.state not in VALID_STATES for e in self.entities):
             raise ValueError("unknown entity state")
-        if any(e.threshold < 0 or e.active_duration <= 0 or e.refractory_duration <= 0
-               or e.activation_cost < 0 for e in self.entities):
-            raise ValueError("invalid entity parameters")
+        for entity in self.entities:
+            values = [entity.threshold, entity.active_duration,
+                      entity.refractory_duration, entity.activation_cost]
+            if not all(math.isfinite(value) for value in values):
+                raise ValueError(f"non-finite entity parameters: {entity.id}")
+            if (entity.threshold < 0 or entity.active_duration <= 0
+                    or entity.refractory_duration <= 0 or entity.activation_cost < 0):
+                raise ValueError(f"invalid entity parameters: {entity.id}")
         known = set(ids)
         rel_ids = [r.id for r in self.relationships]
         if len(rel_ids) != len(set(rel_ids)):
@@ -113,15 +123,24 @@ class ModelConfig:
         for rel in self.relationships:
             if rel.source not in known or rel.target not in known or rel.source == rel.target:
                 raise ValueError(f"invalid participants for relationship {rel.id}")
+            values = [rel.weight, rel.trace, rel.kappa, rel.eta, rel.decay]
+            if not all(math.isfinite(value) for value in values):
+                raise ValueError(f"non-finite relationship parameters: {rel.id}")
             if not 0 <= rel.weight <= 1 or not 0 <= rel.trace <= 1:
                 raise ValueError(f"relationship state outside [0, 1]: {rel.id}")
+            if rel.kappa <= 0 or rel.eta <= 0 or rel.decay <= 0:
+                raise ValueError(f"relationship rates must be positive: {rel.id}")
         opportunity_ids = [o.id for o in self.opportunities]
         if len(opportunity_ids) != len(set(opportunity_ids)) or set(opportunity_ids) & set(rel_ids):
             raise ValueError("formation opportunity identifiers must be unique and must not collide with relationships")
         for opportunity in self.opportunities:
             if opportunity.source not in known or opportunity.target not in known:
                 raise ValueError(f"unknown participant in opportunity {opportunity.id}")
-            if opportunity.source == opportunity.target or opportunity.time < 0:
+            values = [opportunity.time, opportunity.initial_weight, opportunity.cost]
+            if not all(math.isfinite(value) for value in values):
+                raise ValueError(f"non-finite formation opportunity: {opportunity.id}")
+            if (opportunity.source == opportunity.target or opportunity.time < 0
+                    or opportunity.time > self.duration):
                 raise ValueError(f"invalid formation opportunity {opportunity.id}")
             if not 0 <= opportunity.initial_weight <= 1 or opportunity.cost < 0:
                 raise ValueError(f"invalid opportunity parameters {opportunity.id}")
@@ -132,11 +151,23 @@ class ModelConfig:
         if set(signal_ids) & set(perturbation_ids):
             raise ValueError("environment event identifiers must not collide")
         for signal in self.signals:
-            if signal.target not in known or signal.start < 0 or signal.end <= signal.start:
+            values = [signal.start, signal.end, signal.amplitude]
+            if not all(math.isfinite(value) for value in values):
+                raise ValueError(f"non-finite signal parameters: {signal.id}")
+            if (signal.target not in known or signal.start < 0
+                    or signal.end <= signal.start or signal.end > self.duration):
                 raise ValueError(f"invalid signal {signal.id}")
         for perturbation in self.perturbations:
-            if perturbation.time < 0 or perturbation.action not in {"remove_relationship", "reset_entity"}:
-                raise ValueError(f"unsupported perturbation {perturbation.id}")
+            if not math.isfinite(perturbation.time):
+                raise ValueError(f"non-finite perturbation time: {perturbation.id}")
+            if (perturbation.time < 0 or perturbation.time > self.duration
+                    or perturbation.action not in {"remove_relationship", "reset_entity"}):
+                raise ValueError(f"unsupported or out-of-range perturbation {perturbation.id}")
+            if perturbation.action == "reset_entity" and perturbation.target_id not in known:
+                raise ValueError(f"unknown entity for perturbation {perturbation.id}")
+            if (perturbation.action == "remove_relationship"
+                    and perturbation.target_id not in set(rel_ids) | set(opportunity_ids)):
+                raise ValueError(f"unknown relationship for perturbation {perturbation.id}")
 
 
 @dataclass
@@ -211,6 +242,8 @@ class DCOM0:
         self.active_signals: dict[str, EnvironmentalSignal] = {}
         self.signal_cause: dict[str, str] = {}
         self.entity_state_cause: dict[str, str] = {}
+        self.relationship_cause: dict[str, str] = {}
+        self._known_event_ids: set[str] = set()
         self._event_seq = 0
         self._external_queue: list[tuple[float, int, str, Any]] = []
         self._queue_external_events()
@@ -221,6 +254,8 @@ class DCOM0:
                                      details={"entity_ids": list(self.entities),
                                               "relationship_ids": list(self.relationships),
                                               "shared_resource_account": "shared-world-budget"})
+        for relationship_id in self.relationships:
+            self.relationship_cause[relationship_id] = initial_event
         for entity in self.entities.values():
             if entity.state != "quiescent":
                 self.entity_state_cause[entity.spec.id] = initial_event
@@ -244,22 +279,36 @@ class DCOM0:
     def _record(self, kind: str, *, entity: str | None = None,
                 relationship: str | None = None, parents: Iterable[str] = (),
                 provenance: str = "model_transition", details: dict[str, Any] | None = None) -> str:
+        parent_ids = list(parents)
+        unknown_parents = [parent for parent in parent_ids
+                           if parent not in self._known_event_ids]
+        if unknown_parents:
+            raise ValueError(f"causal parents must reference prior events: {unknown_parents}")
         sequence = len(self.events)
         event_id = f"evt-{sequence:06d}"
         self.events.append({
             "event_id": event_id, "sequence": sequence,
             "time": round(self.time, 12), "kind": kind,
             "entity": entity, "relationship": relationship,
-            "causal_parents": list(parents), "provenance": provenance,
+            "causal_parents": parent_ids, "provenance": provenance,
             "details": details or {},
         })
+        self._known_event_ids.add(event_id)
         return event_id
 
     def _process_external_events(self) -> None:
         while self._external_queue and self._external_queue[0][0] <= self.time + self.EPS:
             _, _, kind, payload = self._external_queue.pop(0)
             if kind == "formation_opportunity":
-                self._form_relationship(payload)
+                opportunity_event = self._record(
+                    "environment_formation_opportunity",
+                    provenance=payload.provenance,
+                    details={"opportunity_id": payload.id,
+                             "source": payload.source, "target": payload.target,
+                             "read_footprint": [f"entity:{payload.source}",
+                                                f"entity:{payload.target}"],
+                             "write_footprint": [f"opportunity:{payload.id}"]})
+                self._form_relationship(payload, opportunity_event)
             elif kind == "signal_on":
                 self.active_signals[payload.id] = payload
                 event_id = self._record("environment_signal_on", entity=payload.target,
@@ -279,64 +328,87 @@ class DCOM0:
                                       "read_footprint": [f"signal:{payload.id}"],
                                       "write_footprint": [f"signal:{payload.id}"]})
             elif kind == "perturbation":
-                self._apply_perturbation(payload)
+                perturbation_event = self._record(
+                    "environment_perturbation",
+                    provenance=payload.provenance,
+                    details={"perturbation_id": payload.id,
+                             "action": payload.action,
+                             "target_id": payload.target_id,
+                             "write_footprint": [f"perturbation:{payload.id}"]})
+                self._apply_perturbation(payload, perturbation_event)
 
-    def _form_relationship(self, opportunity: FormationOpportunity) -> None:
+    def _form_relationship(self, opportunity: FormationOpportunity,
+                           opportunity_event: str) -> None:
         if not self.config.dynamic_topology:
             self._record("formation_opportunity_rejected_by_condition",
-                         parents=[opportunity.id], provenance=opportunity.provenance,
-                         details={"reason": "topology_is_fixed"})
+                         parents=[opportunity_event], provenance=opportunity.provenance,
+                         details={"opportunity_id": opportunity.id,
+                                  "reason": "topology_is_fixed"})
             return
         if any(r.spec.source == opportunity.source and r.spec.target == opportunity.target
                for r in self.relationships.values()):
             self._record("formation_opportunity_rejected",
-                         parents=[opportunity.id], provenance=opportunity.provenance,
-                         details={"reason": "relationship_already_exists"})
+                         parents=[opportunity_event], provenance=opportunity.provenance,
+                         details={"opportunity_id": opportunity.id,
+                                  "reason": "relationship_already_exists"})
             return
         if opportunity.cost > self.account.stock + self.EPS:
             accepted = self.account.debit(opportunity.cost, time=self.time,
                                           operation="relationship_formation",
                                           provenance=opportunity.id)
             assert not accepted
-            self._record("relationship_formation_blocked", parents=[opportunity.id],
+            self._record("relationship_formation_blocked", parents=[opportunity_event],
                          provenance=opportunity.provenance,
-                         details={"reason": "insufficient_resource"})
+                         details={"opportunity_id": opportunity.id,
+                                  "read_footprint": ["account:shared-world-budget"],
+                                  "reason": "insufficient_resource"})
             return
         accepted = self.account.debit(opportunity.cost, time=self.time,
                                       operation="relationship_formation",
                                       provenance=opportunity.id)
         if not accepted:
-            self._record("relationship_formation_blocked", parents=[opportunity.id],
+            self._record("relationship_formation_blocked", parents=[opportunity_event],
                          provenance=opportunity.provenance,
-                         details={"reason": "insufficient_resource"})
+                         details={"opportunity_id": opportunity.id,
+                                  "read_footprint": ["account:shared-world-budget"],
+                                  "reason": "insufficient_resource"})
             return
         spec = RelationshipSpec(opportunity.id, opportunity.source, opportunity.target,
                                 weight=opportunity.initial_weight)
         self.relationships[spec.id] = Relationship(
             spec, spec.weight, spec.trace, self.time, opportunity.provenance)
-        self._record("relationship_formed", relationship=spec.id,
-                     parents=[opportunity.id, "account:shared-world-budget"],
+        formation_event = self._record("relationship_formed", relationship=spec.id,
+                     parents=[opportunity_event],
                      provenance=opportunity.provenance,
-                     details={"source": spec.source, "target": spec.target,
+                     details={"opportunity_id": opportunity.id,
+                              "source": spec.source, "target": spec.target,
                               "resource_cost": opportunity.cost,
                               "read_footprint": [f"entity:{spec.source}",
                                                  f"entity:{spec.target}",
                                                  "account:shared-world-budget"],
                               "write_footprint": [f"relationship:{spec.id}",
                                                   "account:shared-world-budget"]})
+        self.relationship_cause[spec.id] = formation_event
 
-    def _apply_perturbation(self, perturbation: Perturbation) -> None:
+    def _apply_perturbation(self, perturbation: Perturbation,
+                            perturbation_event: str) -> None:
         if perturbation.action == "remove_relationship":
             removed = self.relationships.pop(perturbation.target_id, None)
+            relationship_parent = self.relationship_cause.pop(perturbation.target_id, None)
+            parents = [perturbation_event]
+            if relationship_parent:
+                parents.append(relationship_parent)
             self._record("relationship_removed" if removed else "perturbation_noop",
                          relationship=perturbation.target_id,
-                         parents=[perturbation.id], provenance=perturbation.provenance,
+                         parents=parents, provenance=perturbation.provenance,
                          details={"action": perturbation.action,
+                                  "read_footprint": [f"relationship:{perturbation.target_id}"],
+                                  "write_footprint": [f"relationship:{perturbation.target_id}"],
                                   "reason": None if removed else "relationship_not_present"})
         elif perturbation.action == "reset_entity":
             entity = self.entities.get(perturbation.target_id)
             if entity is None:
-                self._record("perturbation_noop", parents=[perturbation.id],
+                self._record("perturbation_noop", parents=[perturbation_event],
                              provenance=perturbation.provenance,
                              details={"action": perturbation.action,
                                       "reason": "entity_not_present"})
@@ -344,8 +416,12 @@ class DCOM0:
             previous = entity.state
             entity.state = "quiescent"
             entity.state_since = self.time
+            previous_cause = self.entity_state_cause.get(entity.spec.id)
+            parents = [perturbation_event]
+            if previous_cause:
+                parents.append(previous_cause)
             event_id = self._record("entity_perturbed", entity=entity.spec.id,
-                                    parents=[perturbation.id], provenance=perturbation.provenance,
+                                    parents=parents, provenance=perturbation.provenance,
                                     details={"previous_state": previous, "new_state": "quiescent",
                                              "read_footprint": [f"state:{entity.spec.id}"],
                                              "write_footprint": [f"state:{entity.spec.id}"]})
@@ -355,22 +431,30 @@ class DCOM0:
         return sum(signal.amplitude for signal in self.active_signals.values()
                    if signal.target == entity_id)
 
-    def _incoming_drive(self, entity_id: str) -> tuple[float, list[str]]:
+    def _incoming_drive(self, entity_id: str) -> tuple[float, list[str], list[str]]:
         total = self._environmental_drive(entity_id)
         parents: list[str] = []
+        read_footprint = [f"entity-state:{entity_id}"]
         for signal in self.active_signals.values():
             if signal.target == entity_id:
-                parents.extend([signal.id, self.signal_cause.get(signal.id, "")])
+                signal_cause = self.signal_cause.get(signal.id)
+                if signal_cause:
+                    parents.append(signal_cause)
+                read_footprint.append(f"signal:{signal.id}")
         for rel in self.relationships.values():
             if rel.lifecycle == "active" and rel.spec.target == entity_id:
                 source = self.entities[rel.spec.source]
+                read_footprint.extend([f"relationship:{rel.spec.id}",
+                                       f"entity-state:{source.spec.id}"])
                 if source.state == "active":
                     total += rel.weight
-                    parents.append(rel.spec.id)
+                    relationship_cause = self.relationship_cause.get(rel.spec.id)
                     source_cause = self.entity_state_cause.get(source.spec.id)
+                    if relationship_cause:
+                        parents.append(relationship_cause)
                     if source_cause:
                         parents.append(source_cause)
-        return total, parents
+        return total, list(dict.fromkeys(parents)), read_footprint
 
     def _candidate_entities(self) -> list[Entity]:
         candidates = list(self.entities.values())
@@ -378,20 +462,25 @@ class DCOM0:
             candidates.reverse()
         return candidates
 
-    def _activate(self, entity: Entity, drive: float, parents: list[str]) -> bool:
+    def _activate(self, entity: Entity, drive: float, parents: list[str],
+                  read_footprint: list[str]) -> bool:
         cost = entity.spec.activation_cost
         if not self.account.debit(cost, time=self.time, operation="entity_activation",
                                   provenance=entity.spec.id):
             self._record("entity_activation_blocked", entity=entity.spec.id,
-                         parents=parents, details={"reason": "insufficient_resource",
-                                                   "required": cost})
+                         parents=parents,
+                         details={"reason": "insufficient_resource",
+                                  "required": cost,
+                                  "read_footprint": [*read_footprint,
+                                                     "account:shared-world-budget"]})
             return False
         entity.state = "active"
         entity.state_since = self.time
         event_id = self._record("entity_activated", entity=entity.spec.id,
-                                parents=[*parents, "account:shared-world-budget"],
+                                parents=parents,
                                 details={"incoming_drive": drive, "resource_cost": cost,
-                                         "read_footprint": [entity.spec.id, *parents],
+                                         "read_footprint": [*read_footprint,
+                                                            "account:shared-world-budget"],
                                          "write_footprint": [f"state:{entity.spec.id}",
                                                              "account:shared-world-budget"]})
         self.entity_state_cause[entity.spec.id] = event_id
@@ -439,13 +528,13 @@ class DCOM0:
             for entity in self._candidate_entities():
                 if entity.state != "quiescent":
                     continue
-                drive, parents = self._incoming_drive(entity.spec.id)
+                drive, parents, read_footprint = self._incoming_drive(entity.spec.id)
                 if (drive + self.EPS >= entity.spec.threshold
                         and self.account.stock + self.EPS >= entity.spec.activation_cost):
-                    eligible.append((entity, drive, parents))
+                    eligible.append((entity, drive, parents, read_footprint))
             # All guards are evaluated before the synchronous activation sweep.
-            for entity, drive, parents in eligible:
-                self._activate(entity, drive, parents)
+            for entity, drive, parents, read_footprint in eligible:
+                self._activate(entity, drive, parents, read_footprint)
             return
 
         # A single local event fires, then guards are recomputed. Newly enabled
@@ -455,15 +544,15 @@ class DCOM0:
             for entity in self._candidate_entities():
                 if entity.state != "quiescent":
                     continue
-                drive, parents = self._incoming_drive(entity.spec.id)
+                drive, parents, read_footprint = self._incoming_drive(entity.spec.id)
                 if (drive + self.EPS >= entity.spec.threshold
                         and self.account.stock + self.EPS >= entity.spec.activation_cost):
-                    selected = (entity, drive, parents)
+                    selected = (entity, drive, parents, read_footprint)
                     break
             if selected is None:
                 return
-            entity, drive, parents = selected
-            if not self._activate(entity, drive, parents):
+            entity, drive, parents, read_footprint = selected
+            if not self._activate(entity, drive, parents, read_footprint):
                 return
 
     def _integrate_relationship(self, relationship: Relationship, dt: float) -> None:
