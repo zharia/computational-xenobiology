@@ -1,0 +1,98 @@
+---
+id: CX-0012
+title: Define primitive ontology and dynamical semantics for CX-DCO
+type: research
+status: proposed
+priority: high
+workstream: WS-DCO
+milestone: M-004
+sprint:
+owner: unassigned
+created: 2026-12-30
+updated: 2026-12-30
+due:
+depends_on: [CX-0010, CX-0011, CX-0005, CX-0007]
+tags: [developmental-computation, hybrid-dynamics, graph-rewriting, emergent-dimensionality, energetics]
+---
+
+# Objective
+
+Produce a formal and experimentally operational foundation for developmental computational organisation: an energetically constrained, self-organising substrate in which discrete computational entities, continuous relational states and higher-order structures can co-evolve without a prescribed geometry.
+
+## Rationale
+
+The CX-DCO programme proposes that the computational substrate itself develops. That proposition requires more than a conceptual architecture. Its ontology, transition semantics, causal constraints, dimensionality claims and resource accounting must be precise enough to support controlled experiments and falsification.
+
+This work establishes the foundational specification before a large simulator or physical implementation is attempted.
+
+## Scope
+
+### Included
+
+- Primitive definitions for entities, discrete/quantised state, continuous stateful relationships, higher-order structures and history.
+- Hybrid transition semantics coupling continuous evolution, discrete events and structural rewriting.
+- Synchronous/asynchronous update alternatives and causal locality without fixed coordinates.
+- Candidate algebraic operations and composition requirements for relational transformations.
+- Operational distinctions between relational geometry, spectral dimension, dynamical dimension, topological dimension and fractal dimension.
+- Measurement limitations, estimator uncertainty and an intervention protocol for testing dimensionality feedback.
+- Resource state and accounting interfaces from the primitive ontology.
+- Distinction between model-native resources, physical energy/power/exergy/dissipation and variational free energy.
+- Minimal model specification, experimental controls, falsification conditions and reproducibility requirements.
+- Alignment with CX-0010, CX-0011, CX-0005 and CX-0007.
+
+### Excluded
+
+- Designing a complete artificial nervous system or general AI.
+- Prescribing fixed spatial coordinates, a global dimension or conventional sensory organs.
+- Selecting a final higher-order data structure or inventing a new algebra before requirements are established.
+- Imposing the Free Energy Principle as a universal law.
+- Claiming that abstract resource units are physical energy without a justified implementation mapping.
+- Designing physical hardware or claiming biological, cognitive, agentic or conscious status.
+- Building a large simulator before the primitive model and experimental protocol are specified.
+
+## Acceptance criteria
+
+- [ ] CX-DCO programme boundary and relation to the CX mandate are explicit.
+- [ ] Primitive ontology and identity criteria are specified.
+- [ ] Continuous relationship dynamics and discrete structural transitions have explicit semantics.
+- [ ] Update timing, asynchronous execution and causal locality are addressed.
+- [ ] Structural rewrite operations and their composition requirements are defined.
+- [ ] Higher-order interaction and irreducibility are operationally distinguished from pairwise simulation.
+- [ ] Dimensionality concepts, estimators, limitations and intervention criteria are documented.
+- [ ] Energy/resource balance and structural lifecycle costs are specified without conflating abstract and physical quantities.
+- [ ] Developmental history has an explicit representation and testable behavioural consequence.
+- [ ] A minimal executable model contract and matched experimental protocol are specified.
+- [ ] Falsification conditions, uncertainty and known limitations are documented.
+- [ ] Relevant literature has been critically mapped and bibliographic metadata checked.
+
+## Dependencies and risks
+
+Depends on the computational biological-organisation ontology (CX-0010), communication and information-coupling ontology (CX-0011), computational ontology (CX-0005) and computational model specification (CX-0007).
+
+Principal risks:
+
+- Quietly reintroducing fixed geometry through locality, neighbourhoods or resource transfer.
+- Treating a measured dimension as an architectural primitive.
+- Confusing higher-order notation with irreducible higher-order computation.
+- Treating abstract computational cost as physical thermodynamic energy.
+- Allowing a measurement artefact to become an emergence claim.
+- Making the primitive model so general that its semantics and experiments become untestable.
+
+## Outputs
+
+- [CX-DCO research specification](../../docs/research/developmental-computational-organisation.md)
+- [CX-DCO workstream](../workstreams/developmental-computational-organisation.md)
+- [M-004 milestone](../milestones/M-004-developmental-computational-organisation.md)
+- Primitive ontology and transition-semantics specification.
+- Dimensionality measurement and intervention protocol.
+- Resource-accounting specification.
+- Minimal executable model contract and experiment protocol.
+
+## Progress log
+
+### 2026-12-30
+
+- Created CX-DCO as a cross-cutting research programme, explicitly subordinate to the CX mandate and six-domain taxonomy.
+- Translated the reviewed research foundations into a staged programme covering ontology, hybrid dynamics, structural rewriting, emergent dimensionality, energetic constraints, environmental sensing, developmental learning and later physical realisation.
+- Preserved resource accounting in the primitive model while delaying experimental scarcity until the dedicated energetic stage.
+- Defined M-004 as the initial foundations milestone. Programme definition is complete as documentation; the technical research deliverables remain proposed and uncompleted.
