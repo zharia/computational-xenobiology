@@ -147,3 +147,7 @@ The aim is disciplined openness, not unconstrained speculation.
 - [Mathematical foundations of biological organisation and information](../library/mathematical-foundations-of-biological-organisation.md) maps relevant literature.
 
 A good CX formalism should be strong enough to derive non-trivial constraints and predictions, but general enough not to pre-decide what the computational world must contain.
+
+## Reusable formal foundations: Biognosis / BioLib
+
+The general formal structures developed in this methods framework may be supported by [Biognosis / BioLib](biognosis-integration.md), a separate Lean formalisation project. CX should reuse its definitions and theorems where their semantics fit, rather than duplicate them. BioLib does not prescribe the CX ontology or replace model-specific mathematics, environmental assumptions, numerical methods or empirical validation. Every integration must record the exact declaration, assumptions, provenance and strength of any bridge. See the [integration rationale and boundaries](biognosis-integration.md).
