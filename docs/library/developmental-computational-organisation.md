@@ -90,6 +90,16 @@ The integration proposed by CX-DCO remains a research hypothesis. Bibliographic 
 
 **Limitation and status:** This is a 2026 arXiv preprint, not a peer-reviewed journal publication. Its formalism is not a complete resource-aware, continuous-relational, higher-order substrate. In particular, it does not settle the integration of asynchronous local rewrites with continuous flows, resource reservation and the CX-DCO relational ontology.
 
+### Arrighi, P., Costes, M., Dowek, G. and Maignan, L. (2026). “Space-Time Deterministic Graph Rewriting.” Joint Proceedings of the STAF 2026 Workshops, CEUR Workshop Proceedings, vol. 4338.
+
+[CEUR proceedings paper](https://ceur-ws.org/Vol-4338/GCM-invited3.pdf) · [WRLA 2026 pre-proceedings](https://wrla2026.github.io/preproceedings/preproceedings.pdf)
+
+**Contribution:** Develops a strong space-time determinism property for non-terminating graph-rewriting systems. It shows why confluence alone can be too weak for asynchronous distributed dynamics: different rule-application schedules may change where and when events occur. The paper provides local conditions under which asynchronous applications generate well-defined, mutually consistent space-time events.
+
+**CX-DCO use:** Directly informs the semantics of asynchronous transitions, event ordering and schedule-independent causal histories. The distinction between confluence and space-time determinism should be preserved in the formal model and its verification obligations.
+
+**Limitation and status:** This is a 2026 workshop-proceedings paper, not a complete treatment of CX-DCO. Its graph-rewriting results still require integration with continuous relational flows, higher-order state, resource reservation and the programme's environmental ontology.
+
 ### Ehrig, H., Ehrig, K., Prange, U. and Taentzer, G. (2006). Fundamentals of Algebraic Graph Transformation. Springer. DOI: 10.1007/3-540-31188-2.
 
 [Springer record](https://doi.org/10.1007/3-540-31188-2)
