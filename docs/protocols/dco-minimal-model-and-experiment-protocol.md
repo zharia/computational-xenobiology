@@ -1,0 +1,251 @@
+# DCO protocol: minimal model contract and first experiments
+
+**Protocol ID:** CX-DCO-P-03  
+**Status:** Proposed model contract v0.1  
+**Applies to:** CX-0012 and CX-DCO Stages 1–3  
+**Related specifications:**
+- [DCO primitive ontology and hybrid semantics](../methods/dco-primitive-ontology-and-hybrid-semantics.md)
+- [DCO dimensionality protocol](dco-dimensionality-measurement.md)
+- [DCO resource accounting protocol](dco-resource-accounting.md)
+
+## 1. Purpose
+
+This protocol defines the smallest executable research model that can test whether discrete computational entities and continuously evolving relationships can form a persistent, dynamically consequential relational substrate without a fixed spatial lattice.
+
+It is not a proposal to build a complete artificial nervous system. It is a controlled experimental instrument for testing the first CX-DCO structural propositions.
+
+Higher-order interactions, emergent dimensionality, energy-dependent development and sensory specialisation are progressively tested in their respective stages. The primitive data contract must support their later representation without pretending that Stage 1 has already demonstrated them.
+
+## 2. Model identity and boundary
+
+**Model ID:** CX-DCO-M0  
+**Model name:** Minimal relational developmental substrate  
+**Version:** 0.1 specification  
+**Primary purpose:** Test discrete-continuous relational dynamics and structural change under declared causal and resource constraints.  
+**Initial environment:** A minimal, abstract but explicitly specified environment that provides interaction opportunities, external perturbations and resource inflow. The environment may be replaced by a physically grounded xenomorphic environment in later research.
+
+The model boundary includes:
+- computational entities and their discrete states;
+- active relationship instances and their continuous states;
+- relationship-formation opportunity events;
+- resource accounts and transfer rules;
+- the local event scheduler and transition semantics.
+
+The environment supplies only declared inputs and opportunities. The host computer, Python process, arrays, memory allocator and execution scheduler are implementation facilities unless explicitly mapped into the represented model.
+
+## 3. Initial state contract
+
+### 3.1 Entities
+
+Use a configurable population of labelled entities. Initial test sizes should include small cases sufficient for exhaustive inspection and larger cases sufficient to explore non-trivial relational organisation. The initial study should include at least three independent sizes and multiple random seeds.
+
+Each entity has:
+- a stable reference identifier;
+- a finite functional state set;
+- a current state;
+- declared local parameters;
+- a resource account or an explicit shared-account reference;
+- an event/provenance history reference.
+
+The initial benchmark state vocabulary may be:
+
+\[
+Q = \{\mathrm{quiescent},\ \mathrm{active},\ \mathrm{refractory}\}.
+\]
+
+This is a test vocabulary, not a universal ontology of neural entities. The model must record all permitted state transitions and dwell-time or event conditions.
+
+### 3.2 Relationships
+
+Stage 1 begins with pairwise relationship objects so that continuous relational dynamics can be isolated before higher-order interactions are introduced.
+
+Each relationship has:
+- a unique identifier;
+- two participant identifiers and declared direction/roles where applicable;
+- a lifecycle mode;
+- a bounded continuous coupling value \(w_r \in [0,1]\);
+- at least one additional continuous trace or memory variable \(h_r\) if required by the selected benchmark rule;
+- formation provenance and resource-account reference.
+
+The use of a bounded coupling value is a numerical convenience for this benchmark, not a claim that every relationship must have bounded scalar strength.
+
+### 3.3 Formation opportunities
+
+Initially disconnected entities cannot be connected by a global all-pairs query. The environment must explicitly provide relationship-formation opportunities, or the opportunity must arise through an admissible existing causal path.
+
+A formation opportunity:
+- is distinct from an active computational relationship;
+- identifies the participants and the mechanism that made formation possible;
+- may have a duration, rate, signal or resource condition;
+- can be rejected when structural or resource preconditions fail.
+
+This allows the substrate to begin without fixed coordinates while retaining causal limits on which relationships may form.
+
+### 3.4 Resources
+
+Each entity, relationship or shared compartment has a declared model-native resource account. Stage 1 uses abundant, uniform supply to avoid confounding the initial structural test with scarcity.
+
+The account interface must already support inflow, transfer, debit, conversion and audit. Scarcity and uneven availability are activated in Stage 4 under the separate resource-accounting protocol.
+
+## 4. Candidate benchmark dynamics
+
+The benchmark must include at least one relationship state that evolves independently of entity discrete states.
+
+A minimal candidate rule may use a continuous trace \(h_r\) and coupling \(w_r\):
+
+\[
+\dot{h}_r = \kappa_r\left(\phi_r(q_{src},q_{dst})-h_r\right)
+\]
+
+\[
+\dot{w}_r =
+\eta_r h_r(1-w_r)-\delta_r w_r.
+\]
+
+Here \(\phi_r\) maps the discrete participant states to a declared relationship drive, and \(\kappa_r,\eta_r,\delta_r\) are model parameters.
+
+This rule is a candidate test fixture only. It is not a proposed universal learning law. Alternative smooth growth/decay functions should be compared, and parameter values should be reported rather than silently tuned.
+
+Entity state transitions are event-driven. A declared relationship-mediated input may enable activation; an activation event may lead to a refractory state and later return to quiescence. Thresholds, event guards and dwell-times are parameters of the benchmark, not foundational truths.
+
+Formation and dissolution are structural events. Formation initialises relationship state and debits the declared resource cost. Dissolution applies the declared disposal/transfer rule and records the event. The selected rules must be local and causally enabled.
+
+## 5. Time and execution semantics
+
+The initial reference implementation should use:
+- continuous integration for relationship and resource variables between events;
+- local asynchronous discrete events;
+- an explicit event queue or equivalent scheduler;
+- declared guards or event hazards;
+- deterministic tie-breaking for reproducible simultaneous events;
+- a fixed-step synchronous variant as a comparison condition.
+
+The implementation must record integration method, tolerances, event ordering, stochastic generator, seeds and solver version.
+
+If two events can be applied concurrently, demonstrate that their affected state footprints are disjoint and that their effects commute under the model semantics. Otherwise resolve them through the declared event conflict policy.
+
+## 6. Initial experiment matrix
+
+| ID | Model condition | Isolated question |
+|---|---|---|
+| M0-A | Fixed pairwise structure and fixed relationship values | Baseline for structural change |
+| M0-B | Fixed topology with continuous relationship state | Does relational state matter without rewiring? |
+| M0-C | Dynamic pairwise structure with discrete edge creation/removal but no continuous relationship state | Does topology change matter independently? |
+| M0-D | Dynamic pairwise structure with continuous relationship state | Does the combined discrete-continuous substrate produce distinct behaviour? |
+| M0-E | M0-D with synchronous updates | Does global update order change the result? |
+| M0-F | M0-D with local asynchronous updates | Reference event semantics |
+
+Initial conditions, entity count, formation opportunities, external perturbations, parameter ranges, total resource supply and observation schedule should be matched wherever applicable.
+
+M0-A through M0-D isolate the contributions of static versus evolving relationships and continuous versus discrete relational state. M0-E and M0-F isolate update semantics. No result should be attributed to one factor when multiple conditions differ.
+
+## 7. Required experiment scenarios
+
+### Scenario 1 — Formation and persistence
+
+Start from disconnected entities with a declared set of formation opportunities. Observe whether relationships form, acquire state and persist under their maintenance rules.
+
+### Scenario 2 — Perturbation
+
+Perturb entity states or remove selected relationships. Measure whether local organisation persists, reorganises, repairs or collapses. Do not reward persistence without defining the perturbation and viability criterion.
+
+### Scenario 3 — Relationship-state ablation
+
+Repeat the experiment with continuous relationship variables frozen, removed or replaced by static values. Test whether the full model changes its future behaviour under matched conditions.
+
+### Scenario 4 — Update-order comparison
+
+Compare asynchronous event execution with a synchronous reference. Examine event order, conflict resolution, structural outcomes and reproducibility.
+
+### Scenario 5 — Label permutation
+
+Apply a bijective relabelling to entity identifiers while preserving the relational structure and parameters. The resulting trajectory should be isomorphic under the same event semantics. A result that depends on identifier order indicates an implementation artefact or an undeclared ordering assumption.
+
+### Scenario 6 — Causal opportunity removal
+
+Remove an environmental formation opportunity or its declared causal source. Verify that the corresponding relationship cannot form through an implicit all-pairs pathway.
+
+## 8. Measurements
+
+Every run must record:
+- entity count and discrete-state transitions;
+- relationship count, formation and dissolution events;
+- continuous relationship state trajectories;
+- participant sets, roles and causal parents;
+- event time, guards and event order;
+- resource balances, transfers and operation costs;
+- external opportunity and perturbation history;
+- connected components and reachability;
+- perturbation response and recovery;
+- numerical solver diagnostics and balance residuals.
+
+Task performance is not the primary Stage 1 outcome. The first objective is to establish the substrate's own structural and dynamical behaviour under precise rules.
+
+## 9. Verification and acceptance tests
+
+The executable model is not ready for scientific experiments until it passes:
+
+1. **Typed-structure integrity:** all participant identifiers resolve; arity and roles conform to type signatures.
+2. **State-domain integrity:** discrete and continuous state remain within declared domains.
+3. **Relationship independence:** relationship variables evolve and affect outcomes independently of entity state storage.
+4. **Formation causality:** every new relationship traces to an admissible opportunity or existing causal path.
+5. **Locality:** an event can only read and alter its declared causal footprint and interfaces.
+6. **Resource integrity:** accounts remain admissible; failed events do not partially debit resources.
+7. **Deterministic replay:** deterministic configurations reproduce the same trajectory.
+8. **Permutation equivariance:** relabelling structurally equivalent entities does not change the isomorphism class of the outcome.
+9. **Numerical convergence:** continuous trajectories are stable under appropriate solver refinement and tolerance checks.
+10. **Event auditability:** every discrete and structural event records its guard, causal inputs and effects.
+11. **No hidden geometry:** no spatial coordinates or lattice neighbourhoods enter the rule unless explicitly added in a later, justified physical model.
+12. **Separation of layers:** model-world quantities are not silently derived from implementation arrays, host memory or hardware operations.
+
+## 10. Stage 1 exit criteria
+
+Stage 1 is successful when:
+- the model executes without a fixed spatial lattice;
+- discrete entities and independently evolving relationships are represented;
+- structural formation and dissolution are explicit;
+- events are causally enabled and locally constrained;
+- resource accounting is present and passes its integrity checks;
+- perturbation and relationship-state ablations are reproducible;
+- synchronous/asynchronous differences are documented;
+- the implementation is verified against the model contract.
+
+A visually interesting pattern is not a success criterion. An observed structure must be described by reproducible state, relationship, event and measurement records.
+
+## 11. Extensions gated by later stages
+
+Do not implement these features in M0 merely because the ontology can represent them:
+- higher-order interactions: Stage 2;
+- dimensionality feedback and scale-dependent geometry: Stage 3;
+- scarcity-dependent formation, maintenance and reorganisation: Stage 4;
+- sensory-channel specialisation and active sensing: Stage 5;
+- persistent learned capability and transfer: Stage 6;
+- direct material computation: Stage 7.
+
+Stage 1's data model should not block later extensions, but the first experiment should remain small enough that its causal structure can be inspected and its results explained.
+
+## 12. Required run record
+
+Each execution must preserve:
+- model specification version and source revision;
+- initial configuration and environment parameters;
+- random seeds and event scheduler settings;
+- continuous solver and tolerances;
+- relationship opportunity and perturbation schedule;
+- resource ledger;
+- state and structural event history;
+- observation definitions and measurements;
+- test results, numerical residuals and known limitations.
+
+The event log is research provenance. Only state variables explicitly retained by the model influence future transitions.
+
+## 13. Falsification conditions
+
+The Stage 1 proposition is weakened if:
+- continuous relationship state adds no measurable effect over matched static or discrete-only controls;
+- structural formation depends on hidden global access rather than local or environmental opportunities;
+- event order or identifiers produce uncontrolled, irreproducible differences;
+- the model cannot preserve resource and structural invariants;
+- apparent persistence is an artefact of the chosen observation or perturbation procedure.
+
+A failed result should refine or reject the tested rule. It should not be rescued by adding unplanned capabilities to the substrate.
