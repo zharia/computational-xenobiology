@@ -80,6 +80,16 @@ The integration proposed by CX-DCO remains a research hypothesis. Bibliographic 
 
 **Limitation:** The framework does not alone define continuous relationship dynamics, local resource budgets, higher-order functional irreducibility or a theory of emergent dimensionality.
 
+### Arrighi, P., Costes, M. and Maignan, L. (2026). “Causal Graph Rewriting.” arXiv:2609.25188.
+
+[arXiv preprint](https://arxiv.org/abs/2609.25188)
+
+**Contribution:** A model of asynchronous local rule application on directed acyclic graphs. The directed edges encode both computational dependencies and locality constraints and are themselves subject to rewriting. The paper studies induced subgraphs, composition and preservation of locality across sequences of valid rewrites.
+
+**CX-DCO use:** Directly relevant to the unresolved combination of asynchronous updates, changing causal dependencies and locality without a fixed spatial lattice. It should inform event semantics and conflict analysis, rather than be treated as proof that the CX-DCO hybrid model is already solved.
+
+**Limitation and status:** This is a 2026 arXiv preprint, not a peer-reviewed journal publication. Its formalism is not a complete resource-aware, continuous-relational, higher-order substrate. In particular, it does not settle the integration of asynchronous local rewrites with continuous flows, resource reservation and the CX-DCO relational ontology.
+
 ### Ehrig, H., Ehrig, K., Prange, U. and Taentzer, G. (2006). Fundamentals of Algebraic Graph Transformation. Springer. DOI: 10.1007/3-540-31188-2.
 
 [Springer record](https://doi.org/10.1007/3-540-31188-2)
