@@ -29,6 +29,25 @@ This repository is the field's central, version-controlled knowledge base and de
 - [Contributing](CONTRIBUTING.md)
 - [Glossary](docs/reference/glossary.md)
 
+
+## Formal foundations: Biognosis / BioLib
+
+CX uses [Biognosis](https://github.com/zharia/Biognosis) as a complementary, reusable formal-foundations project. Its Lean library, **BioLib**, is intended to provide machine-checked mathematical definitions, structures and theorems for biological and biological-adjacent systems. It is a general-purpose formal library in its own repository—not a CX simulator, biological database or replacement for CX's scientific models and empirical research.
+
+**Why CX includes it:** CX repeatedly needs precise mathematical accounts of state, dynamics, organisation, interaction, resources, invariants and domain-specific mechanisms. Re-creating these foundations independently inside CX would invite duplicated definitions, divergent semantics and repeated proof effort. BioLib provides a shared place to formalise and verify reusable foundations, allowing CX to concentrate on its distinctive scientific task: constructing and investigating computational models of xenomorphic environments and studying how organisation behaves within them.
+
+The relationship is modular:
+
+- **Biognosis/BioLib** supplies reusable mathematical definitions and machine-checked results, reusing suitable upstream Lean projects rather than replacing them.
+- **CX** supplies scientific questions, environmental context, model interpretation, experiments and evidence standards.
+- **CX-specific models remain in CX.** Environmental models, xenomorphic hypotheses, simulation implementations, datasets and scientific interpretations are not displaced into BioLib.
+- **Reuse is semantic, not cosmetic.** A definition is adopted only when its assumptions and mathematical meaning fit. Bridges must identify whether they are equivalences, embeddings, projections, interpretations or partial correspondences.
+- **Formal proof is not empirical validation.** A theorem establishes consequences of formal assumptions; it does not establish biological existence, physical realisability or environmental realism.
+
+The intended flow is **formalise reusable mathematics in Biognosis; apply and contextualise it in CX; validate CX models using appropriate mathematical, computational and empirical methods**. The projects remain separately versioned. This reference does not imply that every CX component currently depends on BioLib.
+
+See the [Biognosis integration rationale](docs/methods/biognosis-integration.md), [Biognosis](https://github.com/zharia/Biognosis), and its [upstream integration strategy](https://github.com/zharia/Biognosis/blob/main/Documentation/Integration-Strategy.md).
+
 ## Repository architecture
 
 ```text
