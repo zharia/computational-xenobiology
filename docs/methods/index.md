@@ -17,6 +17,7 @@ The knowledge model describes scientific records; the computational model specif
 ## Mathematical foundations and transfer
 
 - [Mathematical foundations for Computational Xenobiology](mathematical-foundations.md) — algebraic, logical, probabilistic, dynamical, informational, thermodynamic and evolutionary formalisms, selected according to the research question.
+- [CX-DCO primitive ontology and hybrid semantics](dco-primitive-ontology-and-hybrid-semantics.md) — provisional formal ontology, hybrid transition semantics, causal locality, structural rewriting and composition requirements.
 - [Biological-to-computational transfer](../foundations/biological-to-computational-transfer.md) — the method for separating biological phenomena, organisational principles, mechanisms, constraints and substrates before computational realisation.
 
 ## Control, learning and feedback
