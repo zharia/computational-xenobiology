@@ -104,6 +104,8 @@ class ModelConfig:
         if self.initial_resource < 0 or self.resource_inflow_rate < 0:
             raise ValueError("resource stock and inflow must be non-negative")
         ids = [e.id for e in self.entities]
+        if not ids:
+            raise ValueError("at least one computational entity is required")
         if len(ids) != len(set(ids)):
             raise ValueError("entity identifiers must be unique")
         if any(e.state not in VALID_STATES for e in self.entities):
@@ -316,7 +318,7 @@ class DCOM0:
                                         provenance=payload.provenance,
                                         details={"signal_id": payload.id,
                                                  "amplitude": payload.amplitude,
-                                                 "read_footprint": [payload.id],
+                                                 "read_footprint": [f"signal:{payload.id}"],
                                                  "write_footprint": [f"signal:{payload.id}"]})
                 self.signal_cause[payload.id] = event_id
             elif kind == "signal_off":
@@ -335,6 +337,10 @@ class DCOM0:
                     details={"perturbation_id": payload.id,
                              "action": payload.action,
                              "target_id": payload.target_id,
+                             "read_footprint": [
+                                 f"relationship:{payload.target_id}"
+                                 if payload.action == "remove_relationship"
+                                 else f"entity-state:{payload.target_id}"],
                              "write_footprint": [f"perturbation:{payload.id}"]})
                 self._apply_perturbation(payload, perturbation_event)
 
