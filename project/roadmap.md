@@ -5,6 +5,7 @@
 - Create the literature map and evidence framework.
 - Establish the knowledge base, publication conventions and site.
 - Define a first tractable computational research demonstrator.
+- Formalise the CX-DCO primitive ontology and hybrid dynamics before implementing a minimal developmental computational substrate.
 
 ## Medium term
 - Formalise the environment ontology (CX-0005), then extend it with domain modules such as computational biological organisation (CX-0010) and mathematical representations.
