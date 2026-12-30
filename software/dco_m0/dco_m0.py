@@ -257,8 +257,9 @@ class DCOM0:
         for relationship_id in self.relationships:
             self.relationship_cause[relationship_id] = initial_event
         for entity in self.entities.values():
-            if entity.state != "quiescent":
-                self.entity_state_cause[entity.spec.id] = initial_event
+            # The initial event establishes the initial state of every entity,
+            # including quiescent entities whose state may gate later events.
+            self.entity_state_cause[entity.spec.id] = initial_event
 
     def _queue(self, at: float, kind: str, payload: Any) -> None:
         if at <= self.config.duration + self.EPS:
@@ -446,14 +447,17 @@ class DCOM0:
                 source = self.entities[rel.spec.source]
                 read_footprint.extend([f"relationship:{rel.spec.id}",
                                        f"entity-state:{source.spec.id}"])
+                relationship_cause = self.relationship_cause.get(rel.spec.id)
+                source_cause = self.entity_state_cause.get(source.spec.id)
+                target_cause = self.entity_state_cause.get(entity_id)
+                if relationship_cause:
+                    parents.append(relationship_cause)
+                if source_cause:
+                    parents.append(source_cause)
+                if target_cause:
+                    parents.append(target_cause)
                 if source.state == "active":
                     total += rel.weight
-                    relationship_cause = self.relationship_cause.get(rel.spec.id)
-                    source_cause = self.entity_state_cause.get(source.spec.id)
-                    if relationship_cause:
-                        parents.append(relationship_cause)
-                    if source_cause:
-                        parents.append(source_cause)
         return total, list(dict.fromkeys(parents)), read_footprint
 
     def _candidate_entities(self) -> list[Entity]:
