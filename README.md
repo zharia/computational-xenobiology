@@ -18,6 +18,7 @@ This repository is the field's central, version-controlled knowledge base and de
 - [Research taxonomy](docs/foundations/taxonomy.md)
 - [Grand challenges](docs/research/grand-challenges.md)
 - [Research programmes](docs/research/programmes.md)
+- [Developmental computational organisation (CX-DCO)](docs/research/developmental-computational-organisation.md)
 - [Research roadmap](docs/roadmap/index.md)
 - [Biological-to-computational transfer](docs/foundations/biological-to-computational-transfer.md)
 - [Mathematical foundations for CX](docs/methods/mathematical-foundations.md)
