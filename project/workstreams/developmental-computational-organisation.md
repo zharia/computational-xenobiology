@@ -1,7 +1,7 @@
 ---
 id: WS-DCO
 title: Developmental computational organisation
-status: proposed
+status: active
 lead: unassigned
 ---
 
@@ -43,4 +43,4 @@ Resource state and accounting interfaces are part of the primitive model from St
 - Reproducible studies, validation evidence and limitations.
 - Physical mapping study only after the abstract model is sufficiently stable.
 
-The workstream is proposed. The research specification is a programme plan, not evidence that these outputs have been completed.
+The workstream is active. CX-0012 has delivered the documentary formal ontology and research protocols; subsequent work must implement and test the minimal substrate according to those specifications. Programme documentation is not evidence that executable dynamics or physical behaviour have already been demonstrated.
