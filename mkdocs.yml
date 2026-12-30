@@ -109,6 +109,7 @@ nav:
       - Units and quantities: methods/units-and-quantities.md
       - Mathematical notation: methods/mathematical-notation.md
       - Mathematical foundations: methods/mathematical-foundations.md
+      - CX-DCO primitive ontology and hybrid semantics: methods/dco-primitive-ontology-and-hybrid-semantics.md
       - Computational methods: methods/computational-methods.md
       - Scientific knowledge model: methods/knowledge-model.md
       - Computational model specification: methods/computational-model-specification.md
@@ -116,12 +117,17 @@ nav:
       - Model validation: methods/validation.md
       - Reproducibility: methods/reproducibility.md
       - Adaptive control, learning and feedback: methods/adaptive-control-learning-feedback.md
-      - Protocols: protocols/index.md
+      - Protocols:
+          - protocols/index.md
+          - DCO dimensionality measurement: protocols/dco-dimensionality-measurement.md
+          - DCO resource accounting: protocols/dco-resource-accounting.md
+          - DCO minimal model and experiments: protocols/dco-minimal-model-and-experiment-protocol.md
   - Library:
       - Foundational literature:
           - library/index.md
           - Annotated literature guide: library/foundational-literature.md
           - Mathematical foundations of biological organisation: library/mathematical-foundations-of-biological-organisation.md
+          - Developmental computational organisation: library/developmental-computational-organisation.md
           - Interactive science and model-based learning: library/interactive-science-and-model-based-learning.md
           - Life, ageing, death and persistence: library/life-history-mortality.md
           - Critical literature review protocol: library/literature-review-protocol.md
