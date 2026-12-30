@@ -58,4 +58,4 @@ Resource state and accounting interfaces are part of the primitive model from St
 - Reproducible evidence, validation results and limitations.
 - Physical mapping study only after the abstract model is sufficiently stable and a physical claim warrants it.
 
-The workstream is active. CX-0012 has delivered the documentary formal ontology and research protocols; subsequent work must implement and test the minimal substrate according to those specifications. Programme documentation is not evidence that executable dynamics or physical behaviour have already been demonstrated.
+The workstream is active. CX-0012 delivered the documentary formal ontology and research protocols. CX-0013 now supplies the first bounded CX-DCO-M0 executable reference implementation and contract tests. Repository CI and independent review remain outstanding; the prototype is not a validated scientific model and does not demonstrate physical behaviour. Subsequent work must first verify the substrate against the contract, then couple it to specified CX-WLD/CX-ENV environments.

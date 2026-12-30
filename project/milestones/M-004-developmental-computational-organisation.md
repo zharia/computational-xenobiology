@@ -34,12 +34,16 @@ This milestone establishes the substrate and its test contract. It does not comp
 - [x] A causal intervention is specified to test whether emergent relational organisation influences later dynamics.
 - [x] Resource accounting is explicit and consistent; model-native units are not misrepresented as joules.
 - [x] The environmental interface is explicit, and the abstract M0 test fixture is distinguished from subsequent xenomorphic environment integration.
-- [ ] A minimal executable model specification and reproducible experiment protocol are pending independent review.
+- [x] A minimal executable model specification and reproducible experiment protocol are documented.
+- [x] A bounded CX-DCO-M0 executable reference prototype and 12-test contract suite have been produced.
+- [ ] Repository CI passes for the M0 implementation and documentation changes.
+- [ ] Independent review confirms the executable implementation against the model contract.
 - [x] Major assumptions, alternatives, failure modes and unresolved questions are documented.
 
 ## Work items
 
 - CX-0012 — Define the primitive ontology and dynamical semantics for CX-DCO.
+- CX-0013 — Implement and verify the CX-DCO-M0 reference substrate.
 
 ## Dependencies
 
@@ -48,4 +52,4 @@ CX-0010 computational biological-organisation ontology; CX-0011 communication an
 
 ## Review note — 2026-12-30
 
-The CX-0012 formal ontology, dimensionality protocol, resource-accounting protocol, minimal-model experiment contract and literature map have been drafted and linked. The selected asynchronous semantics are a provisional baseline, not an empirically established winner. M-004 remains in review pending independent review of the model contract, source-by-source bibliographic verification and repository-wide checks. No executable simulator or physical implementation is claimed as complete.
+The CX-0012 formal ontology, dimensionality protocol, resource-accounting protocol, minimal-model experiment contract and literature map have been drafted and linked. CX-DCO-M0 version 0.1.0 has now been implemented as a bounded executable prototype with 12 local contract tests passing. M-004 remains in review pending CI, independent implementation review, source-by-source bibliographic verification and repository-wide checks. No environment-coupled study, emergent dimensionality result or physical implementation is claimed.

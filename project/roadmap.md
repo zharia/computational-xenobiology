@@ -3,7 +3,7 @@
 ## Near term
 - Maintain the environment-first mandate, scope standard and six-domain taxonomy as the governing structure of CX.
 - Complete independent review of the CX-DCO primitive ontology, hybrid dynamics, minimal-model contract and supporting literature checks.
-- Implement the bounded CX-DCO-M0 substrate against its explicitly declared abstract test fixture; verify the formal and experimental contract without presenting this as a completed world study.
+- Complete CI and independent review of the bounded CX-DCO-M0 implementation against its declared abstract test fixture; close implementation gaps without presenting it as a completed world study.
 - Formalise and mature the CX environment ontology and the interfaces needed to couple computational organisation to specified world and environmental-process models.
 
 ## Medium term

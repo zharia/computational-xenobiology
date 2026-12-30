@@ -92,6 +92,7 @@ Principal risks:
 - [Resource-accounting specification](../../docs/protocols/dco-resource-accounting.md).
 - [Minimal model contract and experiment protocol](../../docs/protocols/dco-minimal-model-and-experiment-protocol.md).
 - [Critical CX-DCO literature map](../../docs/library/developmental-computational-organisation.md).
+- [CX-0013 — M0 executable reference implementation](CX-0013-dco-m0-reference-implementation.md) records the separate implementation and verification work.
 
 ## Progress log
 
@@ -115,3 +116,4 @@ Principal risks:
 - Clarified the programme hierarchy and the staged relation between the portable substrate, the abstract M0 test fixture and later environment-coupled studies using specified xenomorphic environments.
 - Added a critical literature map covering hybrid dynamics, graph rewriting, higher-order systems, dimensionality measurement and thermodynamics. Distinguished the 2026 asynchronous causal graph-rewriting preprint from the separate 2026 space-time-deterministic graph-rewriting workshop paper, and added schedule-independence testing to the M0 protocol. Full source-by-source bibliographic verification remains open.
 - Documentary acceptance criteria are complete. This work item remains in review pending literature metadata verification and repository-wide checks.
+- The executable implementation was deliberately separated into CX-0013 so that the foundational ontology/protocol deliverable remains distinct from code implementation and executable verification.
