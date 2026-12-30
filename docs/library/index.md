@@ -9,6 +9,7 @@ It is deliberately broader than a conventional astrobiology reading list. CX is 
 ## Browse the collection
 
 - [Mathematical foundations of biological organisation and information](mathematical-foundations-of-biological-organisation.md) — annotated research map covering information theory, stochastic channels, synergy, feedback, thermodynamics and evolutionary signalling.
+- [Developmental computational organisation](developmental-computational-organisation.md) — critical research map for hybrid dynamics, graph rewriting, higher-order interactions, emergent geometry, dimensionality measurement and thermodynamics of computation.
 - [Foundational literature: annotated guide](foundational-literature.md) — authors, works, intellectual contributions, CX relevance and evidential cautions.
 - [Interactive science and model-based learning](interactive-science-and-model-based-learning.md) — design principles from PEEBEDU and primary literature on model-based instruction, interactivity, accessibility and critical model evaluation.
 - [Life, ageing, death and the ecology of persistence](life-history-mortality.md) — critical synthesis of cell-death mechanisms, senescence, organismal ageing, survival statistics, competing risks and decomposition ecology.
