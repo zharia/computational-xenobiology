@@ -232,7 +232,7 @@ Two events may be applied concurrently only when their footprints are independen
 
 For simultaneous or near-simultaneous events, the implementation must either apply a declared deterministic ordering, resolve a joint event through an explicitly specified rule, or preserve the nondeterminism as part of the model.
 
-The scheduler's tie-breaking behaviour must be reproducible. Confluence should be tested where different valid rewrite orders are intended to lead to equivalent results. Non-confluent cases are not automatically invalid, but their path dependence must be visible.
+The scheduler's tie-breaking behaviour must be reproducible. Confluence should be tested where different valid rewrite orders are intended to lead to equivalent results. In non-terminating distributed systems, confluence alone may not guarantee that event timing and locations are independent of evaluation order. Where schedule-independent space-time histories are required, test the stronger space-time determinism conditions developed for asynchronous graph-rewriting systems. Non-confluent cases are not automatically invalid, but their path dependence must be visible.
 
 ### 4.6 State continuity across structural changes
 
@@ -379,7 +379,7 @@ The formal research should investigate at least:
 - compositionality: valid local transformations can be combined under declared conditions;
 - determinism or explicit nondeterminism: execution order and event semantics are unambiguous.
 
-Algebraic graph transformation provides a mature foundation for discrete structural rewriting. Causal graph dynamics provides an axiomatic account of evolving graphs under bounded information propagation. Algebraic dynamical systems provide a compositional account of dynamic models using term rewriting. None of these, alone, provides the full CX-DCO formalism.
+Algebraic graph transformation provides a mature foundation for discrete structural rewriting. Causal graph dynamics provides an axiomatic account of evolving graphs under bounded information propagation. The 2026 preprint on causal graph rewriting is especially close to the asynchronous case: it treats directed edges as both computational dependencies and locality constraints, and allows those edges to be rewritten. Algebraic dynamical systems provide a compositional account of dynamic models using term rewriting. None of these, alone, provides the full CX-DCO formalism.
 
 ## 8. Dimensionality is not a primitive variable
 
@@ -454,6 +454,7 @@ A CX-DCO model claiming conformance to this specification must provide:
 
 - Mosterman, P. J. and Biswas, G. (1997), [Formal Specifications for Hybrid Dynamical Systems](https://ijcai.org/proceedings/1997/84).
 - Arrighi, P. and Dowek, G. (2013), [Causal Graph Dynamics](https://doi.org/10.1016/j.ic.2012.10.019).
+- Arrighi, P., Costes, M. and Maignan, L. (2026), [Causal Graph Rewriting](https://arxiv.org/abs/2609.25188), arXiv:2609.25188, preprint. Asynchronous local rules on directed acyclic graphs, with edges encoding dependencies and locality.
 - Ehrig, H., Ehrig, K., Prange, U. and Taentzer, G. (2006), [Fundamentals of Algebraic Graph Transformation](https://doi.org/10.1007/3-540-31188-2).
 - Jones, I., Swan, J. and Giansiracusa, J. (2024), [Algebraic Dynamical Systems in Machine Learning](https://doi.org/10.1007/s10485-023-09762-9).
 - Grattarola, D., Livi, L. and Alippi, C. (2021), [Learning Graph Cellular Automata](https://papers.nips.cc/paper_files/paper/2021/hash/af87f7cdcda223c41c3f3ef05a3aaeea-Abstract.html).
