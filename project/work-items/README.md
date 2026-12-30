@@ -12,6 +12,7 @@ Completed and cancelled work items remain in the repository as part of the proje
 - **CX-0005 — Computational ontology:** uses the knowledge model to define the domain ontology without tying it to a specific implementation.
 - **CX-0010 — Computational biological organisation ontology:** defines a substrate-open domain module for persistence, maintenance, heredity, evolution and collective organisation within computational worlds.
 - **CX-0011 — Communication and information coupling ontology:** formalises the signal/channel/transduction/interpretation chain, distinct capacity measures, adaptive calibration and reciprocal coupling.
+- **CX-0012 — Developmental computational organisation foundations:** specifies the primitive ontology, hybrid dynamics, structural rewriting, emergent-dimensionality tests and resource accounting for CX-DCO.
 - **CX-0007 — Computational Model Specification:** defines the model-level contract for semantics, scales, boundaries, transformations and validation.
 - **CX-0008 — Xenomorphic Environment Specification:** translates the field mandate into an environment-level contract for realistic world models, governing constraints, coupled dynamics and evidential grounding.
 
