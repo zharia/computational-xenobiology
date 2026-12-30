@@ -58,7 +58,12 @@ keywords: computational xenobiology, xenomorphic environments, computational wor
     <a class="cx-domain" href="methods/validation/"><span class="cx-domain-no">05 / MODEL SCIENCE</span><div class="cx-domain-symbol symbol-code"><span>V</span><span>R</span><span>U</span><span>M</span></div><h3>Model Science<br>and Validation</h3><p>Multi-physics coupling, numerical methods, verification, empirical validation, uncertainty and reproducibility.</p><span class="cx-domain-link">Explore the domain ↗</span></a>
     <a class="cx-domain" href="data/"><span class="cx-domain-no">06 / KNOWLEDGE</span><div class="cx-domain-symbol symbol-network"><i></i><i></i><i></i><i></i><i></i></div><h3>Data and Scientific<br>Infrastructure</h3><p>Environmental datasets, reference conditions, metadata, provenance, ontologies and reusable research instruments.</p><span class="cx-domain-link">Explore the domain ↗</span></a>
   </div>
-  <p class="cx-domain-note">These are the six core research domains. Governance and research integrity provide cross-cutting oversight; they are not presented as a seventh scientific domain. <a href="research/programmes/">See the seven coordinating programmes.</a></p>
+  <p class="cx-domain-note">These are the six core research domains. Governance and research integrity provide cross-cutting oversight; they are not presented as a seventh scientific domain. <a href="research/programmes/">See the coordinating programmes.</a></p>
+</section>
+
+<section class="cx-section cx-method cx-dco-feature">
+ <div class="cx-kicker">A CROSS-CUTTING RESEARCH PROGRAMME <span>— 02C</span></div>
+ <div class="cx-method-grid"><h2>Organisation<br><em>within worlds.</em></h2><div><p class="cx-lede-dark">CX-DCO investigates how computational organisation can develop rather than being fully prescribed in advance. It provides a candidate organisational substrate: an instrument whose structures, relationships, resource use and capabilities can change through interaction.</p><p>The substrate is not itself the scientific centre of CX, nor is it presumed to be an organism or a nervous system. The central CX question is what happens when it is coupled to a scientifically constrained xenomorphic environment: how environmental conditions shape its development, how its organisation responds, and how any reciprocal effects alter the coupled system. Reusing comparable substrate rules across different environments can reveal which organisational outcomes depend on the world in which they develop.</p><a class="cx-arrow-link" href="research/developmental-computational-organisation/">Explore CX-DCO <span>↗</span></a></div></div>
 </section>
 
 <section class="cx-section cx-method">

@@ -28,6 +28,14 @@ The mathematical, numerical and methodological foundations required to construct
 
 Environmental datasets, reference conditions, model metadata, provenance, ontologies, schemas, interoperability and reusable instruments that directly enable xenomorphic environment research.
 
+## Core domains and research programmes
+
+The six domains above define the principal scientific areas of CX. Research programmes coordinate work across them; a programme does not create a new domain simply because it has a distinctive methodology or technical substrate.
+
+CX-DCO is cross-cutting because its evolving computational-organisational substrate can support investigations spanning several domains. It couples most directly to CX-WLD and CX-ENV when instantiated in specified environments; it interfaces with CX-LIF when possible biological or life-like organisation is the question, and with CX-COM when sensing, signalling or information coupling is involved. CX-EXP, CX-MOD, CX-DAT and CX-GOV provide the exploratory, formal, provenance and integrity capabilities that make those studies interpretable and reproducible.
+
+Accordingly, CX-DCO is an enabling programme within an environment-first discipline—not an alternative centre for CX and not a seventh core research domain. Its standalone substrate experiments establish methods; its wider scientific contribution is assessed through environment-coupled and, where useful, comparative studies.
+
 ## Cross-cutting capabilities
 
 These are capabilities used across the core domains, not independent definitions of CX:

@@ -16,6 +16,16 @@ The purpose is not merely to depict unfamiliar worlds. It is to construct models
 
 The xenomorphic environment is the primary research object. Its constituent sciences and technologies are supporting disciplines and instruments.
 
+## How research programmes relate to the mandate
+
+The six core research domains organise the principal kinds of scientific work within CX. Research programmes coordinate inquiry across those domains; they are not additional domains and do not displace the environment as the field's primary object.
+
+CX-DCO is one such cross-cutting enabling programme. It investigates how computational organisation can develop endogenously within a model, using a candidate evolving relational substrate as a research instrument. It is not, in itself, a theory of life, an organism simulator or a programme to reproduce a nervous system. Nervous-like organisation is one possible application, not a prescribed destination.
+
+The CX significance of DCO lies in **environment–organisation coupling**. A scientifically specified environment must materially constrain the substrate through declared signals, resources, gradients, perturbations, boundary conditions, material assumptions or timescales. Where the model supports reciprocal effects, the organisation may also alter its environment. The object of investigation is then the coupled system and its developmental history—not an abstract network considered in isolation.
+
+An environment-agnostic substrate and a minimal abstract test environment are legitimate early instruments for establishing formal semantics and isolating mechanisms. They do not, by themselves, complete the environmental investigation required for a central CX result. As the programme matures, the same or explicitly varied substrate rules should be coupled to distinct CX-WLD and CX-ENV environment models so that researchers can compare how different worlds constrain and shape organisation. Any conclusions must remain proportionate to the models and evidence used.
+
 ## What is meant by a xenomorphic environment?
 
 A xenomorphic environment is a computationally represented world or environment that is unfamiliar, inaccessible or materially different from the environments available to ordinary terrestrial experience. It may be an Earth-analogue world whose significance lies in its inaccessibility, or a world with unfamiliar conditions, structures or processes. Its xenomorphic character does not require exotic physics, exotic chemistry or the presence of life. Relevant differences may include:

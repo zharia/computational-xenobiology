@@ -17,6 +17,7 @@
 13. **Responsible investigation:** assess ethical, environmental, biosafety, biosecurity, legal and dual-use implications where relevant.
 
 14. **Biological-to-computational openness:** transfer biological concepts through explicit abstraction and necessity analysis. Do not assume terrestrial mechanisms, substrates, geometries, timescales or organisational forms are universal. Distinguish world-internal rules from implementation and physical execution constraints.
+15. **Environment–organisation coupling:** an organisational substrate studied within CX must be coupled to declared environmental conditions that materially constrain its development. An abstract test fixture may isolate foundational mechanisms, but it is not a substitute for later investigation in specified xenomorphic environments. Represent reciprocal environmental effects where the model supports them; do not assume them where it does not.
 
 ## A practical consequence
 

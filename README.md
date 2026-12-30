@@ -6,6 +6,8 @@ Computational Xenobiology (CX) constructs, represents and systematically explore
 
 The central research object is the **xenomorphic environment**. Physics, chemistry, planetary science, biology, mathematics, computation and artificial intelligence provide constraints, knowledge and instruments; none of them alone defines the field. Life is a major subject of investigation where relevant, but neither biology nor AI is the disciplinary centre.
 
+ **Where CX-DCO fits:** Developmental computational organisation (CX-DCO) is a cross-cutting enabling programme, not a seventh core domain and not a change in the field's centre of gravity. It develops a candidate computational-organisational substrate for investigating how organisation can arise and change under environmental constraints. Its specifically CX contribution is realised through the coupling of that substrate to scientifically specified environments: the environment shapes the organisation, and reciprocal effects are modelled where warranted. An isolated substrate model is a necessary research instrument, not the final environmental investigation.
+
 This repository is the field's central, version-controlled knowledge base and development environment. It contains the mandate, scope, research programmes, literature, publications, models, data, protocols, software and project operations.
 
 > **Status:** Foundational research initiative. Its mandate, terminology and theoretical claims remain open to scholarly scrutiny; proposed conventions are not to be mistaken for established scientific consensus.

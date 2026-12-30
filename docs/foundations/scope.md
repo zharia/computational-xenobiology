@@ -75,6 +75,20 @@ The following may be essential sources of theory, data or methods, but are not i
 - mathematics, information theory, systems science and network theory;
 - philosophy of science, philosophy of biology, philosophy of mind and metaphysics, where they clarify concepts, assumptions, hypotheses or inference relevant to environmental research.
 
+## Cross-cutting enabling programme: CX-DCO
+
+CX-DCO develops and investigates a candidate computational substrate whose organisation can change through its own relational and dynamical processes. It is a cross-cutting programme and enabling method, not a seventh core research domain. It does not redefine CX as computational biology, neuroscience, artificial life or general AI.
+
+The distinction between an enabling model and a central CX investigation is important:
+
+- **Foundational substrate work** may use a minimal abstract test environment to specify entities, relationships, structural change, resource semantics, causal locality and environmental interfaces. This work can be necessary preparation for CX research.
+- **Environment-coupled DCO research** investigates how a specified xenomorphic environment materially constrains developmental organisation through its signals, resources, gradients, perturbations, boundary conditions, substrate assumptions or timescales. Where justified, it also investigates how the organisation modifies environmental conditions.
+- **Comparative DCO research** can reuse the same or carefully controlled substrate rules across distinct environment models to identify which developmental outcomes are robust and which depend on particular environmental conditions.
+
+A standalone adaptive network, abstract nervous-system model or self-organising simulator does not become central CX merely by being complex or biologically suggestive. Its central CX relevance must be established through a substantive environment question or through a method indispensable to the scientific construction and exploration of xenomorphic environments. CX-DCO does not itself establish that a model is alive, biological, cognitive, agentic or conscious; such interpretations require separate definitions and evidence, and life-related applications belong at the appropriate interface with CX-LIF.
+
+The intended programme interfaces are complementary: CX-WLD and CX-ENV specify the worlds and environmental processes; CX-DCO supplies a candidate model of developing computational organisation; CX-LIF provides the life and ecological questions where relevant; CX-COM addresses communication and information coupling where those mechanisms are under study; CX-EXP and CX-MOD support controlled exploration, formalisation and validation; CX-DAT and CX-GOV support provenance and research integrity.
+
 ## Explicit exclusions
 
 The following are outside the central scope unless they are materially integrated into a qualifying CX environment study:
