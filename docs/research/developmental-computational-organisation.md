@@ -410,6 +410,18 @@ This is a targeted starting set, not a completed systematic review. References s
 - [Model validation](../methods/validation.md) governs the distinction between formal, computational, empirical and physical validation.
 - [CX-COM — Xenomorphic communication and information coupling](xenomorphic-communication-and-information-coupling.md) covers communication and information coupling where those questions intersect this programme.
 
+## CX-0012 foundation documents
+
+The first formal foundations work is tracked under [CX-0012](../../project/work-items/CX-0012-developmental-computational-organisation-foundations.md). Its specifications are separated by purpose:
+
+- [Primitive ontology and hybrid transition semantics](../methods/dco-primitive-ontology-and-hybrid-semantics.md) defines entities, relationship state, higher-order structures, history, causal locality, event semantics and structural rewriting.
+- [Dimensionality measurement and feedback protocol](../protocols/dco-dimensionality-measurement.md) defines the distinct dimensionality concepts, estimators, perturbation-response criteria and causal intervention.
+- [Resource and energetic accounting protocol](../protocols/dco-resource-accounting.md) defines model-native resource semantics, physical energy mapping and structural lifecycle costs.
+- [Minimal model and first-experiments protocol](../protocols/dco-minimal-model-and-experiment-protocol.md) specifies CX-DCO-M0, candidate transition rules, controls, verification and falsification conditions.
+- [Critical literature map](../library/developmental-computational-organisation.md) records the relevant formal, dynamical, higher-order, dimensionality and thermodynamic literature with its limits.
+
+These documents are proposed specifications and protocols. They establish a research contract; they do not claim that the minimal substrate has yet been implemented, that dimensionality has emerged, or that a physical energy model has been calibrated.
+
 ## Immediate deliverable
 
 The first work package is to formalise the primitive ontology and hybrid transition semantics while preserving resource accounting from the outset. It must specify the relational state, structural rewrites, causal locality, history representation and operational dimensionality questions sufficiently to support a minimal executable research model.
