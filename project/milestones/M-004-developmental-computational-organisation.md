@@ -1,7 +1,7 @@
 ---
 id: M-004
 title: Establish developmental computational organisation foundations
-status: proposed
+status: in-review
 ---
 
 # M-004 — Establish developmental computational organisation foundations
@@ -23,17 +23,17 @@ This milestone establishes the research foundations. It does not require a compl
 
 ## Exit criteria
 
-- [ ] The research boundary is shown to comply with the CX mandate and scope standard.
-- [ ] The primitive ontology defines identity, state, relationship, higher-order structure, relevant history and environmental coupling.
-- [ ] Continuous evolution, discrete transitions and structural rewrites have explicit semantics.
-- [ ] Synchronous and asynchronous update models have been compared or a justified initial choice is recorded.
-- [ ] Locality and causal propagation are defined without assuming a fixed coordinate geometry.
-- [ ] Higher-order irreducibility has a fair comparison protocol with explicit resource, latency, state and structural constraints.
-- [ ] Dimensionality concepts are distinguished, operationalised and linked to multiple suitable diagnostics.
-- [ ] A causal intervention is specified to test whether emergent relational organisation influences later dynamics.
-- [ ] Resource accounting is explicit and consistent; model-native units are not misrepresented as joules.
-- [ ] A minimal executable model specification and reproducible experiment protocol are reviewed.
-- [ ] Major assumptions, alternatives, failure modes and unresolved questions are documented.
+- [x] The research boundary is shown to comply with the CX mandate and scope standard.
+- [x] The primitive ontology defines identity, state, relationship, higher-order structure, relevant history and environmental coupling.
+- [x] Continuous evolution, discrete transitions and structural rewrites have explicit semantics.
+- [x] Synchronous/asynchronous semantics are addressed, with asynchronous piecewise-deterministic events selected as a provisional baseline and synchronous execution retained as a control.
+- [x] Locality and causal propagation are defined without assuming a fixed coordinate geometry.
+- [x] Higher-order irreducibility has a fair comparison protocol with explicit resource, latency, state and structural constraints.
+- [x] Dimensionality concepts are distinguished, operationalised and linked to multiple suitable diagnostics.
+- [x] A causal intervention is specified to test whether emergent relational organisation influences later dynamics.
+- [x] Resource accounting is explicit and consistent; model-native units are not misrepresented as joules.
+- [ ] A minimal executable model specification and reproducible experiment protocol are pending independent review.
+- [x] Major assumptions, alternatives, failure modes and unresolved questions are documented.
 
 ## Work items
 
@@ -42,3 +42,8 @@ This milestone establishes the research foundations. It does not require a compl
 ## Dependencies
 
 CX-0010 computational biological-organisation ontology; CX-0011 communication and information-coupling ontology; CX-0005 computational ontology; CX-0007 computational model specification; CX thermodynamic and model-validation foundations.
+
+
+## Review note — 2026-12-30
+
+The CX-0012 formal ontology, dimensionality protocol, resource-accounting protocol, minimal-model experiment contract and literature map have been drafted and linked. The selected asynchronous semantics are a provisional baseline, not an empirically established winner. M-004 remains in review pending independent review of the model contract, source-by-source bibliographic verification and repository-wide checks. No executable simulator or physical implementation is claimed as complete.
