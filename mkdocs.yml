@@ -109,6 +109,7 @@ nav:
       - Units and quantities: methods/units-and-quantities.md
       - Mathematical notation: methods/mathematical-notation.md
       - Mathematical foundations: methods/mathematical-foundations.md
+      - Biognosis and BioLib integration: methods/biognosis-integration.md
       - CX-DCO primitive ontology and hybrid semantics: methods/dco-primitive-ontology-and-hybrid-semantics.md
       - Computational methods: methods/computational-methods.md
       - Scientific knowledge model: methods/knowledge-model.md
