@@ -142,3 +142,7 @@ The research opportunity is to use biology as a rich source of demonstrated orga
 
 - [Mathematical foundations for Computational Xenobiology](../methods/mathematical-foundations.md)
 - [Mathematical foundations of biological organisation and information](../library/mathematical-foundations-of-biological-organisation.md)
+
+## Reusable formal foundations
+
+Where a transferred concept has a reusable mathematical definition or theorem, CX may draw on [Biognosis / BioLib](../methods/biognosis-integration.md) rather than create a duplicate formalisation. BioLib supplies formal structures and machine-checked consequences; this framework remains responsible for the scientific abstraction, target-world constraints, interpretation and validation. The existence of a formal proof does not turn an empirical or speculative biological claim into an established fact.
